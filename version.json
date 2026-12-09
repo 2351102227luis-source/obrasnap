@@ -1,6 +1,6 @@
 {
-  "versionCode": 31,
-  "versionName": "2.29",
+  "versionCode": 32,
+  "versionName": "2.30",
   "apk": "https://2351102227luis-source.github.io/obrasnap/descargas/ObraSnap.apk",
-  "notas": "Secciones: enganche a intersecciones entre líneas (piedra, talud, terreno, subrasante) y lupa al dejar el dedo apretado."
+  "notas": "Pestaña Secciones (ficha, guitarra, perfil, lista, medir y compartir), pantalla Más, temas Blanco y Oscuro, y arranque más rápido."
 }

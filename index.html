@@ -29,25 +29,28 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 :root{
-  /* Paleta "Arena": para cambiar los colores de la app basta con editar estas variables */
-  --accent:#1f3a5f;--accent2:#1f3a5f;--accent-soft:#dbe3ee;
+  /* Tema "Blanco" (minimalista): para cambiar los colores de la app basta con editar estas variables */
+  --accent:#111111;--accent2:#111111;--accent-soft:#f0f0f0;
   --amber:#f59e0b;--red:#ef4444;
-  --bg:#f3ead8;--bg2:#fbf6ec;--bg3:#e8dcc4;
-  --surface:#fbf6ec;--surface2:#e2d5ba;
-  --text:#1f2a3a;--text2:#6e6555;--text3:#1f3a5f;--placeholder:#a99f8c;
-  --on-accent:#fff;--danger:#b42318;--switch-off:#d6cbb3;--chip-bg:rgba(251,246,236,.94);
-  --map-bg:#f3ead8;--map-grid:rgba(31,58,95,.07);--map-route:#1f3a5f;--map-mark:#6e6555;--map-text:#1f2a3a;--map-empty:rgba(31,58,95,.45);
+  --bg:#ffffff;--bg2:#ffffff;--bg3:#f2f2f2;
+  --surface:#ffffff;--surface2:#e8e8e8;
+  --text:#111111;--text2:#737373;--text3:#111111;--placeholder:#a3a3a3;
+  --on-accent:#fff;--danger:#b42318;--switch-off:#d4d4d4;--chip-bg:rgba(255,255,255,.95);
+  --map-bg:#fafafa;--map-grid:rgba(0,0,0,.045);--map-route:#111111;--map-mark:#737373;--map-text:#111111;--map-empty:rgba(0,0,0,.4);
+  /* colores de la sección */
+  --sec-meas:#2563eb;--sec-ras:#111111;--sec-sub:#dc2626;--sec-tn:#166534;--sec-tn-fill:#eef4ee;--sec-pie:#0891b2;--sec-axis:#a3a3a3;--sec-dot:#ffffff;
   --mono:'Share Tech Mono',monospace;
   --sans:'Barlow',sans-serif;
   --cond:'Barlow Condensed',sans-serif;
 }
-/* Apariencia "Señalética" (Config → Apariencia de la app) */
+/* Tema "Oscuro" gris carbón (Más → Tema): sin negro ni blanco puros, más suave a la vista */
 html[data-theme="senal"]{
-  --accent:#ffc20e;--accent2:#ffc20e;--accent-soft:#3a3420;--on-accent:#111;
-  --bg:#0e1726;--bg2:#152238;--bg3:#1c2c47;--surface:#1c2c47;--surface2:#2a3d5e;
-  --text:#eef2f8;--text2:#9fb0c9;--text3:#ffc20e;--placeholder:#6f82a0;
-  --danger:#ff8a80;--switch-off:#3a4d6e;--chip-bg:rgba(21,34,56,.94);
-  --map-bg:#0e1726;--map-grid:rgba(255,194,14,.06);--map-route:#ffc20e;--map-mark:#9fb0c9;--map-text:#eef2f8;--map-empty:rgba(255,194,14,.5);
+  --accent:#e6e6e6;--accent2:#e6e6e6;--accent-soft:#2a2a2a;--on-accent:#121212;
+  --bg:#121212;--bg2:#121212;--bg3:#1e1e1e;--surface:#1e1e1e;--surface2:#2c2c2c;
+  --text:#e6e6e6;--text2:#9a9a9a;--text3:#e6e6e6;--placeholder:#6b6b6b;
+  --danger:#ff8a80;--switch-off:#3a3a3a;--chip-bg:rgba(30,30,30,.95);
+  --map-bg:#121212;--map-grid:rgba(255,255,255,.04);--map-route:#e6e6e6;--map-mark:#9a9a9a;--map-text:#e6e6e6;--map-empty:rgba(255,255,255,.4);
+  --sec-meas:#60a5fa;--sec-ras:#e6e6e6;--sec-sub:#f87171;--sec-tn:#4d9a63;--sec-tn-fill:#1a211c;--sec-pie:#22d3ee;--sec-axis:#555555;--sec-dot:#121212;
 }
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--sans);}
 
@@ -69,7 +72,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 #cam-screen{background:#000;}
 body.cam-on #navbar{background:#000;border-top-color:#111;}
 body.cam-on .nav-btn{color:#8e8e93;}
-body.cam-on .nav-btn.active{color:#f3ead8;}
+body.cam-on .nav-btn.active{color:#f5f5f5;}
 #cam-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 14px;min-height:44px;}
 .cam-top-side{display:flex;align-items:center;gap:10px;min-width:0;}
 #btn-flash.off{display:none;}
@@ -164,35 +167,81 @@ body.cam-tall #cam-top{position:absolute;left:0;right:0;top:0;z-index:6;backgrou
 .sec-where{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:var(--text2);}
 #sec-follow{padding:4px 10px;border-radius:8px;border:none;background:#2f80ed;color:#fff;font:600 12px var(--sans);cursor:pointer;}
 #sec-h{font:700 24px var(--cond);margin-top:4px;}
-#sec-h.fill{color:#b45309;}#sec-h.cut{color:#1d4ed8;}#sec-h.struct{color:var(--text2);font-size:18px;}
+#sec-h.fill{color:var(--sec-sub);}#sec-h.cut{color:var(--sec-tn);}#sec-h.struct{color:var(--text2);font-size:18px;}
 #sec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px;margin-top:6px;}
 #sec-grid div{background:var(--bg);border-radius:8px;padding:5px 7px;}
 #sec-grid small{display:block;font:600 9.5px var(--sans);color:var(--text2);text-transform:uppercase;letter-spacing:.04em;}
 #sec-grid b{font:500 14px var(--mono);color:var(--text);}
 .sec-x{margin-top:6px;background:var(--accent);color:var(--on-accent);border-radius:9px;padding:6px 9px;font:600 12.5px var(--sans);display:flex;justify-content:space-between;gap:8px;}
-.sec-x b{font:400 12.5px var(--mono);color:#ffd60a;}
-#sec-svg{margin-top:6px;background:#fff;border-radius:9px;overflow:hidden;}
+.sec-x b{font:400 12.5px var(--mono);color:inherit;}
+#sec-svg{margin-top:6px;background:var(--bg);border-radius:9px;overflow:hidden;}
 .sec-tip{font-size:11px;color:var(--text2);margin-top:4px;text-align:center;}
 #sec-legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:5px;font:600 10.5px var(--sans);color:var(--text2);}
 #sec-legend i{display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle;}
+#sec-screen{background:var(--bg);}
+#sv-head{display:flex;align-items:center;gap:6px;padding:8px 10px 4px;}
+.sv-ar{width:40px;height:40px;border:none;background:none;color:var(--text);font:500 26px var(--sans);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.sv-sh svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+#sv-title{flex:1;min-width:0;text-align:center;}
+#sv-pk{width:100%;border:none;background:none;color:var(--text);font:700 26px var(--cond);text-align:center;padding:0;outline:none;}
+#sv-pk:focus{background:var(--bg3);border-radius:8px;}
+#sv-sub{display:block;font:500 12px var(--sans);color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#sv-tabs{display:flex;gap:16px;padding:0 14px;border-bottom:1px solid var(--surface2);overflow-x:auto;scrollbar-width:none;}
+#sv-tabs button{border:none;background:none;color:var(--text2);font:500 14px var(--sans);padding:9px 0 8px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;}
+#sv-tabs button.on{color:var(--text);font-weight:700;border-bottom-color:var(--text);}
+#sv-here{margin-left:auto;color:var(--text) !important;font-weight:600 !important;}
+#sv-here.on{color:#2f80ed !important;}
+#sv-body{flex:1;overflow-y:auto;padding-bottom:18px;}
+.sv-draw{cursor:pointer;}
+.sv-legend{display:flex;flex-wrap:wrap;gap:3px 12px;padding:6px 14px 2px;font:500 11px var(--sans);color:var(--text2);}
+.sv-legend i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;border-radius:2px;}
+.sv-ficha{width:100%;border-collapse:collapse;margin-top:6px;}
+.sv-ficha th{text-align:left;font:500 13px var(--sans);color:var(--text2);padding:7px 0 7px 14px;border-bottom:1px solid var(--surface2);white-space:nowrap;}
+.sv-ficha td{text-align:center;font:400 14px var(--mono);color:var(--text);padding:7px 4px;border-bottom:1px solid var(--surface2);}
+.sv-ficha tr.hd td{font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--text2);border-bottom:none;padding-top:10px;}
+.sv-ficha tr.hd th{border-bottom:none;}
+.sv-ficha tr.b td{font:700 15px var(--sans);}
+.sv-foot{padding:10px 14px 2px;font:500 13px var(--sans);color:var(--text2);}
+.sv-foot b{color:var(--text);font-weight:700;}
+.sv-foot b.fill{color:var(--sec-sub);}.sv-foot b.cut{color:var(--sec-tn);}
+.sv-note{padding:6px 14px;font:500 11.5px var(--sans);color:var(--text2);}
+.sv-cap{padding:10px 14px 4px;font:600 10.5px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--text2);}
+.sv-gui{display:grid;border-top:1px solid var(--surface2);margin-top:6px;}
+.sv-gui b{font:700 10.5px var(--sans);color:var(--text);text-align:center;padding:6px 0 4px;}
+.sv-gui span{line-height:22px;border-top:1px solid var(--surface2);font:400 12px var(--mono);color:var(--text);text-align:center;white-space:nowrap;}
+.sv-gui span:first-child{border-top:none;}
+.sv-gui .k{font:500 11px var(--sans);color:var(--text2);text-align:left;padding-left:12px;}
+.sv-gui .fill{color:var(--sec-sub);}.sv-gui .cut{color:var(--sec-tn);}
+.sv-fotos{display:flex;gap:6px;padding:2px 14px;overflow-x:auto;}
+.sv-fotos img{width:76px;height:76px;object-fit:cover;border-radius:8px;flex-shrink:0;cursor:pointer;}
+.sv-fil{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;}
+.sv-fil button{padding:6px 11px;border-radius:15px;border:1px solid var(--surface2);background:none;color:var(--text);font:500 12.5px var(--sans);cursor:pointer;}
+.sv-fil button.on{background:var(--text);color:var(--bg);border-color:var(--text);}
+.sv-list button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;border:none;border-bottom:1px solid var(--surface2);background:none;color:var(--text);cursor:pointer;text-align:left;}
+.sv-list b{font:700 19px var(--cond);width:70px;flex-shrink:0;}
+.sv-list .bd{font:600 12px var(--sans);color:var(--text2);}
+.sv-list .bd.fill{color:var(--sec-sub);}.sv-list .bd.cut{color:var(--sec-tn);}
+.sv-list .mm{margin-left:auto;text-align:right;font:400 13px var(--mono);line-height:1.25;}
+.sv-list .mm small{display:block;font:500 11px var(--sans);color:var(--text2);}
+.sv-list .more{justify-content:center;color:var(--text2);font:600 13px var(--sans);}
 #secm{position:fixed;inset:0;z-index:160;background:var(--bg);display:none;flex-direction:column;}
 #secm.open{display:flex;}
 .secm-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:var(--bg2);border-bottom:1px solid var(--surface2);}
 .secm-hd .head-back{background:none;border:none;color:var(--accent);font:600 15px var(--sans);padding:6px 2px;cursor:pointer;white-space:nowrap;}
 .secm-hd b{flex:1;text-align:center;font:700 21px var(--cond);color:var(--text);}
 .secm-ar{width:36px;height:34px;border-radius:9px;border:1px solid var(--surface2);background:var(--bg);color:var(--accent);font-size:20px;font-weight:700;cursor:pointer;}
-#secm-draw{height:44vh;background:#fff;touch-action:none;overflow:hidden;position:relative;}
-#secm-loupe{display:none;position:absolute;width:124px;height:124px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;z-index:2;}
-#secm-loupe-lbl{display:none;position:absolute;transform:translateX(-50%);max-width:calc(100% - 8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 8px;border-radius:10px;background:#e11d48;color:#fff;font:600 12px var(--sans);pointer-events:none;z-index:2;}
-#secm-alt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px 0;font:600 12px var(--sans);color:#e11d48;}
+#secm-draw{height:44vh;background:var(--bg);touch-action:none;overflow:hidden;position:relative;}
+#secm-loupe{display:none;position:absolute;width:124px;height:124px;border-radius:50%;overflow:hidden;border:3px solid var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;z-index:2;}
+#secm-loupe-lbl{display:none;position:absolute;transform:translateX(-50%);max-width:calc(100% - 8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 8px;border-radius:10px;background:var(--sec-meas);color:#fff;font:600 12px var(--sans);pointer-events:none;z-index:2;}
+#secm-alt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px 0;font:600 12px var(--sans);color:var(--sec-meas);}
 #secm-alt:empty{display:none;}
-#secm-alt button{padding:6px 10px;border-radius:14px;border:1px solid #e11d48;background:var(--bg2);color:#e11d48;font:600 12px var(--sans);cursor:pointer;}
-#secm-alt button.on{background:#e11d48;color:#fff;}
+#secm-alt button{padding:6px 10px;border-radius:14px;border:1px solid var(--sec-meas);background:var(--bg2);color:var(--sec-meas);font:600 12px var(--sans);cursor:pointer;}
+#secm-alt button.on{background:var(--sec-meas);color:#fff;}
 #secm-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 2px;}
 #secm-chips button{padding:7px 11px;border-radius:16px;border:1px solid var(--surface2);background:var(--bg2);color:var(--text);font:600 12.5px var(--sans);cursor:pointer;}
-#secm-chips button.on{background:#e11d48;color:#fff;border-color:#e11d48;}
+#secm-chips button.on{background:var(--sec-meas);color:#fff;border-color:var(--sec-meas);}
 #secm-res{margin:8px 12px 4px;background:var(--bg2);border:1px solid var(--surface2);border-radius:14px;padding:10px 12px;}
-.secm-big{font:700 30px var(--cond);color:#e11d48;line-height:1;}
+.secm-big{font:700 30px var(--cond);color:var(--sec-meas);line-height:1;}
 .secm-ab{font:600 12.5px var(--sans);color:var(--text2);margin-top:4px;}
 .secm-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;}
 .secm-g div{background:var(--bg);border-radius:9px;padding:6px 8px;}
@@ -208,8 +257,8 @@ body.cam-tall #cam-top{position:absolute;left:0;right:0;top:0;z-index:6;backgrou
 #meas-modes button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
 #meas-modes .meas-x{flex:0 0 32px;}
 #meas-res{display:flex;align-items:center;gap:8px;min-height:6px;margin-top:6px;}
-#meas-out{font-family:var(--cond);font-size:28px;font-weight:700;color:#e11d48;line-height:1.05;}
-#meas-arrow{width:28px;height:28px;fill:#e11d48;transition:transform .3s;flex-shrink:0;}
+#meas-out{font-family:var(--cond);font-size:28px;font-weight:700;color:var(--sec-meas);line-height:1.05;}
+#meas-arrow{width:28px;height:28px;fill:var(--sec-meas);transition:transform .3s;flex-shrink:0;}
 #meas-sub{font-size:12.5px;color:var(--text);margin-top:2px;white-space:pre-line;}
 #meas-hint{font-size:11.5px;color:var(--text2);margin-top:2px;}
 #meas-acts{display:flex;gap:6px;margin-top:8px;}
@@ -289,7 +338,7 @@ body[data-rot="90"] #btn-flash svg,body[data-rot="90"] #btn-act svg,body[data-ro
 #prev-full{position:fixed;inset:0;z-index:175;background:#000;display:none;flex-direction:column;}
 #prev-full.open{display:flex;}
 #prev-full .sheet-head{background:#000;border-bottom:1px solid #222;color:#fff;}
-#prev-full .head-back{color:#f3ead8 !important;}
+#prev-full .head-back{color:#f5f5f5 !important;}
 #prev-full canvas{flex:1;width:100%;min-height:0;object-fit:contain;}
 #set-preview{max-width:100%;max-height:100%;height:100%;border-radius:8px;background:#333;}
 #set-body{flex:1;overflow-y:auto;padding:4px 16px 32px;}
@@ -330,15 +379,27 @@ body[data-rot="90"] #btn-flash svg,body[data-rot="90"] #btn-act svg,body[data-ro
 .set-example{font-family:var(--mono);font-size:13px;color:var(--accent);background:var(--bg);border:1px dashed var(--surface2);border-radius:8px;padding:8px 10px;word-break:break-all;}
 .set-chips{display:flex;flex-wrap:wrap;gap:6px;}
 .set-chip{font-family:var(--mono);font-size:11.5px;border:1px solid var(--surface2);background:var(--bg3);color:var(--text);border-radius:6px;padding:5px 7px;cursor:pointer;}
-.menu-card{background:var(--surface);border:1px solid var(--surface2);border-radius:12px;overflow:hidden;margin-bottom:16px;}
-.menu-it{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:none;border-bottom:1px solid var(--surface2);background:none;color:var(--text);font-family:var(--sans);text-align:left;cursor:pointer;}
+.menu-card{margin:0 -16px 10px;}
+.menu-it{display:flex;align-items:center;gap:14px;width:100%;padding:11px 16px;border:none;border-bottom:none;background:none;color:var(--text);font-family:var(--sans);text-align:left;cursor:pointer;}
 .menu-it:last-child{border-bottom:none;}
 .menu-it:active{background:var(--bg3);}
-.menu-ic{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
+.menu-ic{width:24px;height:30px;color:var(--text);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
 .menu-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
 .menu-tx b{font-size:14.5px;font-weight:600;}
 .menu-tx small{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .menu-ch{font-size:20px;color:var(--text2);line-height:1;}
+.menu-sw{width:38px;height:22px;border-radius:11px;background:var(--switch-off);position:relative;flex-shrink:0;}
+.menu-sw:after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:9px;background:var(--bg);transition:left .15s;}
+.menu-sw.on{background:var(--accent);}.menu-sw.on:after{left:18px;}
+.mas-obra{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 12px;padding:12px 14px;border:1px solid var(--surface2);border-radius:14px;background:none;color:var(--text);text-align:left;cursor:pointer;font-family:var(--sans);}
+.mas-obra span{flex:1;min-width:0;display:flex;flex-direction:column;}
+.mas-obra b{font:700 19px var(--cond);}
+.mas-obra small{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mas-obra em{font-style:normal;font-weight:600;font-size:13px;}
+.mas-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px;}
+.mas-quick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 4px 9px;border:1px solid var(--surface2);border-radius:12px;background:none;color:var(--text);font:600 11.5px var(--sans);cursor:pointer;line-height:1.2;text-align:center;}
+.mas-quick button.soon{opacity:.45;}
+.mas-quick small{display:block;font-weight:500;font-size:10px;}
 #set-head #set-back{width:auto;min-width:84px;text-align:left;white-space:nowrap;min-height:44px;padding:0 6px 0 0;font-size:17px;}
 .head-pad{width:84px !important;}
 #cfg-back{display:none;background:none;border:none;color:var(--accent);font-family:var(--sans);font-size:17px;font-weight:600;cursor:pointer;padding:0 12px 0 0;min-height:44px;}
@@ -354,7 +415,7 @@ body[data-rot="90"] #btn-flash svg,body[data-rot="90"] #btn-act svg,body[data-ro
 #settings .swatch.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--bg2) inset;}
 
 /* CAMERA MESSAGE */
-#cam-msg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.75);color:#f3ead8;font-family:var(--mono);font-size:13px;text-align:center;padding:24px;cursor:pointer;z-index:5;}
+#cam-msg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(0,0,0,.75);color:#f5f5f5;font-family:var(--mono);font-size:13px;text-align:center;padding:24px;cursor:pointer;z-index:5;}
 #cam-msg.show{display:flex;}
 #cam-msg div{font-size:34px;color:var(--amber);}
 .diag{font-family:var(--mono);font-size:11px;color:var(--text2);line-height:1.6;white-space:pre-wrap;word-break:break-word;}
@@ -378,11 +439,11 @@ body[data-rot="90"] #btn-flash svg,body[data-rot="90"] #btn-act svg,body[data-ro
 #viewer.is-vid #viewer-play{display:flex;}
 #viewer-video{display:none;position:absolute;inset:0;width:100%;height:100%;background:#000;}
 .vnav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:56px;border:none;border-radius:8px;background:rgba(0,0,0,.35);color:#fff;font-size:28px;cursor:pointer;}
-#viewer-info{padding:10px 16px 4px;font-size:12px;color:#f3ead8;display:none;gap:3px;}
+#viewer-info{padding:10px 16px 4px;font-size:12px;color:#f5f5f5;display:none;gap:3px;}
 #viewer.show-info #viewer-info{display:grid;}
 #viewer-info b{font-family:var(--mono);font-weight:400;color:#a8a29e;display:inline-block;min-width:74px;font-size:11px;}
 #viewer-actions{display:flex;justify-content:space-around;gap:4px;padding:8px 10px;padding-bottom:max(12px,env(safe-area-inset-bottom));}
-#viewer-actions button{flex:1;max-width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border:none;background:none;color:#f3ead8;font-family:var(--sans);font-size:10.5px;cursor:pointer;border-radius:12px;}
+#viewer-actions button{flex:1;max-width:84px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border:none;background:none;color:#f5f5f5;font-family:var(--sans);font-size:10.5px;cursor:pointer;border-radius:12px;}
 #viewer-actions button svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 #viewer-actions button span{opacity:.75;}
 #viewer-actions .danger{color:#fca5a5;}
@@ -453,7 +514,8 @@ button:disabled{opacity:.5;}
 /* ── CONFIG SCREEN ── */
 #config-screen{background:var(--bg);overflow-y:auto;}
 #config-header{padding:12px 16px 10px;border-bottom:1px solid var(--surface);}
-#config-header h2{font-family:var(--cond);font-size:16px;font-weight:700;color:var(--accent);letter-spacing:.5px;}
+#config-header h2{font-family:var(--cond);font-size:26px;font-weight:700;color:var(--text);}
+#cfg-back:not([style*='none'])+h2{font-size:18px;}
 .config-section{padding:14px 16px 0;}
 .config-label{font-size:11px;color:var(--text2);font-family:var(--mono);letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase;}
 .config-card{background:var(--surface);border-radius:10px;overflow:hidden;margin-bottom:16px;}
@@ -476,7 +538,7 @@ button:disabled{opacity:.5;}
 .theme-pick{display:flex;gap:10px;}
 .theme-pick button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:12px;border:2px solid var(--surface2);background:var(--surface);color:var(--text);font-family:var(--sans);cursor:pointer;}
 .theme-pick button.on{border-color:var(--accent);}
-.theme-pick img{width:52px;height:52px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.25);}
+.theme-pick .theme-sw{width:46px;height:46px;border-radius:23px;border:1px solid var(--surface2);}
 .theme-pick b{font-size:14px;}
 .theme-pick span{font-size:11px;color:var(--text2);}
 .layer-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--surface2);}
@@ -647,9 +709,19 @@ input[type=file]{display:none;}
       </div>
     </div>
 
+    <!-- ── SECCIONES ── -->
+    <div id="sec-screen" class="screen">
+      <div id="sv-head"><button class="sv-ar" onclick="svStep(-1)" aria-label="Sección anterior">‹</button>
+        <div id="sv-title"><input id="sv-pk" inputmode="decimal" aria-label="Buscar PK" onkeydown="if(event.key==='Enter')svGo()" onchange="svGo()" onfocus="this.select()"><small id="sv-sub"></small></div>
+        <button class="sv-ar" onclick="svStep(1)" aria-label="Sección siguiente">›</button>
+        <button class="sv-ar sv-sh" onclick="svShare()" aria-label="Compartir sección"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>
+      <div id="sv-tabs"><button data-t="ficha" onclick="svTab('ficha')">Ficha</button><button data-t="guitarra" onclick="svTab('guitarra')">Guitarra</button><button data-t="perfil" onclick="svTab('perfil')">Perfil</button><button data-t="lista" onclick="svTab('lista')">Lista</button><button onclick="svTab('medir')">Medir</button><button id="sv-here" onclick="svHere()">◎ Aquí</button></div>
+      <div id="sv-body"></div>
+    </div>
+
     <!-- ── CONFIG ── -->
     <div id="config-screen" class="screen">
-      <div id="config-header"><button id="cfg-back" onclick="cfgPage(null)">‹ Config</button><h2 id="cfg-title">Configuración</h2></div>
+      <div id="config-header"><button id="cfg-back" onclick="cfgPage(null)">‹ Más</button><h2 id="cfg-title">Más</h2></div>
 
       <div class="config-section" id="cfg-menu" style="padding-bottom:24px"></div>
 
@@ -715,7 +787,7 @@ input[type=file]{display:none;}
         </div>
       </div>
 
-      <div class="config-section cfg-page" data-page="eje" data-title="Capas y planos" style="display:none;padding-bottom:24px">
+      <div class="config-section cfg-page" data-page="eje" data-title="Eje, secciones y capas" style="display:none;padding-bottom:24px">
         <div class="config-label">Eje principal (da el PK)</div>
         <div class="config-card">
           <div class="config-row">
@@ -782,8 +854,8 @@ input[type=file]{display:none;}
 
       <div class="config-section cfg-page" data-page="apariencia" data-title="Apariencia" style="display:none;padding-bottom:24px">
         <div class="theme-pick">
-          <button data-theme="arena" onclick="setAppTheme('arena')"><img src="icon-192.png" alt=""><b>Arena</b><span>Crema y azul marino</span></button>
-          <button data-theme="senal" onclick="setAppTheme('senal')"><img src="icon-senal-192.png" alt=""><b>Señalética</b><span>Azul marino y amarillo</span></button>
+          <button data-theme="arena" onclick="setAppTheme('arena')"><i class="theme-sw" style="background:#fff"></i><b>Blanco</b><span>Claro, para el sol</span></button>
+          <button data-theme="senal" onclick="setAppTheme('senal')"><i class="theme-sw" style="background:#121212"></i><b>Oscuro</b><span>Gris carbón, descansa la vista</span></button>
         </div>
         <div class="config-row-sub" id="theme-note" style="margin:6px 2px 14px"></div>
       </div>
@@ -954,13 +1026,17 @@ input[type=file]{display:none;}
       <svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
       Mapa
     </button>
+    <button class="nav-btn" id="tab-sec" onclick="switchTab('sec')" style="display:none">
+      <svg viewBox="0 0 24 24"><path d="M1 19h22"/><path d="M2.5 19l5-7.5h9l5 7.5"/><path d="M7.5 11.5h9"/></svg>
+      Secciones
+    </button>
     <button class="nav-btn" id="tab-gallery" onclick="switchTab('gallery')">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
       Galería
     </button>
     <button class="nav-btn" id="tab-config" onclick="switchTab('config')">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-      Config
+      <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg>
+      Más
     </button>
   </nav>
 </div>
@@ -1009,7 +1085,7 @@ function logEv(level,msg){LOG.push(`${new Date().toTimeString().slice(0,8)} ${le
 ['error','warn'].forEach(l=>{const o=console[l].bind(console);console[l]=(...a)=>{try{logEv(l.toUpperCase(),a.map(x=>x&&x.stack?x.stack.split('\n').slice(0,3).join(' | '):typeof x==='object'?JSON.stringify(x):String(x)).join(' '));}catch(e){}o(...a);};});
 window.addEventListener('error',e=>logEv('ERROR',`${e.message} @${(e.filename||'').split('/').pop()}:${e.lineno}`));
 window.addEventListener('unhandledrejection',e=>logEv('ERROR','Promesa: '+((e.reason&&e.reason.message)||e.reason)));
-const APP_VERSION='2026.11.28-2.29';
+const APP_VERSION='2026.12.09-2.30';
 // ── STATE ──
 const state = {
   stampStyle:{bg:'negro',op:0.6,size:'M',pos:'bl'}, facing:'environment', flash:false, zoom:1,
@@ -1156,7 +1232,7 @@ function computePK(){
   state.pkLabel=fmtPK(state.pk);
   scheduleStamp();
   document.getElementById('map-pk-chip').textContent=`PK ${state.pkLabel}`;
-  syncPkNotify();secTick();pushWidget(true);
+  syncPkNotify();secTick();svTick();pushWidget(true);
   document.getElementById('map-dist-chip').textContent=`Dist. al eje: ${Math.round(best)} m`+(best>500?' ⚠ fuera de ruta':'');
 }
 
@@ -1719,6 +1795,7 @@ function drawMapScale(MC){
 }
 function drawMap(){
   if(!mapCtx)return;
+  if(state.tab&&state.tab!=='map')return; // el mapa se dibuja al abrirlo (switchTab llama drawMap)
   mapCtx.clearRect(0,0,mapW,mapH);
   // bg
   const MC=mapColors();
@@ -2628,6 +2705,14 @@ function buildSettings(){
 }
 // renglón de menú (Ajustes y Config)
 const MENU_ICONS={
+  'tag':'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+  'pin':'<path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/>',
+  'pulse':'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  'share':'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+  'doc':'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  'rule':'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  'target':'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+  'eje':'<path d="M4 20c4-2 4-14 8-14s4 12 8 14"/><path d="M2 20h20" stroke-dasharray="2 3"/>',
   '≡':'<path d="M5 7h14M5 12h14M5 17h9"/>',
   '◐':'<circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 010 15z" fill="currentColor"/>',
   '⊞':'<rect x="4.5" y="4.5" width="15" height="15" rx="2"/><rect x="6.5" y="13.5" width="6" height="4" fill="currentColor" stroke="none"/>',
@@ -2827,7 +2912,7 @@ async function initProfiles(){
     if(!profiles.some(p=>p.id===id))id=profiles[0].id;
     setActiveId(id);
     const rec=profiles.find(p=>p.id===id);
-    state.layers=rec&&rec.data?validateLayers(rec.data):[];state.utmZone=rec&&rec.data&&rec.data.utm&&rec.data.utm.zona||14;state.secc=rec&&rec.data?validateSecc(rec.data.secc):null;
+    state.layers=rec&&rec.data?storedLayers(rec.data):[];state.utmZone=rec&&rec.data&&rec.data.utm&&rec.data.utm.zona||14;state.secc=rec&&rec.data?validateSecc(rec.data.secc):null;
   }
   paintLayers();paintSecc();loadGoTarget();renderProfiles();
   if(state.layers.length){state.mapFitted=false;if(mapCtx)resizeMap();}
@@ -3823,6 +3908,12 @@ function validateAux(a){
   return{id:typeof a.id==='string'&&/^[\w-]{2,30}$/.test(a.id)?a.id:newLayerId(),name:typeof a.name==='string'?a.name.slice(0,80):'Capa',type,visible:a.visible!==false,snap:a.snap!==false,
     pc:typeof a.pc==='string'&&/^#[0-9a-f]{6}$/i.test(a.pc)?a.pc:undefined,groups,lines,points};
 }
+// capas ya guardadas por la propia app (se revisaron al importarlas): revisión ligera para abrir rápido
+function storedLayers(o){
+  const arr=Array.isArray(o.layers)?o.layers:null;
+  if(!arr||!arr.every(L=>L&&typeof L.id==='string'&&Array.isArray(L.lines)&&Array.isArray(L.points)&&L.lines.slice(0,50).every(l=>l&&l.f&&typeof l.f.length==='number')))return validateLayers(o);
+  return arr.slice(0,40);
+}
 function validateLayers(o){
   const arr=Array.isArray(o.layers)?o.layers:o.aux?[o.aux]:[]; // o.aux: archivos de la versión 2.12 (una sola capa)
   return arr.slice(0,40).map(validateAux).filter(Boolean);
@@ -4030,7 +4121,7 @@ function secSummary(sec){
   const extra=Object.entries(sec.x||{}).map(([id,p])=>({id,name:(X.names||{})[id]||id,z:zAt(p,0)})).filter(e=>e.z!=null);
   return{s:sec.s,ras,sub,tn,h:ras!=null&&tn!=null?ras-tn:null,cal:sec.cal,cor:sec.cor,cL:base[0],cR:base[base.length-2],extra,estructura:!sec.t};
 }
-function secHeightText(sm){return sm.h==null?'Estructura · sin terreno':`${sm.h>0?'Terraplén':'Corte'} ${Math.abs(sm.h).toFixed(2)} m`;}
+function secHeightText(sm){return sm.h==null?'Estructura · sin terreno':Math.abs(sm.h)<0.005?'A nivel del terreno':`${sm.h>0?'Terraplén':'Corte'} ${Math.abs(sm.h).toFixed(2)} m`;}
 
 async function loadLandXML(input){
   const file=input.files[0];input.value='';if(!file)return;
@@ -4049,6 +4140,7 @@ async function loadLandXML(input){
 }
 function seccSurfNames(){const X=state.secc;if(!X)return[];return[...['ras','sub','tn'].filter(k=>X.roles[k]).map(k=>SEC_ROLE_NAMES[k]),...Object.values(X.names||{})];}
 function paintSecc(){
+  navSync();
   const box=document.getElementById('secc-info');if(!box)return;const X=state.secc;
   document.getElementById('secc-acts').style.display=X?'flex':'none';
   if(!X){box.textContent='Sin secciones. Carga un LandXML de Istram o Civil 3D (eje, rasante y secciones con terreno).';return;}
@@ -4085,22 +4177,6 @@ function secTick(){ // con cada posición nueva
   const i=secIndexAt(state.pk),now=Date.now();
   if(i!==SEC.idx||now-SEC.last>3000){SEC.idx=i;paintSec();}
 }
-function secSvg(sec,me){
-  const pts=[sec.r,sec.b,sec.t,...Object.values(sec.x||{})].filter(Boolean);
-  const base=sec.b||sec.r,L=base[0],R=base[base.length-2],x0=L-6,x1=R+6;
-  let zs=[];pts.forEach(p=>{for(let i=0;i<p.length;i+=2)if(p[i]>=x0&&p[i]<=x1)zs.push(p[i+1]);});
-  const z0=Math.min(...zs)-0.8,z1=Math.max(...zs)+1.6,Wd=400,Hd=170;
-  const sx=Wd/(x1-x0),sz=Math.min(Hd/(z1-z0),sx*4),zc=(z0+z1)/2,X=o=>(o-x0)*sx,Y=z=>Hd/2-(z-zc)*sz;
-  const ptsStr=p=>{const o=[];for(let i=0;i<p.length;i+=2)if(p[i]>=x0-1&&p[i]<=x1+1)o.push(X(p[i]).toFixed(1)+','+Y(p[i+1]).toFixed(1));return o.join(' ');};
-  const pl=(p,c,w,d)=>p?`<polyline points="${ptsStr(p)}" fill="none" stroke="${c}" stroke-width="${w}" ${d?'stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`:'';
-  let svg=`<svg viewBox="0 0 ${Wd} ${Hd}" width="100%" preserveAspectRatio="xMidYMid meet">`;
-  if(sec.t)svg+=`<polygon points="${ptsStr(sec.t)} ${X(x1).toFixed(1)},${Hd} ${X(x0).toFixed(1)},${Hd}" fill="#e9dcc0"/>`+pl(sec.t,'#8c6f49',2);
-  const XC=['#7c3aed','#0f766e','#be123c'];Object.values(sec.x||{}).forEach((p,i)=>svg+=pl(p,XC[i%3],2,1));
-  svg+=pl(sec.b,'#6b7280',2)+pl(sec.r,'#1f3a5f',3);
-  svg+=`<line x1="${X(0)}" y1="4" x2="${X(0)}" y2="${Hd-2}" stroke="#1f3a5f" stroke-dasharray="3 4" stroke-width="1"/><text x="${X(0)+4}" y="13" font-size="11" font-family="Barlow" fill="#1f3a5f">eje</text>`;
-  if(me!=null&&me>=x0&&me<=x1){const z=[sec.r,sec.b,sec.t].map(p=>zAt(p,me)).find(v=>v!=null);if(z!=null)svg+=`<circle cx="${X(me)}" cy="${Y(z)-9}" r="7" fill="#2f80ed" stroke="#fff" stroke-width="3"/><text x="${X(me)+10}" y="${Y(z)-13}" font-size="12" font-weight="700" font-family="Barlow" fill="#2f80ed">Tú</text>`;}
-  return svg+'</svg>';
-}
 function paintSec(){
   if(!SEC.open||!state.secc)return;SEC.last=Date.now();
   const X=state.secc,sec=X.S[SEC.idx],sm=secSummary(sec),f=v=>v==null?'—':v.toFixed(2);
@@ -4112,8 +4188,181 @@ function paintSec(){
   const hEl=document.getElementById('sec-h');hEl.textContent=secHeightText(sm);hEl.className=sm.h==null?'struct':sm.h>0?'fill':'cut';
   document.getElementById('sec-grid').innerHTML=[['Rasante',f(sm.ras)],['Subrasante',f(sm.sub)],['Terreno',f(sm.tn)],['Calzada',sm.cal!=null?sm.cal.toFixed(2)+' m':'—'],['Corona',sm.cor!=null?sm.cor.toFixed(2)+' m':'—'],['Ceros',`${Math.abs(sm.cL).toFixed(1)} · ${sm.cR.toFixed(1)}`]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
   document.getElementById('sec-extra').innerHTML=sm.extra.map(e=>`<div class="sec-x"><span>${e.name.replace(/[<>&]/g,'')}</span><b>${e.z.toFixed(2)}${sm.tn!=null?` · ${(e.z-sm.tn).toFixed(2)} m sobre TN`:''}</b></div>`).join('');
-  document.getElementById('sec-svg').innerHTML=secSvg(sec,me);
-  document.getElementById('sec-legend').innerHTML=['<span><i style="background:#1f3a5f"></i>Rasante</span>',sec.b?'<span><i style="background:#6b7280"></i>Subrasante</span>':'',sec.t?'<span><i style="background:#8c6f49"></i>Terreno</span>':'',...Object.keys(sec.x||{}).map((id,i)=>`<span><i style="background:${['#7c3aed','#0f766e','#be123c'][i%3]}"></i>${((X.names||{})[id]||id).replace(/[<>&]/g,'')}</span>`),me!=null?'<span><i style="background:#2f80ed;width:8px;height:8px;border-radius:50%"></i>Tú</span>':''].join('');
+  document.getElementById('sec-svg').innerHTML=secDraw(sec,400,170,{me,fs:10});
+  document.getElementById('sec-legend').innerHTML=secLegend(sec);
+}
+
+// ── COLORES DE LA SECCIÓN (siguen el tema: terraplén/subrasante rojo, piedra cyan, terreno verde oscuro) ──
+function secPal(){
+  const cs=getComputedStyle(document.documentElement),g=(k,d)=>cs.getPropertyValue(k).trim()||d;
+  return{ras:g('--sec-ras','#111'),sub:g('--sec-sub','#dc2626'),tn:g('--sec-tn','#166534'),tnFill:g('--sec-tn-fill','#eef4ee'),pie:g('--sec-pie','#0891b2'),
+    axis:g('--sec-axis','#a3a3a3'),dot:g('--sec-dot','#fff'),bg:g('--bg','#fff'),tx:g('--text','#111'),tx2:g('--text2','#737373'),line:g('--surface2','#e8e8e8'),meas:g('--sec-meas','#2563eb')};
+}
+function secExtraName(id){return((state.secc&&state.secc.names)||{})[id]||id;}
+function secExtraColor(id,i,P){return /piedra/i.test(secExtraName(id))?P.pie:['#8b5cf6','#d97706','#db2777'][i%3];}
+function secVtx(sec,code){const c=sec.bc;if(!c||!sec.b)return null;const i=c.indexOf(code);return i>=0?[sec.b[2*i],sec.b[2*i+1]]:null;}
+// talud de diseño: en terraplén del hombro al cero; en corte del punto vecino al cero (así sale el 1.70:1 o 1.50:1 exacto)
+function secTalud(sec,side){
+  const b=sec.b;if(!b||b.length<4)return null;const n=b.length/2,ci=side==='L'?0:n-1,ni=side==='L'?1:n-2;
+  const C=[b[2*ci],b[2*ci+1]];let H=secVtx(sec,side+'100');
+  if(!H||H[1]<=C[1]+0.05)H=[b[2*ni],b[2*ni+1]];
+  const dz=Math.abs(H[1]-C[1]),dx=Math.abs(H[0]-C[0]);if(dz<0.05||dx<0.05)return null;
+  return{h:H,c:C,r:dx/dz,cut:C[1]>H[1]};
+}
+// dibujo de la sección: lo usan el visor, la tarjeta del mapa y la imagen para compartir
+function secDraw(sec,W,H,o={}){
+  const P=o.pal||secPal(),base=sec.b||sec.r,L=base[0],R=base[base.length-2],x0=L-(o.pad??5),x1=R+(o.pad??5);
+  const pts=[sec.r,sec.b,sec.t,...Object.values(sec.x||{})].filter(Boolean);let zs=[];
+  pts.forEach(p=>{for(let i=0;i<p.length;i+=2)if(p[i]>=x0&&p[i]<=x1)zs.push(p[i+1]);});
+  const z0=Math.min(...zs)-(o.padB??1),z1=Math.max(...zs)+(o.padT??1.6);
+  const sx=W/(x1-x0),sz=Math.min(H/(z1-z0),sx*(o.vex??3)),zc=(z0+z1)/2,X=v=>(v-x0)*sx,Y=z=>H/2-(z-zc)*sz;
+  const ps=p=>{const a=[];for(let i=0;i<p.length;i+=2)if(p[i]>=x0-2&&p[i]<=x1+2)a.push(X(p[i]).toFixed(1)+','+Y(p[i+1]).toFixed(1));return a.join(' ');};
+  const pl=(p,c,w,d)=>p?`<polyline points="${ps(p)}" fill="none" stroke="${c}" stroke-width="${w}" ${d?'stroke-dasharray="6 4"':''} stroke-linejoin="round" stroke-linecap="round"/>`:'';
+  const fs=o.fs||11;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${o.fixed?W:'100%'}" ${o.fixed?`height="${H}"`:''} preserveAspectRatio="xMidYMid meet" style="display:block;background:${P.bg}">`;
+  if(sec.t)s+=`<polygon points="${ps(sec.t)} ${X(x1+2).toFixed(1)},${H} ${X(x0-2).toFixed(1)},${H}" fill="${P.tnFill}"/>`+pl(sec.t,P.tn,2);
+  Object.entries(sec.x||{}).forEach(([id,p],i)=>s+=pl(p,secExtraColor(id,i,P),2,1));
+  s+=pl(sec.b,P.sub,2.2)+pl(sec.r,P.ras,3);
+  s+=`<line x1="${X(0)}" y1="3" x2="${X(0)}" y2="${H-3}" stroke="${P.axis}" stroke-dasharray="3 4" stroke-width="1"/>`;
+  if(o.dots!==false&&sec.b)for(let i=0;i<sec.b.length;i+=2)s+=`<circle cx="${X(sec.b[i]).toFixed(1)}" cy="${Y(sec.b[i+1]).toFixed(1)}" r="2.6" fill="${P.dot}" stroke="${P.sub}" stroke-width="1.3"/>`;
+  // taludes escritos junto a cada talud
+  if(o.taludes!==false)['L','R'].forEach(sd=>{const t=secTalud(sec,sd);if(!t)return;
+    const mx=(X(t.h[0])+X(t.c[0]))/2,my=(Y(t.h[1])+Y(t.c[1]))/2,dx=(sd==='L'?-1:1)*(t.cut?-1:1)*fs*2.8,txt=t.r.toFixed(2)+':1',w=txt.length*fs*0.62+fs;
+    s+=`<g transform="translate(${(mx+dx).toFixed(1)},${(my-fs*0.4).toFixed(1)})"><rect x="${-w/2}" y="${-fs*0.95}" width="${w}" height="${fs*1.6}" rx="${fs*0.8}" fill="${P.bg}" stroke="${P.sub}" stroke-width="1"/><text x="0" y="${fs*0.38}" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="${fs}" fill="${P.tx}">${txt}</text></g>`;});
+  if(o.me!=null&&o.me>=x0&&o.me<=x1){const z=[sec.r,sec.b,sec.t].map(p=>zAt(p,o.me)).find(v=>v!=null);if(z!=null)s+=`<circle cx="${X(o.me)}" cy="${Y(z)-9}" r="7" fill="#2f80ed" stroke="${P.bg}" stroke-width="3"/><text x="${X(o.me)+10}" y="${Y(z)-13}" font-size="12" font-weight="700" font-family="Barlow,sans-serif" fill="#2f80ed">Tú</text>`;}
+  return s+'</svg>';
+}
+function secLegend(sec,P){
+  P=P||secPal();
+  return[`<span><i style="background:${P.ras}"></i>Rasante</span>`,sec.b?`<span><i style="background:${P.sub}"></i>Terraplén / subrasante</span>`:'',sec.t?`<span><i style="background:${P.tn}"></i>Terreno natural</span>`:'',
+    ...Object.keys(sec.x||{}).map((id,i)=>`<span><i style="background:${secExtraColor(id,i,P)}"></i>${secExtraName(id).replace(/[<>&]/g,'')}</span>`)].join('');
+}
+
+// ── PESTAÑA SECCIONES: ficha, guitarra, perfil, lista y medir · sigue tu PK o cualquier sección ──
+const SV={idx:0,tab:'ficha',follow:true,filter:'all',more:0,last:0};
+function navSync(){const b=document.getElementById('tab-sec');if(b)b.style.display=state.secc?'':'none';if(!state.secc&&state.tab==='sec')switchTab('map');}
+function svShow(){ // al entrar a la pestaña
+  if(!state.secc)return;
+  if(SV.follow&&state.pk!=null)SV.idx=secIndexAt(state.pk);
+  SV.idx=Math.max(0,Math.min(state.secc.S.length-1,SV.idx));svPaint();
+}
+function svStep(d){if(!state.secc)return;SV.follow=false;SV.idx=Math.max(0,Math.min(state.secc.S.length-1,SV.idx+d));if(SV.tab==='lista')SV.tab='ficha';svPaint();}
+function svGo(){const inp=document.getElementById('sv-pk'),v=inp.value,pk=parsePK(v);if(!v.trim()||!isFinite(pk)){svPaint();return;}SV.follow=false;SV.idx=secIndexAt(pk);if(SV.tab==='lista')SV.tab='ficha';inp.blur();svPaint();}
+function svHere(){if(state.pk==null){showToast('Esperando GPS…');return;}SV.follow=true;SV.idx=secIndexAt(state.pk);svPaint();}
+function svTab(t){if(t==='medir'){secmOpen(SV.idx);return;}SV.tab=t;svPaint();document.getElementById('sv-body').scrollTop=0;}
+function svTick(){ // con cada posición nueva
+  if(state.tab!=='sec'||!SV.follow||state.pk==null||!state.secc)return;
+  const i=secIndexAt(state.pk);if(i!==SV.idx||Date.now()-SV.last>4000){SV.idx=i;svPaint();}
+}
+function svMe(sec){const near=state.pk!=null&&Math.abs(state.pk-sec.s)<=15&&state.pkDist!=null&&state.pkDist<200;return near?(state.pkSide==='Izq'?-state.pkDist:state.pkDist):null;}
+const svF2=v=>v==null||!isFinite(v)?'—':v.toFixed(2);
+function svPaint(){
+  if(!state.secc)return;SV.last=Date.now();
+  const X=state.secc,sec=X.S[SV.idx],sm=secSummary(sec);
+  const inp=document.getElementById('sv-pk');if(document.activeElement!==inp)inp.value=fmtPK(sec.s);
+  document.getElementById('sv-sub').textContent=secHeightText(sm)+(SV.follow&&state.pk!=null?` · Tú: ${fmtPK(state.pk)}`:state.pk!=null?` · estás en ${fmtPK(state.pk)}`:'');
+  document.querySelectorAll('#sv-tabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===SV.tab));
+  document.getElementById('sv-here').classList.toggle('on',SV.follow);
+  const body=document.getElementById('sv-body');
+  const draw=h=>`<div class="sv-draw" onclick="secmOpen(SV.idx)">${secDraw(sec,400,h,{me:svMe(sec)})}</div><div class="sv-legend">${secLegend(sec)}</div>`;
+  if(SV.tab==='ficha')body.innerHTML=draw(220)+svFicha(sec,sm);
+  else if(SV.tab==='guitarra')body.innerHTML=draw(250)+svGuitarra(sec);
+  else if(SV.tab==='perfil')body.innerHTML=svPerfil(sec)+draw(190)+svFotos(sec);
+  else if(SV.tab==='lista')body.innerHTML=svLista();
+}
+function svFicha(sec,sm){
+  const cL=secVtx(sec,'L2'),cR=secVtx(sec,'R2'),oL=cL?cL[0]:null,oR=cR?cR[0]:null,b=sec.b||sec.r,n=b.length;
+  const coL=secVtx(sec,'L11'),coR=secVtx(sec,'R11'),hL=secVtx(sec,'L100'),hR=secVtx(sec,'R100'),tL=secTalud(sec,'L'),tR=secTalud(sec,'R');
+  const at=(p,o)=>o==null?null:zAt(p,o),d=v=>v==null?'—':Math.abs(v[0]!=null?v[0]:v).toFixed(2);
+  const row=(k,a,e,c,cls)=>`<tr${cls?` class="${cls}"`:''}><th>${k}</th><td>${a}</td><td>${e}</td><td>${c}</td></tr>`;
+  let t=`<table class="sv-ficha"><tr class="hd"><th></th><td>Izq.</td><td>Eje</td><td>Der.</td></tr>`;
+  t+=row('Rasante',svF2(at(sec.r,oL)),svF2(sm.ras),svF2(at(sec.r,oR)));
+  if(sec.b)t+=row('Subrasante',svF2(at(sec.b,oL)),svF2(sm.sub),svF2(at(sec.b,oR)));
+  if(sec.t)t+=row('Terreno',svF2(at(sec.t,oL)),svF2(sm.tn),svF2(at(sec.t,oR)));
+  t+=row('Calzada',cL?d(cL):'—',sm.cal!=null?sm.cal.toFixed(2):'—',cR?d(cR):'—');
+  t+=row('Corona',coL?d(coL):'—',sm.cor!=null?sm.cor.toFixed(2):'—',coR?d(coR):'—');
+  if(hL||hR)t+=row('Hombro',hL?d(hL):'—','',hR?d(hR):'—');
+  t+=row('Talud',tL?tL.r.toFixed(2)+':1':'—','',tR?tR.r.toFixed(2)+':1':'—','b');
+  t+=row('Cero (dist.)',Math.abs(b[0]).toFixed(2),(b[n-2]-b[0]).toFixed(2),b[n-2].toFixed(2),'b');
+  t+=row('Cero (cota)',svF2(b[1]),'',svF2(b[n-1]));
+  sm.extra.forEach(e=>{const p=sec.x[e.id];t+=row(e.name.replace(/[<>&]/g,''),svF2(at(p,oL)),svF2(e.z),svF2(at(p,oR)));});
+  t+='</table>';
+  const hcls=sm.h==null?'':sm.h>0?'fill':'cut';
+  return t+`<div class="sv-foot">En el eje: <b class="${hcls}">${secHeightText(sm)}</b>${sm.extra.map(e=>` · ${e.name.replace(/[<>&]/g,'')} <b>${(sm.tn!=null?(e.z-sm.tn>=0?'+':'')+(e.z-sm.tn).toFixed(2)+' m sobre TN':e.z.toFixed(2))}</b>`).join('')}</div>
+    <div class="sv-note">Rasante, subrasante y terreno de Izq./Der. son en el borde de calzada · distancias desde el eje · toca el dibujo para medir</div>`;
+}
+function svGuitarra(sec){
+  const b=sec.b||sec.r,n=b.length,cols=[];
+  const add=(name,v)=>{if(v)cols.push({n:name,o:v[0],z:v[1]});};
+  add('Cero',[b[0],b[1]]);add('Hombro',secVtx(sec,'L100'));add('Calz.',secVtx(sec,'L2'));
+  cols.push({n:'Eje',o:0,z:zAt(sec.b||sec.r,0)});
+  add('Calz.',secVtx(sec,'R2'));add('Hombro',secVtx(sec,'R100'));add('Cero',[b[n-2],b[n-1]]);
+  cols.forEach(c=>{c.r=zAt(sec.r,c.o);c.t=zAt(sec.t,c.o);c.p=c.r!=null?c.r:c.z;});
+  const rows=[['Dist.',c=>Math.abs(c.o).toFixed(2)],['Proyecto',c=>svF2(c.p)],['Subras.',c=>svF2(c.z)],['Terreno',c=>svF2(c.t)],['Dif.',c=>c.t==null||c.p==null?'—':((c.p-c.t>=0?'+':'')+(c.p-c.t).toFixed(2))]];
+  let h=`<div class="sv-gui" style="grid-template-columns:58px repeat(${cols.length},minmax(0,1fr))"><span></span>${cols.map(c=>`<b>${c.n}</b>`).join('')}`;
+  rows.forEach(([k,f],j)=>{h+=`<span class="k">${k}</span>`+cols.map(c=>{const v=f(c);return `<span class="v${j===4?(v[0]==='+'?' fill':v[0]==='-'?' cut':''):''}">${v}</span>`;}).join('');});
+  return h+`</div><div class="sv-note">Dif. = proyecto − terreno (+ terraplén, − corte) · distancias desde el eje</div>`;
+}
+function svPerfil(sec){
+  const S=state.secc.S,span=2000,s0=Math.max(S[0].s,Math.min(S[S.length-1].s-span,sec.s-span/2)),s1=s0+span;
+  const lo=S.filter(x=>x.s>=s0&&x.s<=s1),P=secPal(),W=400,H=170;
+  const r=lo.map(x=>[x.s,zAt(x.r,0),zAt(x.t,0)]).filter(v=>v[1]!=null);
+  const zs=r.flatMap(v=>[v[1],v[2]]).filter(v=>v!=null);if(!zs.length)return '';
+  const z0=Math.min(...zs)-1,z1=Math.max(...zs)+1,X=s=>14+(s-s0)/span*(W-28),Y=z=>H-22-(z-z0)/(z1-z0)*(H-34);
+  let g='';for(let i=0;i<r.length-1;i++){const a=r[i],c=r[i+1];if(a[2]==null||c[2]==null)continue;const fill=a[1]+c[1]>=a[2]+c[2];
+    g+=`<polygon points="${X(a[0]).toFixed(1)},${Y(a[1]).toFixed(1)} ${X(c[0]).toFixed(1)},${Y(c[1]).toFixed(1)} ${X(c[0]).toFixed(1)},${Y(c[2]).toFixed(1)} ${X(a[0]).toFixed(1)},${Y(a[2]).toFixed(1)}" fill="${fill?P.sub:P.tn}" fill-opacity=".22"/>`;}
+  const line=k=>r.filter(v=>v[k]!=null).map(v=>X(v[0]).toFixed(1)+','+Y(v[k]).toFixed(1)).join(' ');
+  let s=`<div class="sv-cap">Perfil ${fmtPK(s0)} – ${fmtPK(s1)} · toca para ir a ese PK</div><svg id="sv-prof" viewBox="0 0 ${W} ${H}" width="100%" style="display:block;background:${P.bg}" onclick="svProfTap(event,${s0},${span})">${g}
+    <polyline points="${line(2)}" fill="none" stroke="${P.tn}" stroke-width="1.6"/><polyline points="${line(1)}" fill="none" stroke="${P.ras}" stroke-width="2.2"/>`;
+  for(let k=Math.ceil(s0/500)*500;k<=s1;k+=500)s+=`<line x1="${X(k)}" y1="${H-20}" x2="${X(k)}" y2="${H-15}" stroke="${P.tx2}"/><text x="${X(k)}" y="${H-4}" text-anchor="middle" font-size="10" font-family="Barlow,sans-serif" fill="${P.tx2}">${fmtPK(k)}</text>`;
+  s+=`<line x1="${X(sec.s)}" y1="4" x2="${X(sec.s)}" y2="${H-20}" stroke="${P.meas}" stroke-width="2"/>`;
+  if(state.pk!=null&&state.pk>=s0&&state.pk<=s1){const z=rasanteAtSecc(state.pk);if(z!=null)s+=`<circle cx="${X(state.pk)}" cy="${Y(z)}" r="5.5" fill="#2f80ed" stroke="${P.bg}" stroke-width="2"/>`;}
+  return s+'</svg>';
+}
+function rasanteAtSecc(pk){const X=state.secc;if(X.prof&&X.prof.length>1)return rasanteAt(X.prof,pk);const s=X.S[secIndexAt(pk)];return zAt(s.r,0);}
+function svProfTap(e,s0,span){const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*400,s=s0+(x-14)/(400-28)*span;SV.follow=false;SV.idx=secIndexAt(s);svPaint();}
+function svFotos(sec){
+  const near=state.photos.map((p,i)=>[p,i]).filter(([p])=>p.pk!=null&&Math.abs(p.pk-sec.s)<=10&&(p.profileId?p.profileId===state.profileId:true)).slice(0,12);
+  return `<div class="sv-cap">Fotos en ${fmtPK(sec.s)} (±10 m)</div>`+(near.length?`<div class="sv-fotos">${near.map(([p,i])=>`<img src="${p.thumb}" alt="" onclick="openViewer(${i},'sec')">`).join('')}</div>`:`<div class="sv-note" style="padding-top:2px">Sin fotos en este PK</div>`);
+}
+const SV_FILTERS=[['all','Todas'],['fill5','Terraplén > 5 m'],['cut','Corte'],['piedra','Con piedra'],['struct','Sin terreno']];
+function svFilterOk(sec,f){
+  if(f==='all')return true;const sm=secSummary(sec);
+  if(f==='fill5')return sm.h!=null&&sm.h>5;if(f==='cut')return sm.h!=null&&sm.h<-0.3;if(f==='struct')return !sec.t;
+  if(f==='piedra')return Object.keys(sec.x||{}).some(id=>/piedra/i.test(secExtraName(id)));return true;
+}
+function svFilter(f){SV.filter=f;SV.more=0;svPaint();}
+function svLista(){
+  const S=state.secc.S,cnt={};SV_FILTERS.forEach(([k])=>cnt[k]=0);
+  const list=[];S.forEach((sec,i)=>{SV_FILTERS.forEach(([k])=>{if(svFilterOk(sec,k))cnt[k]++;});if(svFilterOk(sec,SV.filter))list.push(i);});
+  const max=150+SV.more;
+  let h=`<div class="sv-fil">${SV_FILTERS.map(([k,n])=>`<button class="${SV.filter===k?'on':''}" onclick="svFilter('${k}')">${n} · ${cnt[k]}</button>`).join('')}</div><div class="sv-list">`;
+  list.slice(0,max).forEach(i=>{const sec=S[i],sm=secSummary(sec),b=sec.b||sec.r,pie=Object.keys(sec.x||{}).some(id=>/piedra/i.test(secExtraName(id)));
+    h+=`<button onclick="SV.idx=${i};SV.follow=false;SV.tab='ficha';svPaint()"><b>${fmtPK(sec.s)}</b><span class="bd ${sm.h==null?'':sm.h>0?'fill':'cut'}">${secHeightText(sm)}</span><span class="mm">${(b[b.length-2]-b[0]).toFixed(2)} m<small>entre ceros${pie?' · piedra':''}</small></span></button>`;});
+  if(list.length>max)h+=`<button class="more" onclick="SV.more+=300;svPaint()">Ver más (${list.length-max})</button>`;
+  return h+'</div>';
+}
+// imagen de la sección para mandar por WhatsApp (dibujo + datos principales)
+async function svShare(){
+  if(!state.secc)return;
+  const sec=state.secc.S[SV.idx],sm=secSummary(sec),P=secPal(),W=1080,dh=560;
+  const c=document.createElement('canvas');c.width=W;c.height=1600;const g=c.getContext('2d');
+  g.fillStyle=P.bg;g.fillRect(0,0,W,c.height);
+  g.fillStyle=P.tx;g.font='700 64px "Barlow Condensed",sans-serif';g.fillText(`Sección ${fmtPK(sec.s)}`,48,96);
+  g.fillStyle=sm.h==null?P.tx2:sm.h>0?P.sub:P.tn;g.font='700 46px "Barlow Condensed",sans-serif';g.fillText(secHeightText(sm),48,156);
+  g.fillStyle=P.tx2;g.font='500 30px Barlow,sans-serif';g.fillText(`${state.obra||'ObraSnap'} · ${new Date().toLocaleDateString('es-MX')}`,48,202);
+  const svg=secDraw(sec,W,dh,{pal:P,fixed:true,fs:24,vex:3});
+  await new Promise(res=>{const im=new Image();im.onload=()=>{g.drawImage(im,0,232,W,dh);res();};im.onerror=res;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+  const tL=secTalud(sec,'L'),tR=secTalud(sec,'R'),b=sec.b||sec.r;
+  const cells=[['Rasante',svF2(sm.ras)],['Subrasante',svF2(sm.sub)],['Terreno',svF2(sm.tn)],['Corona',sm.cor!=null?sm.cor.toFixed(2)+' m':'—'],['Calzada',sm.cal!=null?sm.cal.toFixed(2)+' m':'—'],['Entre ceros',(b[b.length-2]-b[0]).toFixed(2)+' m'],
+    ['Cero izq.',`${Math.abs(b[0]).toFixed(2)} · ${svF2(b[1])}`],['Cero der.',`${b[b.length-2].toFixed(2)} · ${svF2(b[b.length-1])}`],['Taludes',`${tL?tL.r.toFixed(2):'—'} · ${tR?tR.r.toFixed(2):'—'}`],...sm.extra.slice(0,3).map(e=>[e.name,svF2(e.z)])];
+  const cw=(W-96)/3;cells.forEach(([k,v],i)=>{const x=48+(i%3)*cw,y=880+Math.floor(i/3)*120;
+    g.strokeStyle=P.line;g.lineWidth=2;g.beginPath();g.moveTo(x,y-46);g.lineTo(x+cw-18,y-46);g.stroke();
+    g.fillStyle=P.tx2;g.font='600 24px Barlow,sans-serif';g.fillText(k.toUpperCase(),x,y-10);
+    g.fillStyle=P.tx;g.font='400 38px "Share Tech Mono",monospace';g.fillText(v,x,y+36);});
+  const h=880+Math.ceil(cells.length/3)*120-20;const out=document.createElement('canvas');out.width=W;out.height=h;out.getContext('2d').drawImage(c,0,0);
+  const blob=await new Promise(r=>out.toBlob(r,'image/jpeg',0.9));
+  await shareOrDownload(blob,`Seccion_${fmtPK(sec.s).replace('+','-')}.jpg`,`Sección ${fmtPK(sec.s)}`);
 }
 
 // ── WIDGET DE ANDROID: la app le manda obra, PK, sección, actividad y fotos de hoy (el servicio del PK lo actualiza en vivo) ──
@@ -4143,7 +4392,7 @@ function smallThumb(src){ // miniatura de ~160 px para el widget (la de la galer
 window.obrasnapGo=function(a){
   if(a==='foto'){closeViewer();switchTab('cam');setMode('foto');}
   else if(a==='mapa'){switchTab('map');}
-  else if(a==='seccion'){switchTab('map');setTimeout(()=>secOpen(),300);}
+  else if(a==='seccion'){if(state.secc){SV.follow=true;switchTab('sec');}else switchTab('map');}
   else if(a==='enviar'){switchTab('gallery');openExport();const r=document.getElementById('exp-range');r.value='today';updateExportCount();openWaPackages();}
 };
 
@@ -4180,9 +4429,10 @@ function secQuick(sec){
 const SECM_QUICK=[['ceros','Entre ceros'],['corona','Corona'],['calzada','Calzada'],['taludIzq','Talud izq.'],['taludDer','Talud der.'],['piedra','A nivel de piedra']];
 function secmOpen(idx){
   if(!state.secc)return;SECM.open=true;SECM.idx=idx??SEC.idx;SECM.pts=[];SECM.quick='ceros';SECM.view=null;
+  document.querySelector('#secm .head-back').textContent=state.tab==='sec'?'‹ Secciones':'‹ Mapa';
   document.getElementById('secm').classList.add('open');secmPaint();
 }
-function secmClose(){SECM.open=false;document.getElementById('secm').classList.remove('open');}
+function secmClose(){SECM.open=false;document.getElementById('secm').classList.remove('open');if(state.tab==='sec'){if(SV.idx!==SECM.idx){SV.idx=SECM.idx;SV.follow=false;}svPaint();}}
 function secmStep(d){SECM.alt=[];SECM.idx=Math.max(0,Math.min(state.secc.S.length-1,SECM.idx+d));SECM.view=null;if(!SECM.quick)SECM.pts=[];secmPaint();}
 function secmQuick(k){SECM.quick=k;SECM.pts=[];SECM.alt=[];secmPaint();}
 function secmUndo(){if(SECM.quick){SECM.quick=null;SECM.pts=[];}else SECM.pts.pop();secmPaint();}
@@ -4254,13 +4504,13 @@ function secmSvgBody(sec,M,marks){
   const{X,Y,Wd,Hd}=M;
   const ps=p=>{const o=[];for(let i=0;i<p.length;i+=2)o.push(X(p[i]).toFixed(1)+','+Y(p[i+1]).toFixed(1));return o.join(' ');};
   const pl=(p,c,w,d)=>p?`<polyline points="${ps(p)}" fill="none" stroke="${c}" stroke-width="${w}" ${d?'stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`:'';
-  let svg='';
-  if(sec.t)svg+=`<polygon points="${ps(sec.t)} ${X(sec.t[sec.t.length-2]).toFixed(1)},${Hd+5} ${X(sec.t[0]).toFixed(1)},${Hd+5}" fill="#e9dcc0"/>`+pl(sec.t,'#8c6f49',2);
-  Object.values(sec.x||{}).forEach((p,i)=>svg+=pl(p,['#7c3aed','#0f766e','#be123c'][i%3],2,1));
-  svg+=pl(sec.b,'#6b7280',2)+pl(sec.r,'#1f3a5f',3)+`<line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${Hd}" stroke="#1f3a5f" stroke-dasharray="3 4"/>`;
+  const P=secPal();let svg='';
+  if(sec.t)svg+=`<polygon points="${ps(sec.t)} ${X(sec.t[sec.t.length-2]).toFixed(1)},${Hd+5} ${X(sec.t[0]).toFixed(1)},${Hd+5}" fill="${P.tnFill}"/>`+pl(sec.t,P.tn,2);
+  Object.entries(sec.x||{}).forEach(([id,p],i)=>svg+=pl(p,secExtraColor(id,i,P),2,1));
+  svg+=pl(sec.b,P.sub,2.2)+pl(sec.r,P.ras,3)+`<line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${Hd}" stroke="${P.axis}" stroke-dasharray="3 4"/>`;
   if(marks!==false){
-    secVertices(sec).filter(v=>v.surf!=='t').forEach(v=>svg+=`<circle cx="${X(v.o).toFixed(1)}" cy="${Y(v.z).toFixed(1)}" r="3.5" fill="#fff" stroke="#1f3a5f" stroke-width="1.5"/>`);
-    secIntersections(sec).forEach(v=>{const x=X(v.o),y=Y(v.z);svg+=`<path d="M${x-4.5} ${y}L${x} ${y-4.5}L${x+4.5} ${y}L${x} ${y+4.5}Z" fill="#fff" stroke="#e11d48" stroke-width="1.6"/>`;});
+    secVertices(sec).filter(v=>v.surf!=='t').forEach(v=>svg+=`<circle cx="${X(v.o).toFixed(1)}" cy="${Y(v.z).toFixed(1)}" r="3.5" fill="${P.dot}" stroke="${P.sub}" stroke-width="1.5"/>`);
+    secIntersections(sec).forEach(v=>{const x=X(v.o),y=Y(v.z);svg+=`<path d="M${x-4.5} ${y}L${x} ${y-4.5}L${x+4.5} ${y}L${x} ${y+4.5}Z" fill="${P.dot}" stroke="${P.meas}" stroke-width="1.6"/>`;});
   }
   return svg;
 }
@@ -4268,14 +4518,14 @@ function secmPaint(){
   if(!SECM.open)return;const X0=state.secc,sec=X0.S[SECM.idx];
   if(!SECM.view)SECM.view=secmBaseView(sec);
   document.getElementById('secm-pk').textContent='Sección '+fmtPK(sec.s);
-  const M=secmMap(),{X,Y,Wd,Hd}=M;
+  const M=secmMap(),{X,Y,Wd,Hd}=M,PL=secPal();
   let svg=`<svg width="${Wd}" height="${Hd}">`+secmSvgBody(sec,M);
   const r=secmResult(),P=r?[r.A,r.B]:SECM.pts;
   if(r){const ax=X(r.A.o),ay=Y(r.A.z),bx=X(r.B.o),by=Y(r.B.z),dy=Math.max(14,Math.min(ay,by)-26);
-    svg+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#e11d48" stroke-width="2.5"/><line x1="${ax}" y1="${dy}" x2="${bx}" y2="${dy}" stroke="#e11d48" stroke-width="1.5"/>`+
-      `<line x1="${ax}" y1="${dy-6}" x2="${ax}" y2="${ay}" stroke="#e11d48" stroke-dasharray="3 3"/><line x1="${bx}" y1="${dy-6}" x2="${bx}" y2="${by}" stroke="#e11d48" stroke-dasharray="3 3"/>`+
-      `<rect x="${(ax+bx)/2-34}" y="${dy-20}" width="68" height="18" rx="5" fill="#e11d48"/><text x="${(ax+bx)/2}" y="${dy-7}" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="12" fill="#fff">${r.hz.toFixed(2)} m</text>`;}
-  P.forEach((p,i)=>svg+=`<circle cx="${X(p.o)}" cy="${Y(p.z)}" r="7" fill="#fff" stroke="#e11d48" stroke-width="3"/><text x="${X(p.o)+9}" y="${Y(p.z)+18}" font-family="Barlow" font-weight="700" font-size="12" fill="#e11d48">${'AB'[i]}</text>`);
+    svg+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${PL.meas}" stroke-width="2.5"/><line x1="${ax}" y1="${dy}" x2="${bx}" y2="${dy}" stroke="${PL.meas}" stroke-width="1.5"/>`+
+      `<line x1="${ax}" y1="${dy-6}" x2="${ax}" y2="${ay}" stroke="${PL.meas}" stroke-dasharray="3 3"/><line x1="${bx}" y1="${dy-6}" x2="${bx}" y2="${by}" stroke="${PL.meas}" stroke-dasharray="3 3"/>`+
+      `<rect x="${(ax+bx)/2-34}" y="${dy-20}" width="68" height="18" rx="5" fill="${PL.meas}"/><text x="${(ax+bx)/2}" y="${dy-7}" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="12" fill="#fff">${r.hz.toFixed(2)} m</text>`;}
+  P.forEach((p,i)=>svg+=`<circle cx="${X(p.o)}" cy="${Y(p.z)}" r="7" fill="${PL.dot}" stroke="${PL.meas}" stroke-width="3"/><text x="${X(p.o)+9}" y="${Y(p.z)+18}" font-family="Barlow" font-weight="700" font-size="12" fill="${PL.meas}">${'AB'[i]}</text>`);
   document.getElementById('secm-svgbox').innerHTML=svg+'</svg>';
   const qs=secQuick(sec);
   const alt=document.getElementById('secm-alt');alt.innerHTML=SECM.alt&&SECM.alt.length&&!SECM.quick?'<span>¿Cuál punto?</span>'+SECM.alt.slice(0,4).map((v,i)=>`<button onclick="secmPickAlt(${i})" class="${SECM.pts.length&&SECM.pts[SECM.pts.length-1].name===v.name?'on':''}">${v.name}</button>`).join(''):'';
@@ -4296,18 +4546,18 @@ function secmTap(x,y,fromLoupe){
 // lupa: el área bajo el dedo ampliada, con la cruz del dedo y el punto donde se va a enganchar
 function secmLoupe(x,y){
   const sec=state.secc.S[SECM.idx],M=secmMap(),lp=document.getElementById('secm-loupe'),lb=document.getElementById('secm-loupe-lbl');
-  const S=124,R=S/2,v=SECM.view,zv={...v,k:v.k*3,cx:M.O(x),cz:M.Z(y)};
+  const S=124,R=S/2,v=SECM.view,zv={...v,k:v.k*3,cx:M.O(x),cz:M.Z(y)},P=secPal();
   const ML=secmMapV(zv,S,S);
   // misma relación de escalas que la vista (las alturas no se deforman distinto en la lupa)
   ML.sz=ML.sx*(M.sz/M.sx);ML.Y=z=>S/2-(z-zv.cz)*ML.sz;
   const{best}=secmSnap(sec,M,x,y);
   let body=secmSvgBody(sec,ML);
-  body+=`<path d="M${R-9} ${R}H${R+9}M${R} ${R-9}V${R+9}" stroke="rgba(0,0,0,.55)" stroke-width="1"/>`;
-  if(best){const bx=ML.X(best.o),by=ML.Y(best.z);body+=`<line x1="${R}" y1="${R}" x2="${bx}" y2="${by}" stroke="#e11d48" stroke-dasharray="3 3"/><circle cx="${bx}" cy="${by}" r="7" fill="#fff" stroke="#e11d48" stroke-width="3"/><circle cx="${bx}" cy="${by}" r="2.2" fill="#e11d48"/>`;}
+  body+=`<path d="M${R-9} ${R}H${R+9}M${R} ${R-9}V${R+9}" stroke="${P.tx2}" stroke-width="1"/>`;
+  if(best){const bx=ML.X(best.o),by=ML.Y(best.z);body+=`<line x1="${R}" y1="${R}" x2="${bx}" y2="${by}" stroke="${P.meas}" stroke-dasharray="3 3"/><circle cx="${bx}" cy="${by}" r="7" fill="${P.dot}" stroke="${P.meas}" stroke-width="3"/><circle cx="${bx}" cy="${by}" r="2.2" fill="${P.meas}"/>`;}
   const box=document.getElementById('secm-draw'),W=box.clientWidth;
   let lx=x-R,ly=y-S-40;if(ly<2){ly=Math.max(2,y-R);lx=x<W/2?x+40:x-S-40;}lx=Math.max(2,Math.min(W-S-2,lx));
   lp.style.left=lx+'px';lp.style.top=ly+'px';lp.style.display='block';
-  lp.innerHTML=`<svg width="${S}" height="${S}" style="background:#fff">${body}</svg>`;
+  lp.innerHTML=`<svg width="${S}" height="${S}" style="background:${P.bg}">${body}</svg>`;
   lb.textContent=best?best.name:'Sin punto cerca';lb.style.display='block';
   const lw=lb.offsetWidth;lb.style.left=Math.max(4+lw/2,Math.min(W-4-lw/2,lx+R))+'px';lb.style.top=(ly+S+4)+'px';
 }
@@ -4555,7 +4805,7 @@ function drawMeasure(){
     for(let i=1;i<P.length;i++){const a=toScreen(P[i-1].lat,P[i-1].lon),b=toScreen(P[i].lat,P[i].lon);if(Math.hypot(a.x-b.x,a.y-b.y)>60)tag((a.x+b.x)/2+4,(a.y+b.y)/2-4,fmtM(geoDist(P[i-1],P[i]).d,1));}
     P.forEach((p,i)=>dot(p,false,MEAS.mode==='ab'?(i?'B':'A'):null));
   }
-  if(infoPt&&!MEAS.mode){const q=toScreen(infoPt.lat,infoPt.lon);mapCtx.beginPath();mapCtx.arc(q.x,q.y,8,0,7);mapCtx.fillStyle='rgba(31,58,95,.18)';mapCtx.fill();mapCtx.lineWidth=2.5;mapCtx.strokeStyle='#1f3a5f';mapCtx.stroke();
+  if(infoPt&&!MEAS.mode){const q=toScreen(infoPt.lat,infoPt.lon);mapCtx.beginPath();mapCtx.arc(q.x,q.y,8,0,7);mapCtx.fillStyle='rgba(115,115,115,.2)';mapCtx.fill();mapCtx.lineWidth=2.5;mapCtx.strokeStyle='#1f3a5f';mapCtx.stroke();
     mapCtx.beginPath();mapCtx.moveTo(q.x-13,q.y);mapCtx.lineTo(q.x+13,q.y);mapCtx.moveTo(q.x,q.y-13);mapCtx.lineTo(q.x,q.y+13);mapCtx.lineWidth=1.2;mapCtx.stroke();}
   const g=state.goTarget;
   if(g&&(MEAS.mode==='go'||!MEAS.mode)){
@@ -4634,6 +4884,7 @@ window.obrasnapBack=function(){
   const open=id=>document.getElementById(id).classList.contains('open');
   if(open('log-view')){closeLog();return true;}
   if(open('secm')){secmClose();return true;}
+  if(state.tab==='sec'&&SV.tab!=='ficha'){SV.tab='ficha';svPaint();return true;}
   if(open('prev-full')){closePrevFull();return true;}
   if(open('settings')){settingsBack();return true;}
   if(open('viewer')){closeViewer();return true;}
@@ -5330,28 +5581,47 @@ function restoreSettings(){
 // ── CONFIG: menú y pantallas ──
 state.cfgPage=null;
 const CFG_MENU=[
-  {group:'App',items:[
+  {group:'Obra',items:[
+    {page:'eje',icon:'eje',title:'Eje, secciones y capas',sum:()=>{const c=t=>state.layers.filter(L=>(L.type||'kml')===t).length,parts=[state.secc?state.secc.S.length+' secciones':'',c('kml')?c('kml')+' KMZ':'',c('dxf')?c('dxf')+' DXF':'',c('csv')?c('csv')+' CSV':''].filter(Boolean);return (state.routeName?'Eje '+state.routeName:'Sin eje')+(parts.length?' · '+parts.join(' · '):'');}},
+    {page:'actividades',icon:'tag',title:'Actividades',sum:()=>state.activity?'Actual: '+state.activity:`${(state.activities||[]).length} actividades frecuentes`},
+  ]},
+  {group:'Foto',items:[
     {action:()=>openSettings('stamp'),icon:'≡',title:'Datos en la foto',sum:()=>`${SETTINGS_SCHEMA.find(x=>x.title==='Estilo').sum(state.stampStyle)} · ${optLabel('pkFmt',state.stampStyle.pkFmt)}`},
     {action:()=>openSettings('camara'),icon:'◉',title:'Cámara',sum:()=>SETTINGS_SCHEMA.find(x=>x.title==='Cámara').sum(state.stampStyle)},
-    {action:()=>togglePkNotify(),icon:'⌖',title:'PK en la barra de notificaciones',show:()=>!!(NATIVE&&NATIVE.setPkNotify),sum:()=>pkNotifyOn()?'Encendido · también con la app cerrada · toca para apagar':'Apagado · toca para encender'},
   ]},
-  {group:'Obra',items:[
-    {page:'actividades',icon:'✎',title:'Actividades',sum:()=>state.activity?'Actual: '+state.activity:`${(state.activities||[]).length} actividades frecuentes`},
-    {page:'eje',icon:'⌇',title:'Capas y planos',sum:()=>{const c=t=>state.layers.filter(L=>(L.type||'kml')===t).length,parts=[c('kml')?c('kml')+' KMZ':'',c('dxf')?c('dxf')+' DXF':'',c('csv')?c('csv')+' CSV':''].filter(Boolean);return (state.routeCoords.length?`Eje ${state.routeName}${state.pkTable?' (PK calibrado)':''}`:'Sin eje cargado')+(parts.length?' · '+parts.join(' · '):'');}},
-    {page:'obras',icon:'▦',title:'Obras',sum:()=>state.obra?`${state.obra} · ${profiles.length} en este teléfono`:'Sin obra configurada · toca para importar o crear'},
+  {group:'App',items:[
+    {page:'apariencia',icon:'◐',title:'Tema',sum:()=>APP_THEMES[currentTheme()].name},
+    {action:()=>{togglePkNotify();setTimeout(renderCfgMenu,300);},icon:'pin',title:'PK en notificaciones',show:()=>!!(NATIVE&&NATIVE.setPkNotify),sum:()=>pkNotifyOn()?'Encendido · también con la app cerrada':'Apagado · toca para encender',sw:()=>pkNotifyOn()},
+    {page:'app',icon:'↻',title:'Versiones',show:()=>!!NATIVE,sum:()=>{const i=appInfo();return i?`ObraSnap ${i.versionName}${state.update?' · ¡hay versión nueva!':' · al día'}`:'';}},
+    {page:'diag',icon:'pulse',title:'Diagnóstico',sum:()=>state.lastError?'Último error: '+state.lastError:`Versión ${APP_VERSION} · sin errores`},
   ]},
-  {group:'Sistema',items:[
-    {page:'apariencia',icon:'◐',title:'Apariencia',sum:()=>APP_THEMES[currentTheme()].name},
-    {page:'app',icon:'↻',title:'Versiones',show:()=>!!NATIVE,sum:()=>{const i=appInfo();return i?`ObraSnap ${i.versionName}${state.update?' · ¡hay versión nueva!':''}`:'';}},
-    {page:'diag',icon:'⚑',title:'Diagnóstico',sum:()=>state.lastError?'Último error: '+state.lastError:`Versión ${APP_VERSION} · sin errores`},
-  ]},
+];
+// accesos rápidos de la pantalla Más (lo nuevo entra aquí sin tocar el menú de abajo)
+const MAS_QUICK=[
+  {icon:'share',t:'Compartir obra',f:()=>exportProfile()},
+  {icon:'doc',t:'Reporte de fotos',f:()=>{switchTab('gallery');openExport();}},
+  {icon:'rule',t:'Medir en mapa',f:()=>{switchTab('map');setTimeout(()=>measOpen(),200);}},
+  {icon:'target',t:'Replanteo',soon:true},
 ];
 function renderCfgMenu(){
   const box=document.getElementById('cfg-menu');box.innerHTML='';
+  const svg=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${MENU_ICONS[k]||''}</svg>`;
+  // obra activa
+  const ob=el('button','mas-obra');ob.onclick=()=>cfgPage('obras');
+  ob.innerHTML=`${svg('▦')}<span><b></b><small></small></span><em>Cambiar</em>`;
+  ob.querySelector('b').textContent=state.obra||'Sin obra';
+  ob.querySelector('small').textContent=state.obra?[state.routeName?'Eje '+state.routeName:'',state.secc?state.secc.S.length+' secciones':'',state.layers.length?state.layers.length+(state.layers.length===1?' capa':' capas'):''].filter(Boolean).join(' · ')||'Sin eje':'Toca para crear o importar una obra';
+  box.appendChild(ob);
+  const q=el('div','mas-quick');
+  MAS_QUICK.forEach(it=>{const b=el('button',it.soon?'soon':'');b.innerHTML=`${svg(it.icon)}<span>${it.t}${it.soon?'<small>pronto</small>':''}</span>`;b.onclick=it.soon?()=>showToast('Replanteo: próximamente'):it.f;q.appendChild(b);});
+  box.appendChild(q);
   CFG_MENU.forEach(g=>{
-    if(g.group)box.appendChild(el('div','config-label',g.group));
+    box.appendChild(el('div','config-label',g.group));
     const card=el('div','menu-card');
-    g.items.filter(it=>!it.show||it.show()).forEach(it=>card.appendChild(menuItem(it.icon,it.title,it.sum(),it.action||(()=>cfgPage(it.page)))));
+    g.items.filter(it=>!it.show||it.show()).forEach(it=>{
+      const m=menuItem(it.icon,it.title,it.sum(),it.action||(()=>cfgPage(it.page)));
+      if(it.sw){const ch=m.querySelector('.menu-ch');ch.className='menu-sw'+(it.sw()?' on':'');ch.textContent='';}
+      card.appendChild(m);});
     box.appendChild(card);
   });
 }
@@ -5361,7 +5631,7 @@ function cfgPage(p){
   document.getElementById('cfg-menu').style.display=p?'none':'';
   document.getElementById('cfg-back').style.display=p?'inline-block':'none';
   const pg=p&&document.querySelector(`.cfg-page[data-page="${p}"]`);
-  document.getElementById('cfg-title').textContent=pg?pg.dataset.title:'Configuración';
+  document.getElementById('cfg-title').textContent=pg?pg.dataset.title:'Más';
   document.getElementById('config-screen').scrollTop=0;
   if(p==='diag')updateDiag();
   if(!p)renderCfgMenu();
@@ -5386,13 +5656,13 @@ Unzip nativo: ${typeof DecompressionStream!=='undefined'?'sí':'no (usa JSZip/in
 }
 
 // ── APARIENCIA DE LA APP (colores + ícono) ──
-const APP_THEMES={arena:{icon:'icon-192.png',name:'Arena'},senal:{icon:'icon-senal-192.png',name:'Señalética'}};
+const APP_THEMES={arena:{icon:'icon-192.png',name:'Blanco'},senal:{icon:'icon-192.png',name:'Oscuro'}};
 function currentTheme(){return document.documentElement.dataset.theme==='senal'?'senal':'arena';}
 function paintTheme(){
   const t=currentTheme();
   document.getElementById('fav').href=APP_THEMES[t].icon;document.getElementById('fav2').href=APP_THEMES[t].icon;
   document.querySelectorAll('.theme-pick button').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));
-  document.getElementById('theme-note').textContent='Solo cambia los colores de la app; el ícono del teléfono no cambia.';
+  document.getElementById('theme-note').textContent='Solo cambia los colores de la app; el ícono del teléfono no cambia. Las fotos no cambian.';
   drawMap();
 }
 function setAppTheme(t){
@@ -5437,17 +5707,18 @@ function switchTab(tab){
   if(tab==='config')updateDiag();
   // fundido: la pantalla anterior se queda debajo mientras aparece la nueva
   if(prev&&prev!==tab){const pe=document.getElementById(prev+'-screen');pe.classList.add('leaving');clearTimeout(pe._lv);pe._lv=setTimeout(()=>pe.classList.remove('leaving'),300);}
-  ['cam','map','gallery','config'].forEach(t=>{
+  ['cam','map','sec','gallery','config'].forEach(t=>{
     document.getElementById(t+'-screen').classList.toggle('active',t===tab);
     document.getElementById('tab-'+t).classList.toggle('active',t===tab);
   });
   if(tab==='map'){resizeMap();drawMap();}
+  if(tab==='sec')svShow();
   syncBars();
 }
 // Barras del teléfono (hora/batería arriba y botones de Android abajo) del color de la pantalla
 function syncBars(){
   const cam=state.tab==='cam',cs=getComputedStyle(document.documentElement);
-  const top=cam?'#000000':(cs.getPropertyValue('--bg2').trim()||'#fbf6ec'),bot=cam?'#000000':(cs.getPropertyValue('--bg').trim()||'#f3ead8');
+  const top=cam?'#000000':(cs.getPropertyValue('--bg2').trim()||'#ffffff'),bot=cam?'#000000':(cs.getPropertyValue('--bg').trim()||'#ffffff');
   const lum=h=>{const n=parseInt(h.replace('#','').slice(0,6),16);return(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255;};
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=top;
   if(NATIVE&&NATIVE.setBars){try{NATIVE.setBars(top,bot,lum(top)>0.6);}catch(e){}}
@@ -5474,12 +5745,12 @@ window.addEventListener('load',()=>{
   renderActivities();
   restoreRoute();
   // primera vez: se crea la obra con lo que haya y se carga el eje incluido en la app
-  initProfiles().then(first=>{
+  const camReady=Promise.race([startCamera().catch(()=>{}),new Promise(r=>setTimeout(r,1200))]);
+  camReady.then(()=>new Promise(r=>setTimeout(r,60))).then(()=>initProfiles()).then(first=>{
     if(!state.obra&&!state.routeCoords.length)setTimeout(()=>showToast('Configura tu obra en Config → Obras'),1500);
     if(NATIVE&&NATIVE.ready)NATIVE.ready(); // ya se pueden recibir archivos .obrasnap
   });
   loadPhotos();
-  startCamera();
   startGPS();
   setInterval(computePK,5000);
   setInterval(camWatchdog,2000);
