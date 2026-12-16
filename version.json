@@ -1,6 +1,6 @@
 {
-  "versionCode": 36,
-  "versionName": "2.34",
+  "versionCode": 37,
+  "versionName": "3.0.0",
   "apk": "https://2351102227luis-source.github.io/obrasnap/descargas/ObraSnap.apk",
-  "notas": "Varios ejes: ramas y gasas de entronques con su propio PK y secciones; la app elige sola el eje más cercano o lo fijas con el candado, y el sello dice en qué rama estás. Secciones de ISTRAM con izquierda y derecha correctas (mirando a PK creciente). PK del eje más legibles en el mapa."
+  "notas": "ObraSnap 3.0: varios ejes (ramas y gasas de entronques con su propio PK y secciones; la app elige sola el eje o lo fijas con el candado; el sello dice en qué rama estás). Secciones de ISTRAM con izquierda y derecha correctas, mirando a PK creciente. Ejes y PK dibujados desde el LandXML. Capas: al cargar un archivo le pones nombre, y en el mapa las capas internas se despliegan solo si las tocas."
 }
