@@ -98,13 +98,13 @@ body.cam-on .nav-btn.active{color:#f5f5f5;}
 @keyframes focusring{0%{opacity:1;transform:scale(1.4);}35%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(1);}}
 #video-wrap{touch-action:none;}
 #stamp-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
-#cam-bottom{padding:2px 0 8px;background:#000;position:relative;}
-#btn-rot180{display:none;position:absolute;right:18px;top:-64px;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.55);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;font:700 10px var(--sans);cursor:pointer;z-index:5;transition:transform .3s;}
+#cam-bottom{padding:2px 0 8px;background:#000;}
+#btn-rot180{display:none;position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.5);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;font:700 9px var(--sans);cursor:pointer;z-index:6;}
 #btn-rot180.on{border-color:#ffd60a;color:#ffd60a;}
 body.rotlock #btn-rot180{display:none!important;}
 body.rotlock #btn-flash svg,body.rotlock #btn-act svg,body.rotlock #btn-note svg,body.rotlock #btn-flip svg,body.rotlock #thumb-img{transform:none!important;}
-body[data-rot="-90"] #btn-rot180{display:flex;transform:rotate(90deg);}
-body[data-rot="90"] #btn-rot180{display:flex;transform:rotate(-90deg);}
+body[data-rot="-90"] #btn-rot180{display:flex;right:56px;transform:rotate(90deg);}
+body[data-rot="90"] #btn-rot180{display:flex;left:12px;transform:rotate(-90deg);}
 #zoom-row{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(0,0,0,.28);padding:5px 3px;border-radius:20px;}
 #zoom-row:empty{display:none;}
 #zoom-row.left{right:auto;left:8px;}
@@ -657,6 +657,7 @@ input[type=file]{display:none;}
         </div>
       </div>
       <div id="video-area">
+        <button id="btn-rot180" onclick="rot180Toggle()" aria-label="Voltear la foto 180°"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7M20 3.5v5.2h-5.2"/><path d="M20 12a8 8 0 01-13.7 5.6L4 15.3M4 20.5v-5.2h5.2"/></svg><span>180°</span></button>
         <div id="video-wrap">
           <video id="video" autoplay playsinline muted poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
           <div id="cam-loading">Abriendo cámara…</div>
@@ -674,7 +675,6 @@ input[type=file]{display:none;}
         </div>
       </div>
       <div id="cam-bottom">
-        <button id="btn-rot180" onclick="rot180Toggle()" aria-label="Voltear la foto 180°"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7M20 3.5v5.2h-5.2"/><path d="M20 12a8 8 0 01-13.7 5.6L4 15.3M4 20.5v-5.2h5.2"/></svg><span>180°</span></button>
         <div id="mode-row">
           <button class="mode on" data-mode="foto" onclick="setMode('foto')">FOTO</button>
           <button class="mode" data-mode="video" onclick="setMode('video')">VIDEO</button>
