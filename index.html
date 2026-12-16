@@ -147,7 +147,7 @@ body.cam-tall #cam-top{position:absolute;left:0;right:0;top:0;z-index:6;backgrou
 .sheet-bg.open{display:flex;}
 #loupe{display:none;position:absolute;width:124px;height:124px;border-radius:50%;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:5;}
 #loupe-lbl{display:none;position:absolute;transform:translateX(-50%);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 8px;border-radius:10px;background:#e11d48;color:#fff;font-family:var(--sans);font-size:12px;font-weight:600;pointer-events:none;z-index:5;}
-#map-layers{display:none;position:absolute;left:10px;right:68px;top:62px;max-height:calc(100% - 140px);overflow-y:auto;background:var(--chip-bg);border:1px solid var(--surface2);border-radius:14px;padding:6px 10px 8px;box-shadow:0 2px 10px rgba(0,0,0,.2);z-index:4;}
+#map-layers{display:none;position:absolute;left:10px;right:68px;top:118px;max-height:calc(100% - 140px);overflow-y:auto;background:var(--chip-bg);border:1px solid var(--surface2);border-radius:14px;padding:6px 10px 8px;box-shadow:0 2px 10px rgba(0,0,0,.2);z-index:4;}
 #map-layers.open{display:block;}
 .ml-head{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 6px;}
 .ml-head b{font-family:var(--cond);font-size:15px;color:var(--accent);}
@@ -161,14 +161,14 @@ body.cam-tall #cam-top{position:absolute;left:0;right:0;top:0;z-index:6;backgrou
 .ml-sub{padding-left:26px;min-height:36px;font-size:12.5px;}
 .ml-dot{font-size:13px;}
 .ml-axis{cursor:default;}
-#map-info{display:none;position:absolute;left:10px;right:68px;bottom:12px;background:var(--chip-bg);border:1px solid var(--surface2);border-radius:14px;padding:8px 10px 10px;box-shadow:0 2px 10px rgba(0,0,0,.2);}
+#map-info{display:none;position:absolute;left:10px;right:68px;bottom:76px;background:var(--chip-bg);border:1px solid var(--surface2);border-radius:14px;padding:8px 10px 10px;box-shadow:0 2px 10px rgba(0,0,0,.2);}
 #map-info.open{display:block;}
 .mi-top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
 .mi-top b{font-size:14.5px;font-weight:700;color:var(--accent);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 #mi-rows{font-family:var(--mono);font-size:11.5px;color:var(--text);white-space:pre-line;margin-top:4px;line-height:1.5;}
 #mi-acts{display:flex;gap:6px;margin-top:8px;}
 #mi-acts button{flex:1;height:32px;border-radius:8px;border:1px solid var(--surface2);background:var(--bg);color:var(--accent);font-family:var(--sans);font-size:12.5px;font-weight:600;cursor:pointer;}
-#sec-card{display:none;position:absolute;left:10px;right:68px;bottom:12px;max-height:calc(100% - 80px);overflow-y:auto;background:var(--chip-bg);border:1px solid var(--surface2);border-radius:14px;padding:8px 10px 10px;box-shadow:0 2px 10px rgba(0,0,0,.2);z-index:4;}
+#sec-card{display:none;position:absolute;left:10px;right:68px;bottom:76px;max-height:calc(100% - 80px);overflow-y:auto;background:var(--chip-bg);border:1px solid var(--surface2);border-radius:14px;padding:8px 10px 10px;box-shadow:0 2px 10px rgba(0,0,0,.2);z-index:4;}
 #sec-card.open{display:block;}
 .sec-head{display:flex;gap:6px;align-items:center;}
 .sec-head button{width:38px;height:36px;border-radius:9px;border:1px solid var(--surface2);background:var(--bg);color:var(--accent);font-size:20px;font-weight:700;cursor:pointer;flex-shrink:0;}
@@ -310,8 +310,9 @@ body.cam-tall #cam-top{position:absolute;left:0;right:0;top:0;z-index:6;backgrou
 .secm-acts{display:flex;gap:6px;margin:6px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));}
 .secm-acts button{flex:1;padding:10px;border-radius:9px;border:1px solid var(--surface2);background:var(--bg2);color:var(--accent);font:600 13px var(--sans);cursor:pointer;}
 #sec-svg{cursor:zoom-in;}
-#meas-bar{display:none;position:absolute;left:10px;right:68px;bottom:12px;background:var(--chip-bg);border:1px solid var(--surface2);border-radius:14px;padding:8px 10px 10px;box-shadow:0 2px 10px rgba(0,0,0,.2);}
+#meas-bar{display:none;position:absolute;left:10px;right:68px;bottom:76px;background:var(--chip-bg);border:1px solid var(--surface2);border-radius:14px;padding:8px 10px 10px;box-shadow:0 2px 10px rgba(0,0,0,.2);}
 #meas-bar.open{display:block;}
+#meas-modes{display:none!important;}
 #meas-modes{display:flex;gap:4px;}
 #meas-modes button{flex:1;height:32px;border-radius:8px;border:1px solid var(--surface2);background:var(--bg);color:var(--text);font-family:var(--sans);font-size:12.5px;font-weight:600;cursor:pointer;padding:0 4px;}
 #meas-modes button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
@@ -324,6 +325,11 @@ body.cam-tall #cam-top{position:absolute;left:0;right:0;top:0;z-index:6;backgrou
 #meas-acts{display:flex;gap:6px;margin-top:8px;}
 #meas-acts button{flex:1;height:32px;border-radius:8px;border:1px solid var(--surface2);background:var(--bg);color:var(--accent);font-family:var(--sans);font-size:12.5px;font-weight:600;cursor:pointer;}
 #meas-acts button:disabled{opacity:.4;}
+#pts-layers{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;}#pts-layers:empty{display:none;}
+#pts-layers button{flex:0 0 auto;padding:6px 11px;border-radius:15px;border:1px solid var(--surface2);background:var(--bg);color:var(--text);font:600 12.5px var(--sans);white-space:nowrap;cursor:pointer;}
+#pts-layers button small{color:var(--text2);font-weight:500;margin-left:4px;}
+#pts-layers button.on{background:var(--text);color:var(--bg);border-color:var(--text);}#pts-layers button.on small{color:inherit;opacity:.75;}
+.pt-row.pk b{color:var(--accent);}
 #pts-count{font-size:11.5px;color:var(--text2);margin:6px 2px;}
 #pts-list{overflow-y:auto;flex:1;min-height:0;}
 .pt-row{display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;padding:9px 6px;border:none;border-bottom:1px solid var(--surface2);background:none;color:var(--text);font-family:var(--sans);cursor:pointer;}
@@ -522,20 +528,33 @@ button:disabled{opacity:.5;}
 /* ── MAP SCREEN ── */
 #map-screen{background:var(--bg);}
 #map-header{padding:12px 16px 10px;border-bottom:1px solid var(--surface);display:flex;align-items:center;justify-content:space-between;}
-#map-header h2{font-family:var(--cond);font-size:16px;font-weight:700;color:var(--accent);letter-spacing:.5px;}
+#map-header h2{font-family:var(--cond);font-size:19px;font-weight:700;color:var(--text);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 #map-kmz-name{font-size:11px;color:var(--text2);font-family:var(--mono);}
 #map-canvas-wrap{flex:1;position:relative;overflow:hidden;}
 #map-canvas{width:100%;height:100%;}
-#map-info-chip{position:absolute;top:10px;left:10px;right:10px;background:var(--chip-bg);border:1px solid var(--surface2);border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;}
-#map-pk-chip{font-family:var(--mono);font-size:15px;color:var(--accent);font-weight:bold;}
-#map-dist-chip{font-size:11px;color:var(--text2);}
-#map-ctrl{position:absolute;right:12px;bottom:76px;display:flex;flex-direction:column;gap:8px;}
+#map-info-chip{position:absolute;top:10px;left:50%;transform:translateX(-50%);max-width:calc(100% - 132px);background:var(--chip-bg);border:1px solid var(--surface2);border-radius:14px;padding:6px 16px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;}
+#map-pk-chip{font-family:var(--cond);font-weight:700;font-size:34px;line-height:1;letter-spacing:.3px;color:var(--text);white-space:nowrap;}
+#map-dist-chip{font-size:11.5px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+#map-ctrl{position:absolute;right:12px;top:calc(50% - 30px);transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;}
+#map-tl{position:absolute;left:12px;top:10px;display:flex;flex-direction:column;gap:8px;}
+#map-tl button,#btn-load-kmz-map{width:46px;height:46px;border-radius:12px;border:1px solid var(--surface2);background:var(--chip-bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;}
+#map-tl button svg,#btn-load-kmz-map svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+#map-tl button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
+#map-tools{position:absolute;left:10px;right:10px;bottom:8px;display:flex;gap:4px;background:var(--chip-bg);border:1px solid var(--surface2);border-radius:16px;padding:5px;box-shadow:0 2px 10px rgba(0,0,0,.12);z-index:3;}
+#map-tools button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:none;border-radius:11px;padding:6px 0 5px;color:var(--text2);font:600 10.5px var(--sans);cursor:pointer;}
+#map-tools button.on{background:var(--text);color:var(--bg);}
+#map-tools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+#map-reftog{display:none;position:absolute;left:50%;top:76px;transform:translateX(-50%);max-width:calc(100% - 132px);align-items:center;gap:7px;background:var(--chip-bg);border:1px solid var(--surface2);border-radius:20px;padding:5px 6px 5px 12px;font:600 12.5px var(--sans);color:var(--text);white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer;z-index:2;}
+#map-reftog.show{display:flex;}
+#map-reftog i{font-style:normal;color:var(--text2);font-weight:500;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+#map-reftog .sw{flex:0 0 38px;height:22px;border-radius:11px;background:#c9c9c9;position:relative;transition:background .2s;}
+#map-reftog .sw::after{content:'';position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .2s;}
+#map-reftog.on .sw{background:#16a34a;}#map-reftog.on .sw::after{left:18px;}
 #map-ctrl button{width:46px;height:46px;border-radius:12px;border:1px solid var(--surface2);background:var(--chip-bg);color:var(--text);font-family:var(--sans);font-size:24px;font-weight:600;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.18);padding:0;}
 #map-ctrl button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 #map-ctrl button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);}
 #map-canvas{touch-action:none;}
-#btn-load-kmz-map{position:absolute;bottom:16px;right:16px;background:var(--accent2);border:none;border-radius:10px;padding:10px 16px;color:var(--on-accent);font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;}
-#btn-load-kmz-map svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;}
+#btn-load-kmz-map{position:absolute;top:10px;right:12px;z-index:2;}
 
 /* ── GALLERY SCREEN ── */
 #gallery-screen{background:var(--bg);}
@@ -699,8 +718,8 @@ input[type=file]{display:none;}
     <!-- ── MAP ── -->
     <div id="map-screen" class="screen">
       <div id="map-header">
-        <h2>Mapa de obra</h2>
-        <span id="map-kmz-name">sin KMZ</span>
+        <h2 id="map-title">ObraSnap</h2>
+        <span id="map-kmz-name" hidden>sin KMZ</span>
       </div>
       <div id="map-canvas-wrap">
         <canvas id="map-canvas"></canvas>
@@ -713,9 +732,6 @@ input[type=file]{display:none;}
           <button onclick="mapZoom(1/1.6)" aria-label="Alejar">−</button>
           <button id="map-locate" onclick="mapLocate()" aria-label="Mi ubicación"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>
           <button onclick="mapFitAll()" aria-label="Ver todo el eje"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
-          <button id="map-sec-btn" onclick="SEC.open?secClose():secOpen()" aria-label="Sección"><svg viewBox="0 0 24 24"><path d="M2 18h20"/><path d="M4 18l4-7h8l4 7"/><path d="M8 11h8"/></svg></button>
-          <button id="map-layers-btn" onclick="toggleMapLayers()" aria-label="Capas"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
-          <button id="map-measure" onclick="MEAS.mode?measClose():measOpen()" aria-label="Medir"><svg viewBox="0 0 24 24"><path d="M3 17.5L17.5 3l3.5 3.5L6.5 21z"/><path d="M7 13.5l1.8 1.8M10 10.5l2.5 2.5M13 7.5l1.8 1.8"/></svg></button>
         </div>
         <div id="sec-card">
           <div class="sec-head"><button onclick="secStep(-1)" aria-label="Sección anterior">‹</button><input id="sec-pk" inputmode="decimal" onkeydown="if(event.key==='Enter')secGo()" onchange="secGo()"><button onclick="secStep(1)" aria-label="Sección siguiente">›</button><button class="sec-x-btn" onclick="secClose()" aria-label="Cerrar">✕</button></div>
@@ -736,12 +752,22 @@ input[type=file]{display:none;}
           <div id="meas-res"><svg id="meas-arrow" viewBox="0 0 24 24"><path d="M12 2l6 18-6-4-6 4z"/></svg><b id="meas-out"></b></div>
           <div id="meas-sub"></div>
           <div id="meas-hint"></div>
-          <div id="meas-acts"><button id="meas-undo" onclick="measUndo()">Deshacer</button><button onclick="measClear()">Borrar</button><button onclick="openPoints()">Puntos del plano</button></div>
+          <div id="meas-acts"><button id="meas-undo" onclick="measUndo()">Deshacer</button><button onclick="measClear()">Borrar</button></div>
         </div>
-        <button id="btn-load-kmz-map" onclick="document.getElementById('kmzpick-bg').classList.add('open')">
+        <div id="map-tl">
+          <button id="map-layers-btn" onclick="toggleMapLayers()" aria-label="Capas"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+        </div>
+        <button id="btn-load-kmz-map" onclick="document.getElementById('kmzpick-bg').classList.add('open')" aria-label="Cargar capa o plano">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          Cargar capa
         </button>
+        <div id="map-reftog" onclick="refToggle()"><span>📷 En la foto:</span><i id="map-reftxt"></i><b class="sw"></b></div>
+        <div id="map-tools">
+          <button data-m="ab" onclick="mapTool('ab')"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M6.8 16.5l10.4-9" stroke-dasharray="2.5 2.5"/></svg>2 puntos</button>
+          <button data-m="go" onclick="mapTool('go')"><svg viewBox="0 0 24 24"><path d="M12 2.5l6.5 18-6.5-4-6.5 4z"/></svg>Ir a</button>
+          <button data-m="path" onclick="mapTool('path')"><svg viewBox="0 0 24 24"><path d="M3 19c4 0 4-6 8-6s4-8 10-8"/><circle cx="3" cy="19" r="1.6"/><circle cx="21" cy="5" r="1.6"/></svg>Tramo</button>
+          <button data-m="area" onclick="mapTool('area')"><svg viewBox="0 0 24 24"><path d="M4 7l7-4 9 6-3 11-11-2z"/></svg>Área</button>
+          <button onclick="openPoints()"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="9" cy="17" r="2"/></svg>Puntos</button>
+        </div>
         <input type="file" id="kmz-file-map" onchange="loadKMZ(this)">
         <input type="file" id="aux-file-map" onchange="loadAux(this)">
       </div>
@@ -1049,7 +1075,8 @@ input[type=file]{display:none;}
       <div class="sheet-box" style="max-height:80%;display:flex;flex-direction:column">
         <button class="sheet-back" onclick="closePoints()">‹ Regresar</button>
         <div class="modal-title">Puntos del plano</div>
-        <input type="search" id="pts-q" class="act-new" style="width:100%;padding:10px 12px;font-size:14px" placeholder="Buscar: BN-12, mojonera…" oninput="paintPoints()">
+        <input type="search" id="pts-q" class="act-new" style="width:100%;padding:10px 12px;font-size:14px" placeholder="Buscar: BN-12, mojonera o un PK (3+400)" oninput="paintPoints()">
+        <div id="pts-layers"></div>
         <div id="pts-count"></div>
         <div id="pts-list"></div>
       </div>
@@ -1764,7 +1791,7 @@ function resetMapView(){
   let minLat,maxLat,minLon,maxLon;
   if(state.routeCoords.length){const lats=state.routeCoords.map(p=>p.lat),lons=state.routeCoords.map(p=>p.lon);minLat=Math.min(...lats);maxLat=Math.max(...lats);minLon=Math.min(...lons);maxLon=Math.max(...lons);}
   else({minLat,maxLat,minLon,maxLon}=auxBounds());
-  const top=58,bottom=20;                         // espacio para el recuadro de PK de arriba
+  const top=74,bottom=76;                         // espacio para el PK de arriba y la barra de medidas
   state.mapScale=Math.min((mapW*0.82)/(((maxLon-minLon)||0.001)*c),((mapH-top-bottom)*0.9)/((maxLat-minLat)||0.001));
   const cLat=(minLat+maxLat)/2,cLon=(minLon+maxLon)/2;
   state.mapOffset={x:mapW/2-cLon*c*state.mapScale,y:top+(mapH-top-bottom)/2+cLat*state.mapScale};
@@ -1858,7 +1885,7 @@ function drawMapScale(MC){
   // barra de escala abajo a la izquierda
   const ppm=state.mapScale/111320;if(!ppm)return;
   const nice=[0.1,0.2,0.5,1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000];
-  const m=nice.find(v=>v*ppm>=70)||nice[nice.length-1],w=m*ppm,x=14,y=mapH-22;
+  const m=nice.find(v=>v*ppm>=70)||nice[nice.length-1],w=m*ppm,x=14,y=mapH-84;
   mapCtx.save();
   mapCtx.strokeStyle=MC.text;mapCtx.lineWidth=2;mapCtx.beginPath();
   mapCtx.moveTo(x,y-5);mapCtx.lineTo(x,y);mapCtx.lineTo(x+w,y);mapCtx.lineTo(x+w,y-5);mapCtx.stroke();
@@ -1867,6 +1894,8 @@ function drawMapScale(MC){
   mapCtx.restore();
 }
 function drawMap(){
+  {const t=document.getElementById('map-title'),n=state.obra||'ObraSnap';if(t&&t.textContent!==n)t.textContent=n;}
+  if(state.goTarget)refTogPaint();
   if(!mapCtx)return;
   if(state.tab&&state.tab!=='map')return; // el mapa se dibuja al abrirlo (switchTab llama drawMap)
   mapCtx.clearRect(0,0,mapW,mapH);
@@ -1874,11 +1903,6 @@ function drawMap(){
   const MC=mapColors();
   mapCtx.fillStyle=MC.bg;
   mapCtx.fillRect(0,0,mapW,mapH);
-  // grid lines subtle
-  mapCtx.strokeStyle=MC.grid;
-  mapCtx.lineWidth=1;
-  for(let x=0;x<mapW;x+=40){mapCtx.beginPath();mapCtx.moveTo(x,0);mapCtx.lineTo(x,mapH);mapCtx.stroke();}
-  for(let y=0;y<mapH;y+=40){mapCtx.beginPath();mapCtx.moveTo(0,y);mapCtx.lineTo(mapW,y);mapCtx.stroke();}
 
   if(!state.routeCoords.length&&!state.layers.length){
     mapCtx.fillStyle=MC.empty;
@@ -3884,6 +3908,7 @@ async function loadAux(input){
 async function addLayer(L){
   if(L.type==='csv'&&!L.pc)L.pc=PT_COLORS[state.layers.filter(x=>x.type==='csv').length%PT_COLORS.length];
   state.layers.push(L);
+  if(L.points&&L.points.some(p=>!p.t))ptsLayerSet(L.id); // lo que acabas de cargar es lo que quieres ver en Puntos
   paintLayers();drawMap();scheduleStamp();
   await storeActiveProfile();
   showToast('Capa agregada: '+L.name);
@@ -4282,11 +4307,11 @@ function secOpen(pk){
   const ml=document.getElementById('map-layers');if(ml.classList.contains('open'))toggleMapLayers();
   SEC.open=true;SEC.follow=pk==null;
   SEC.idx=secIndexAt(pk!=null?pk:(state.pk!=null?state.pk:state.secc.S[0].s));
-  document.getElementById('sec-card').classList.add('open');document.getElementById('map-sec-btn').classList.add('on');
-  document.getElementById('btn-load-kmz-map').style.display='none';
+  document.getElementById('sec-card').classList.add('open');
+  
   paintSec();
 }
-function secClose(){SEC.open=false;const c=document.getElementById('sec-card');if(!c)return;c.classList.remove('open');document.getElementById('map-sec-btn').classList.remove('on');if(!MEAS.mode&&!infoPt)document.getElementById('btn-load-kmz-map').style.display='';}
+function secClose(){SEC.open=false;const c=document.getElementById('sec-card');if(!c)return;c.classList.remove('open');}
 function secStep(d){if(!state.secc)return;SEC.follow=false;SEC.idx=Math.max(0,Math.min(state.secc.S.length-1,SEC.idx+d));paintSec();}
 function secGo(){const v=document.getElementById('sec-pk').value;const pk=parsePK(v);if(!v.trim()||!isFinite(pk))return;SEC.follow=false;SEC.idx=secIndexAt(pk);paintSec();document.getElementById('sec-pk').blur();}
 function secFollow(){SEC.follow=true;if(state.pk!=null)SEC.idx=secIndexAt(state.pk);paintSec();}
@@ -4940,11 +4965,11 @@ function showInfo(x,y){
   document.getElementById('mi-rows').textContent=rows.filter(Boolean).join('\n');
   document.getElementById('mi-sec').style.display=state.secc&&k&&k.off<300?'':'none';
   if(SEC.open)secClose();
-  card.classList.add('open');document.getElementById('btn-load-kmz-map').style.display='none';
+  card.classList.add('open');
   drawMap();
 }
 function infoSection(){const p=infoPt;if(!p)return;const k=pkOfPt(p);closeInfo();if(k)secOpen(k.pk);}
-function closeInfo(){infoPt=null;document.getElementById('map-info').classList.remove('open');if(!MEAS.mode)document.getElementById('btn-load-kmz-map').style.display='';drawMap();}
+function closeInfo(){infoPt=null;document.getElementById('map-info').classList.remove('open');drawMap();}
 function infoGo(){const p=infoPt;if(!p)return;closeInfo();measOpen();measMode('go');setGoTarget(p);drawMap();measPaint();}
 function infoMeasure(){const p=infoPt;if(!p)return;closeInfo();measOpen();measMode('ab');MEAS.pts=[p];drawMap();measPaint();}
 async function infoCopy(){
@@ -5036,14 +5061,14 @@ function measOpen(){
   if(SEC.open)secClose();
   if(infoPt){infoPt=null;document.getElementById('map-info').classList.remove('open');}
   document.getElementById('meas-bar').classList.add('open');
-  document.getElementById('map-measure').classList.add('on');
-  document.getElementById('btn-load-kmz-map').style.display='none';
+  mapToolsPaint();
+  
   if(!MEAS.mode)measMode(state.goTarget?'go':'ab');else measPaint();
 }
 function measClose(){
   document.getElementById('meas-bar').classList.remove('open');
-  document.getElementById('map-measure').classList.remove('on');
-  document.getElementById('btn-load-kmz-map').style.display='';
+  mapToolsPaint();
+  
   MEAS.mode=null;MEAS.pts=[];drawMap();
 }
 function measMode(m){
@@ -5061,11 +5086,19 @@ function measTap(x,y){
 }
 function measUndo(){if(MEAS.mode==='go'){setGoTarget(null);}else MEAS.pts.pop();drawMap();measPaint();}
 function measClear(){if(MEAS.mode==='go')setGoTarget(null);MEAS.pts=[];drawMap();measPaint();}
+function mapTool(m){if(MEAS.mode===m){measClose();return;}if(!MEAS.mode)measOpen();measMode(m);mapToolsPaint();}
+function mapToolsPaint(){document.querySelectorAll('#map-tools [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===MEAS.mode));refTogPaint();}
+// «En la foto: a 38 m de BN-12»: mismo ajuste que Configuración › Datos en la foto
+function refField(){return state.stampStyle.fields.find(f=>f.k==='ref');}
+function refTogPaint(){const t=document.getElementById('map-reftog');if(!t)return;const g=state.goTarget,f=refField();
+  const txt=g?(state.lat!=null?goRefText({lat:state.lat,lon:state.lon}):`a — m de ${g.kind==='libre'?'punto marcado':g.name}`):'';
+  t.classList.toggle('show',!!g&&!!f);t.classList.toggle('on',!!(f&&f.on));document.getElementById('map-reftxt').textContent=txt;}
+function refToggle(){const f=refField();if(!f)return;f.on=!f.on;saveSettings();scheduleStamp();refTogPaint();showToast(f.on?'La distancia al punto sale en la foto':'La distancia al punto ya no sale en la foto');}
 function goKey(){return 'obrasnap.goto.'+(state.profileId||'x');}
 function setGoTarget(p){
   state.goTarget=p?{lat:p.lat,lon:p.lon,name:p.name,kind:p.kind,z:p.z??null,d:p.d||''}:null;
   try{p?localStorage.setItem(goKey(),JSON.stringify(state.goTarget)):localStorage.removeItem(goKey());}catch(e){}
-  scheduleStamp();
+  scheduleStamp();refTogPaint();
 }
 function loadGoTarget(){try{const g=JSON.parse(localStorage.getItem(goKey())||'null');state.goTarget=g&&isFinite(g.lat)&&isFinite(g.lon)?g:null;}catch(e){state.goTarget=null;}}
 // texto para la foto: "a 38 m de BN-12" (solo si hay un punto elegido en "Ir a punto" y GPS)
@@ -5104,7 +5137,7 @@ function measPaint(){
     if(!g)h='Toca una mojonera o punto del plano, o elige uno de la lista';
     else if(state.lat==null){main='—';sub=ptLine(g);h='Esperando señal GPS…';}
     else{const r=geoDist({lat:state.lat,lon:state.lon},g);main=fmtM(r.d,r.d<10?1:0);
-      sub=`${ptLine(g)} · hacia el ${cardinal(r.brg)} (${Math.round(r.brg)}°)\n${utmText(g)}`;
+      sub=`${g.kind==='pk'?g.name+' en el eje':ptLine(g)} · hacia el ${cardinal(r.brg)} (${Math.round(r.brg)}°)\n${utmText(g)}`;
       h=`Tu GPS: ±${Math.round(state.accuracy)} m — la distancia puede variar eso`;
       const ar=document.getElementById('meas-arrow');ar.style.display='';
       ar.style.transform=`rotate(${state.heading!=null?r.brg-state.heading:r.brg}deg)`;ar.title=state.heading!=null?'Hacia donde apunta el teléfono':'Norte arriba';}
@@ -5142,20 +5175,39 @@ function drawMeasure(){
 }
 // ── lista de puntos del plano (mojoneras, bancos, etc.) con buscador ──
 function openPoints(){document.getElementById('pts-q').value='';paintPoints();document.getElementById('pts-bg').classList.add('open');}
+function ptsLayerKey(){return 'obrasnap.ptsLayer.'+(state.profileId||'x');}
+function ptsLayerGet(){try{return localStorage.getItem(ptsLayerKey())||null;}catch(e){return null;}}
+function ptsLayerSet(id){try{id?localStorage.setItem(ptsLayerKey(),id):localStorage.removeItem(ptsLayerKey());}catch(e){}}
+// PK → punto sobre el eje (inverso de pkFromAlong; sirve también con PK calibrado por la tabla del KML)
+function llAtPK(pk){const R=state.routeCoords;if(R.length<2||!isFinite(pk))return null;const total=R[R.length-1].dist,f=a=>pkFromAlong(a,total),p0=f(0),p1=f(total);
+  if((pk-p0)*(pk-p1)>0.5)return null;const inc=p1>=p0;let lo=0,hi=total;for(let i=0;i<60;i++){const m=(lo+hi)/2;if((f(m)<pk)===inc)lo=m;else hi=m;}
+  const a=(lo+hi)/2;let i=1;while(i<R.length-1&&R[i].dist<a)i++;const P=R[i-1],Q=R[i],t=Math.max(0,Math.min(1,(a-P.dist)/((Q.dist-P.dist)||1)));
+  return{lat:P.lat+(Q.lat-P.lat)*t,lon:P.lon+(Q.lon-P.lon)*t};}
 function closePoints(){document.getElementById('pts-bg').classList.remove('open');}
 function paintPoints(){
   const q=document.getElementById('pts-q').value.trim().toLowerCase(),box=document.getElementById('pts-list');box.innerHTML='';
-  const all=[];state.layers.forEach(L=>L.points.forEach(p=>{if(!p.t)all.push({...p,layer:L.name,vis:L.visible});}));
+  // un botón por archivo con puntos: ver solo ese (se recuerda; al cargar uno nuevo queda elegido)
+  const withPts=state.layers.map(L=>({L,n:L.points.filter(p=>!p.t).length})).filter(x=>x.n);
+  let sel=ptsLayerGet();if(sel&&!withPts.some(x=>x.L.id===sel))sel=null;
+  const lb=document.getElementById('pts-layers');lb.innerHTML='';
+  if(withPts.length>1){const mk=(id,name,n)=>{const b=el('button',sel===id?'on':'',name);b.appendChild(el('small','',n.toLocaleString('es-MX')));b.onclick=()=>{ptsLayerSet(id);paintPoints();};lb.appendChild(b);};
+    mk(null,'Todas',withPts.reduce((a,x)=>a+x.n,0));withPts.forEach(x=>mk(x.L.id,x.L.name,x.n));}
+  const all=[];state.layers.forEach(L=>{if(sel&&L.id!==sel)return;L.points.forEach(p=>{if(!p.t)all.push({...p,layer:L.name,vis:L.visible});});});
+  // un PK escrito (3+400 o 3400): ir a ese punto del eje
+  const pkq=/^\d+(\+\d+(\.\d+)?)?$/.test(q)&&state.routeCoords.length>1?parsePK(q):NaN,pkll=isFinite(pkq)?llAtPK(pkq):null;
+  if(pkll){const b=el('button','pt-row pk');b.append(el('b','','PK '+fmtPK(pkq)+' en el eje'),el('small','','Ir a ese punto del eje'),el('span','pt-d',state.lat!=null?fmtM(geoDist({lat:state.lat,lon:state.lon},pkll).d,0):''));
+    b.onclick=()=>{closePoints();if(MEAS.mode!=='go'){if(!MEAS.mode)measOpen();measMode('go');}setGoTarget({lat:pkll.lat,lon:pkll.lon,name:'PK '+fmtPK(pkq),kind:'pk'});setFollow(false);mapCenterOn(pkll.lat,pkll.lon);mapToolsPaint();measPaint();};box.appendChild(b);}
   const me=state.lat!=null?{lat:state.lat,lon:state.lon}:null;
   let list=all.filter(p=>!q||(p.n||'').toLowerCase().includes(q)||(p.d||'').toLowerCase().includes(q)||p.layer.toLowerCase().includes(q));
   list.forEach(p=>p._dist=me?geoDist(me,p).d:null);
   list.sort((a,b)=>me?a._dist-b._dist:(a.n||'').localeCompare(b.n||'',undefined,{numeric:true}));
   document.getElementById('pts-count').textContent=all.length?`${list.length} de ${all.length} puntos${me?' · ordenados por cercanía':''}`:'';
+  if(!all.length&&pkll)return;
   if(!all.length){box.appendChild(el('div','layer-empty','Las capas no traen puntos. Carga las bases como CSV (punto, norte, este, cota, descripción) o como puntos con nombre en el KMZ.'));return;}
   list.slice(0,300).forEach(p=>{
     const b=el('button','pt-row');const k=pkOfPt(p);
     b.append(el('b','',(p.n||'(sin nombre)')+(p.d?' · '+p.d:'')),el('small','',[p.layer+(p.vis?'':' (oculta)'),k&&k.off<500?'PK '+fmtPK(k.pk):'',p.z!=null?'Z '+p.z.toFixed(2):''].filter(Boolean).join(' · ')),el('span','pt-d',p._dist!=null?fmtM(p._dist,0):''));
-    b.onclick=()=>{closePoints();if(!MEAS.mode||MEAS.mode!=='go'){measOpen();measMode('go');}setGoTarget({lat:p.lat,lon:p.lon,name:p.n||'Punto de '+p.layer,kind:'punto',z:p.z??null,d:p.d||''});setFollow(false);mapCenterOn(p.lat,p.lon);measPaint();};
+    b.onclick=()=>{closePoints();if(MEAS.mode!=='go'){if(!MEAS.mode)measOpen();measMode('go');}mapToolsPaint();setGoTarget({lat:p.lat,lon:p.lon,name:p.n||'Punto de '+p.layer,kind:'punto',z:p.z??null,d:p.d||''});setFollow(false);mapCenterOn(p.lat,p.lon);measPaint();};
     box.appendChild(b);
   });
 }
