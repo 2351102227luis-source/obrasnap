@@ -25,6 +25,10 @@ import android.util.Log;
 import android.view.OrientationEventListener;
 import android.view.WindowManager;
 import android.webkit.GeolocationPermissions;
+import android.webkit.JsPromptResult;
+import android.webkit.JsResult;
+import android.widget.EditText;
+import android.app.AlertDialog;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
@@ -260,6 +264,29 @@ public class MainActivity extends Activity {
     }
 
     private class Chrome extends WebChromeClient {
+        /** Avisos de la app sin el encabezado "La página https://appassets... dice": solo el mensaje. */
+        private AlertDialog.Builder dlg(String msg) {
+            return new AlertDialog.Builder(MainActivity.this, android.R.style.Theme_DeviceDefault_Light_Dialog_Alert).setMessage(msg);
+        }
+        @Override public boolean onJsAlert(WebView v, String url, String msg, final JsResult r) {
+            dlg(msg).setPositiveButton("Aceptar", (d, w) -> r.confirm()).setOnCancelListener(d -> r.confirm()).show();
+            return true;
+        }
+        @Override public boolean onJsConfirm(WebView v, String url, String msg, final JsResult r) {
+            dlg(msg).setPositiveButton("Aceptar", (d, w) -> r.confirm()).setNegativeButton("Cancelar", (d, w) -> r.cancel())
+                .setOnCancelListener(d -> r.cancel()).show();
+            return true;
+        }
+        @Override public boolean onJsPrompt(WebView v, String url, String msg, String def, final JsPromptResult r) {
+            final EditText in = new EditText(MainActivity.this);
+            in.setSingleLine(true); if (def != null) { in.setText(def); in.setSelection(def.length()); }
+            int pad = (int) (20 * getResources().getDisplayMetrics().density);
+            android.widget.FrameLayout box = new android.widget.FrameLayout(MainActivity.this);
+            box.setPadding(pad, 0, pad, 0); box.addView(in);
+            dlg(msg).setView(box).setPositiveButton("Aceptar", (d, w) -> r.confirm(in.getText().toString()))
+                .setNegativeButton("Cancelar", (d, w) -> r.cancel()).setOnCancelListener(d -> r.cancel()).show();
+            return true;
+        }
         /** Sin el cartel gris de "video" mientras abre la cámara: imagen transparente (se ve el fondo negro). */
         @Override public Bitmap getDefaultVideoPoster() {
             Bitmap b = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);

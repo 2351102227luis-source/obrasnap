@@ -235,6 +235,8 @@ body.cam-tall #cam-top{position:absolute;left:0;right:0;top:0;z-index:6;backgrou
 .secm-hd b{flex:1;text-align:center;font:700 21px var(--cond);color:var(--text);}
 .secm-ar{width:36px;height:34px;border-radius:9px;border:1px solid var(--surface2);background:var(--bg);color:var(--accent);font-size:20px;font-weight:700;cursor:pointer;}
 #secm-draw{flex:0 0 44vh;background:var(--bg);touch-action:none;overflow:hidden;position:relative;}
+/* el dibujo se rehace al acercar: que el dedo quede sobre el contenedor fijo, si no Android deja de mandar el pellizco */
+#secm-svgbox,#secm-loupe,#secm-loupe-lbl{pointer-events:none;}
 #secm-zoom{position:absolute;right:52px;top:10px;background:var(--text);color:var(--bg);font:500 12px var(--mono);padding:4px 8px;border-radius:8px;pointer-events:none;}
 #secm-fit{position:absolute;right:10px;top:6px;width:34px;height:32px;border-radius:9px;border:1px solid var(--surface2);background:var(--bg2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;}
 .secm-hd .secm-sh{display:flex;align-items:center;justify-content:center;color:var(--text);}
@@ -504,10 +506,11 @@ button:disabled{opacity:.5;}
 #gallery-header{padding:12px 16px 10px;border-bottom:1px solid var(--surface);display:flex;align-items:center;justify-content:space-between;}
 #gallery-header h2{font-family:var(--cond);font-size:16px;font-weight:700;color:var(--accent);letter-spacing:.5px;}
 #gallery-count{font-size:11px;color:var(--text2);font-family:var(--mono);}
-#gallery-grid{flex:1;overflow-y:auto;padding:2px 2px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;align-content:start;}
+#gallery-grid{flex:1;overflow-y:auto;transform:translateZ(0);padding:2px 2px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;align-content:start;}
 .gal-day{grid-column:1/-1;padding:14px 10px 6px;font-family:var(--cond);font-weight:700;font-size:14px;color:var(--accent);letter-spacing:.3px;}
-.gallery-item{position:relative;aspect-ratio:1;overflow:hidden;cursor:pointer;background:#000;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
-.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .15s;}
+.gallery-item{position:relative;aspect-ratio:1;overflow:hidden;contain:layout paint;cursor:pointer;background:#000;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;}
+.selecting .gallery-item img{transition:transform .15s;}
 .gal-cap{position:absolute;left:0;right:0;bottom:0;padding:12px 5px 3px;font-family:var(--mono);font-size:10px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .gal-dur{position:absolute;top:4px;right:4px;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.6);color:#fff;font-family:var(--mono);font-size:10px;}
 .gal-check{display:none;position:absolute;top:5px;left:5px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.25);}
@@ -1118,7 +1121,7 @@ function logEv(level,msg){LOG.push(`${new Date().toTimeString().slice(0,8)} ${le
 ['error','warn'].forEach(l=>{const o=console[l].bind(console);console[l]=(...a)=>{try{logEv(l.toUpperCase(),a.map(x=>x&&x.stack?x.stack.split('\n').slice(0,3).join(' | '):typeof x==='object'?JSON.stringify(x):String(x)).join(' '));}catch(e){}o(...a);};});
 window.addEventListener('error',e=>logEv('ERROR',`${e.message} @${(e.filename||'').split('/').pop()}:${e.lineno}`));
 window.addEventListener('unhandledrejection',e=>logEv('ERROR','Promesa: '+((e.reason&&e.reason.message)||e.reason)));
-const APP_VERSION='2026.12.17-2.32';
+const APP_VERSION='2026.12.17-2.33';
 // ── STATE ──
 const state = {
   stampStyle:{bg:'negro',op:0.6,size:'M',pos:'bl'}, facing:'environment', flash:false, zoom:1,
@@ -4699,7 +4702,7 @@ function secmPaint(){
   if(!SECM.open)return;const X0=state.secc,sec=X0.S[SECM.idx];
   if(!SECM.view)SECM.view=secmBaseView(sec);
   document.getElementById('secm-pk').textContent='Sección '+fmtPK(sec.s);
-  const M=secmMap(),{X,Y,Wd,Hd}=M,PL=secPal();
+  const M=secmMap(),{X,Y,Wd,Hd}=M,PL=secPal();SECM.Mr=M;clearTimeout(secmLive.t);
   let svg=`<svg width="${Wd}" height="${Hd}">`+secmSvgBody(sec,M);
   // cotas guardadas de esta sección
   const lv={h:0,v:0,a:0,s:0,z:0},cs=cotsOf(sec),chips=[];SECM.hits=[];
@@ -4729,6 +4732,14 @@ function secmPaint(){
     :`<button class="pr" onclick="secmSave(false)">Guardar aquí</button><button class="pr" onclick="secmSave(true)">↻ Guardar en todas</button><button onclick="secmCopy()">Copiar</button>`;
   res.innerHTML=`<div class="secm-big">${cotM(sh.t,v.txt)} <small>${tn}${sh.saved?sh.saved.all?' · en todas las secciones':' · guardada':''}</small></div><div class="secm-ab">A: ${sh.A.name}${sh.B?' · B: '+sh.B.name:''}</div><div class="secm-g">${cells.map(([k,x])=>`<div><small>${k}</small><b>${x}</b></div>`).join('')}</div><div class="secm-sv">${btns}</div>`;
 }
+// durante el pellizco o el arrastre: mover/escalar el dibujo ya hecho (instantáneo) y redibujar fino al detenerse
+function secmLive(){
+  const svg=document.querySelector('#secm-svgbox svg'),Mr=SECM.Mr;if(!svg||!Mr){secmPaint();return;}
+  const M=secmMap(),a=M.sx/Mr.sx,tx=M.X(0)-a*Mr.X(0),ty=M.Y(0)-a*Mr.Y(0);
+  svg.style.transformOrigin='0 0';svg.style.transform=`translate(${tx}px,${ty}px) scale(${a})`;
+  document.getElementById('secm-zoom').textContent=SECM.view.k>1.05?'×'+SECM.view.k.toFixed(1):'1:1';
+  clearTimeout(secmLive.t);secmLive.t=setTimeout(secmPaint,160);
+}
 function secmTap(x,y,fromLoupe){
   // tocar el valor de una cota la elige
   if(!fromLoupe){const h=SECM.hits.find(h=>x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h);if(h){secmSelect(h.id);return;}}
@@ -4745,8 +4756,9 @@ function secmTap(x,y,fromLoupe){
 // lupa: el área bajo el dedo ampliada, con la cruz del dedo y el punto donde se va a enganchar
 function secmLoupe(x,y){
   const sec=state.secc.S[SECM.idx],M=secmMap(),lp=document.getElementById('secm-loupe'),lb=document.getElementById('secm-loupe-lbl');
-  const S=124,R=S/2,v=SECM.view,zv={...v,k:v.k*3,cx:M.O(x),cz:M.Z(y)},P=secPal();
-  const ML=secmMapV(zv,S,S);
+  // lupa ×3 sobre la escala de la vista (misma escala horizontal y vertical)
+  const S=124,R=S/2,P=secPal(),s=M.sx*3,cx=M.O(x),cz=M.Z(y);
+  const ML={Wd:S,Hd:S,sx:s,sz:s,X:o=>R+(o-cx)*s,Y:z=>R-(z-cz)*s,O:px=>cx+(px-R)/s,Z:py=>cz-(py-R)/s};
   const{best}=secmSnap(sec,M,x,y);
   let body=secmSvgBody(sec,ML);
   body+=`<path d="M${R-9} ${R}H${R+9}M${R} ${R-9}V${R+9}" stroke="${P.tx2}" stroke-width="1"/>`;
@@ -4792,18 +4804,19 @@ async function secmShare(){
     // dos dedos: acercar/alejar y mover a la vez
     if(g.pinch&&t.length>=2){const a=rel(t[0]),b=rel(t[1]),m1=[(a[0]+b[0])/2,(a[1]+b[1])/2],k=Math.max(1,Math.min(40,g.k0*Math.hypot(a[0]-b[0],a[1]-b[1])/g.d0));
       const M0=(()=>{const keep=SECM.view;SECM.view=g.v0;const m=secmMap();SECM.view=keep;return m;})();const o=M0.O(g.m[0]),z=M0.Z(g.m[1]);
-      SECM.view={...g.v0,k};const M=secmMap();SECM.view.cx+=o-M.O(m1[0]);SECM.view.cz+=z-M.Z(m1[1]);secmPaint();return;}
+      SECM.view={...g.v0,k};const M=secmMap();SECM.view.cx+=o-M.O(m1[0]);SECM.view.cz+=z-M.Z(m1[1]);secmLive();return;}
     if(g.pinch)return;const p=rel(t[0]);
     if(g.loupe){g.fx=p[0];g.fy=p[1];secmLoupe(g.fx,g.fy);return;}
     if(Math.hypot(p[0]-g.x,p[1]-g.y)>8){g.moved=true;clearTimeout(g.lt);}
-    if(g.moved){const M=secmMap();SECM.view.cx=g.v0.cx-(p[0]-g.x)/M.sx;SECM.view.cz=g.v0.cz+(p[1]-g.y)/M.sz;secmPaint();}},{passive:false});
+    if(g.moved){const M=secmMap();SECM.view.cx=g.v0.cx-(p[0]-g.x)/M.sx;SECM.view.cz=g.v0.cz+(p[1]-g.y)/M.sz;secmLive();}},{passive:false});
   box.addEventListener('touchend',e=>{lastT=Date.now();if(!g||e.touches.length)return;const G=g;g=null;clearTimeout(G.lt);
+    if(G.pinch||G.moved){secmPaint();return;}
     if(G.loupe){secmLoupeHide();secmTap(G.fx,G.fy,true);return;}
     if(!G.pinch&&!G.moved&&Date.now()-G.t0<400)secmTap(G.x,G.y);},{passive:true});
   box.addEventListener('touchcancel',()=>{if(g)clearTimeout(g.lt);g=null;secmLoupeHide();});
   box.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))return;if(Date.now()-lastT<800||(e.sourceCapabilities&&e.sourceCapabilities.firesTouchEvents))return;const p=rel(e);secmTap(p[0],p[1]);});
   // rueda del ratón (computadora): acercar
-  box.addEventListener('wheel',e=>{e.preventDefault();const p=rel(e),M0=secmMap(),o=M0.O(p[0]),z=M0.Z(p[1]);SECM.view.k=Math.max(1,Math.min(40,SECM.view.k*(e.deltaY<0?1.2:1/1.2)));const M=secmMap();SECM.view.cx+=o-M.O(p[0]);SECM.view.cz+=z-M.Z(p[1]);secmPaint();},{passive:false});
+  box.addEventListener('wheel',e=>{e.preventDefault();const p=rel(e),M0=secmMap(),o=M0.O(p[0]),z=M0.Z(p[1]);SECM.view.k=Math.max(1,Math.min(40,SECM.view.k*(e.deltaY<0?1.2:1/1.2)));const M=secmMap();SECM.view.cx+=o-M.O(p[0]);SECM.view.cz+=z-M.Z(p[1]);secmLive();},{passive:false});
 })();
 
 // ── MEDIR EN EL MAPA: 2 puntos · ir a un punto (desde mi posición) · tramo; se engancha a puntos, vértices y líneas ──
@@ -5223,7 +5236,7 @@ function updateGallery(){
       grid.appendChild(h);
     }
     const div=el('div','gallery-item'+(isVid(p)?' vid':''));div.dataset.id=p.id;
-    const img=document.createElement('img');img.src=p.thumb;img.loading='lazy';img.alt='';
+    const img=document.createElement('img');img.decoding='async';img.alt='';img.src=p.thumb;
     const cap=el('div','gal-cap',(p.pk!=null?'PK ':'')+entryPk(p)+(p._blob?' · ⚠':''));
     div.append(img,cap);
     if(isVid(p))div.appendChild(el('div','gal-dur','▶ '+fmtDur(p.dur)));

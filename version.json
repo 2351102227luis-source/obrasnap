@@ -1,6 +1,6 @@
 {
-  "versionCode": 34,
-  "versionName": "2.32",
+  "versionCode": 35,
+  "versionName": "2.33",
   "apk": "https://2351102227luis-source.github.io/obrasnap/descargas/ObraSnap.apk",
-  "notas": "Regresa el ajuste “La foto horizontal sale de cabeza” (Ajustes de la cámara) y el registro guarda el giro de cada foto para revisarlo."
+  "notas": "Pellizco en las secciones arreglado (ya acerca hasta ×40 y sigue a los dedos). Miniaturas del álbum más estables. Los avisos ya no dicen “La página https://appassets… dice”. Lupa de Medir ×3 real."
 }
