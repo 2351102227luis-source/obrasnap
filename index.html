@@ -1968,11 +1968,15 @@ function drawMap(){
     for(let mk=Math.floor(lo/interval)*interval+interval;mk<=hi;mk+=interval){
       if(mk<=lo||pk===prevPk)continue;
       const t=(mk-prevPk)/(pk-prevPk);
-      const p=toScreen(A.lat+t*(c.lat-A.lat),A.lon+t*(c.lon-A.lon));
-      mapCtx.beginPath();mapCtx.arc(p.x,p.y,3,0,Math.PI*2);
-      mapCtx.fillStyle=MC.mark;mapCtx.fill();
-      mapCtx.fillStyle=MC.mark;mapCtx.font='9px Share Tech Mono,monospace';
-      mapCtx.fillText(fmtPK(mk),p.x+5,p.y-4);
+      const p=toScreen(A.lat+t*(c.lat-A.lat),A.lon+t*(c.lon-A.lon)),a=toScreen(A.lat,A.lon),q=toScreen(c.lat,c.lon);
+      // rayita atravesada en el eje y el PK a un lado, con borde para leerse sobre las capas
+      let ux=q.x-a.x,uy=q.y-a.y;const ul=Math.hypot(ux,uy)||1;ux/=ul;uy/=ul;const nx=-uy,ny=ux,big=mk%(interval*5)===0,tk=big?9:6;
+      mapCtx.beginPath();mapCtx.moveTo(p.x-nx*tk,p.y-ny*tk);mapCtx.lineTo(p.x+nx*tk,p.y+ny*tk);
+      mapCtx.lineWidth=big?2.4:1.6;mapCtx.strokeStyle=MC.text;mapCtx.stroke();
+      const lx=p.x+nx*(tk+4),ly=p.y+ny*(tk+4),lab=fmtPK(mk);
+      mapCtx.font=(big?'700 13px':'600 11px')+' Barlow Condensed,sans-serif';mapCtx.textAlign=nx>=0?'left':'right';mapCtx.textBaseline='middle';
+      mapCtx.lineWidth=3;mapCtx.strokeStyle=MC.bg;mapCtx.strokeText(lab,lx,ly);mapCtx.fillStyle=MC.text;mapCtx.fillText(lab,lx,ly);
+      mapCtx.textAlign='left';mapCtx.textBaseline='alphabetic';
     }
     prevPk=pk;
   }
