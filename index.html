@@ -3157,7 +3157,13 @@ function rot180Toggle(){const r=state.devRot;if(!r)return;const on=!rot180On(r);
   logEv('INFO',`Voltear 180° ${r<0?'lado derecho arriba':'lado izquierdo arriba'}: ${on?'sí':'no'}`);}
 function rot180Paint(){const b=document.getElementById('btn-rot180');if(!b)return;b.classList.toggle('on',rot180On(state.devRot));
   const z=document.getElementById('zoom-row'),zl=z&&z.classList.contains('left'),zon=z&&z.children.length>0;
-  b.classList.toggle('bz',!!zon&&((state.devRot===-90&&!zl)||(state.devRot===90&&zl)));}
+  const bz=!!zon&&((state.devRot===-90&&!zl)||(state.devRot===90&&zl));b.classList.toggle('bz',bz);
+  // junto al zoom: se mide dónde quedaron sus botones (cambian de tamaño según el teléfono) y se centra con ellos
+  if(bz){const va=document.getElementById('video-area').getBoundingClientRect(),zr=z.getBoundingClientRect();
+    if(zr.width){b.style.left=Math.round(zr.left-va.left+zr.width/2-19)+'px';b.style.right='auto';b.style.marginTop='0';
+      b.style.top=Math.round(state.devRot===-90?zr.bottom-va.top+8:zr.top-va.top-8-38)+'px';return;}}
+  b.style.left=b.style.right=b.style.top=b.style.marginTop='';}
+addEventListener('resize',()=>rot180Paint());
 function photoRotation(){const r=photoRotation0();return r&&rot180On(r)?-r:r;}
 // bloqueo de giro de Android activo → la cámara no gira la foto (como pide el teléfono)
 function rotLocked(){try{const A=window.ObraSnapAndroid;return !!(A&&A.autoRotate&&+A.autoRotate()===0);}catch(e){return false;}}
