@@ -99,12 +99,16 @@ body.cam-on .nav-btn.active{color:#f5f5f5;}
 #video-wrap{touch-action:none;}
 #stamp-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 #cam-bottom{padding:2px 0 8px;background:#000;}
-#btn-rot180{display:none;position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.5);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;font:700 9px var(--sans);cursor:pointer;z-index:6;}
+#btn-rot180{display:none;position:absolute;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.5);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;font:700 7.5px var(--sans);cursor:pointer;z-index:6;}
+#btn-rot180 svg{width:17px;height:17px;}
 #btn-rot180.on{border-color:#ffd60a;color:#ffd60a;}
 body.rotlock #btn-rot180{display:none!important;}
 body.rotlock #btn-flash svg,body.rotlock #btn-act svg,body.rotlock #btn-note svg,body.rotlock #btn-flip svg,body.rotlock #thumb-img{transform:none!important;}
-body[data-rot="-90"] #btn-rot180{display:flex;right:56px;transform:rotate(90deg);}
-body[data-rot="90"] #btn-rot180{display:flex;left:12px;transform:rotate(-90deg);}
+body[data-rot="-90"] #btn-rot180{display:flex;right:9px;transform:rotate(90deg);}
+/* junto a los botones de zoom: a un costado de ellos (en la misma línea, viendo el teléfono acostado) */
+body[data-rot="-90"] #btn-rot180.bz{top:calc(50% + 64px);margin-top:0;}
+body[data-rot="90"] #btn-rot180{display:flex;left:9px;transform:rotate(-90deg);}
+body[data-rot="90"] #btn-rot180.bz{top:calc(50% - 102px);margin-top:0;}
 #zoom-row{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(0,0,0,.28);padding:5px 3px;border-radius:20px;}
 #zoom-row:empty{display:none;}
 #zoom-row.left{right:auto;left:8px;}
@@ -2313,7 +2317,7 @@ function scheduleStamp(){
 function liveMeta(video){return snapshotMeta(0,0,video);}
 function renderLiveStamp(){
   if(state.tab!=='cam')return;
-  const st0=state.stampStyle;document.getElementById('zoom-row').classList.toggle('left',st0.pos==='mr'||(st0.mapOn&&st0.mapPos==='mr'));
+  const st0=state.stampStyle;document.getElementById('zoom-row').classList.toggle('left',st0.pos==='mr'||(st0.mapOn&&st0.mapPos==='mr'));rot180Paint();
   const c=document.getElementById('stamp-canvas');
   const dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
   if(!w||!h)return;
@@ -3151,7 +3155,9 @@ function rot180On(r){try{return !!r&&localStorage.getItem(rot180Key(r))==='1';}c
 function rot180Toggle(){const r=state.devRot;if(!r)return;const on=!rot180On(r);try{localStorage.setItem(rot180Key(r),on?'1':'0');}catch(e){}
   rot180Paint();scheduleStamp();showToast(on?'Fotos con el teléfono así: volteadas 180°':'Fotos con el teléfono así: giro normal');
   logEv('INFO',`Voltear 180° ${r<0?'lado derecho arriba':'lado izquierdo arriba'}: ${on?'sí':'no'}`);}
-function rot180Paint(){const b=document.getElementById('btn-rot180');if(b)b.classList.toggle('on',rot180On(state.devRot));}
+function rot180Paint(){const b=document.getElementById('btn-rot180');if(!b)return;b.classList.toggle('on',rot180On(state.devRot));
+  const z=document.getElementById('zoom-row'),zl=z&&z.classList.contains('left'),zon=z&&z.children.length>0;
+  b.classList.toggle('bz',!!zon&&((state.devRot===-90&&!zl)||(state.devRot===90&&zl)));}
 function photoRotation(){const r=photoRotation0();return r&&rot180On(r)?-r:r;}
 // bloqueo de giro de Android activo → la cámara no gira la foto (como pide el teléfono)
 function rotLocked(){try{const A=window.ObraSnapAndroid;return !!(A&&A.autoRotate&&+A.autoRotate()===0);}catch(e){return false;}}
