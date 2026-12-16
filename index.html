@@ -234,18 +234,12 @@ body.cam-tall #cam-top{position:absolute;left:0;right:0;top:0;z-index:6;backgrou
 .secm-hd .head-back{background:none;border:none;color:var(--accent);font:600 15px var(--sans);padding:6px 2px;cursor:pointer;white-space:nowrap;}
 .secm-hd b{flex:1;text-align:center;font:700 21px var(--cond);color:var(--text);}
 .secm-ar{width:36px;height:34px;border-radius:9px;border:1px solid var(--surface2);background:var(--bg);color:var(--accent);font-size:20px;font-weight:700;cursor:pointer;}
-#secm-draw{flex:0 0 44vh;background:var(--bg);touch-action:none;overflow:hidden;position:relative;}
+#secm-draw{flex:1 1 auto;min-height:0;background:var(--bg);touch-action:none;overflow:hidden;position:relative;}
 /* el dibujo se rehace al acercar: que el dedo quede sobre el contenedor fijo, si no Android deja de mandar el pellizco */
 #secm-svgbox,#secm-loupe,#secm-loupe-lbl{pointer-events:none;}
 #secm-zoom{position:absolute;right:52px;top:10px;background:var(--text);color:var(--bg);font:500 12px var(--mono);padding:4px 8px;border-radius:8px;pointer-events:none;}
 #secm-fit{position:absolute;right:10px;top:6px;width:34px;height:32px;border-radius:9px;border:1px solid var(--surface2);background:var(--bg2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;}
 .secm-hd .secm-sh{display:flex;align-items:center;justify-content:center;color:var(--text);}
-#secm-scroll{flex:1;overflow-y:auto;min-height:0;}
-#secm-cots{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0;}#secm-cots:empty{display:none;}
-#secm-cots button{padding:6px 10px;border-radius:14px;border:1px solid var(--sec-meas);background:var(--bg2);color:var(--sec-meas);font:500 13px var(--mono);cursor:pointer;}
-#secm-cots button small{font:500 11px var(--sans);color:var(--text2);}
-#secm-cots button.rep{border-color:var(--text);color:var(--text);}
-#secm-cots button.on{background:var(--sec-meas);color:#fff;}#secm-cots button.rep.on{background:var(--text);color:var(--bg);}#secm-cots button.on small{color:inherit;opacity:.8;}
 .secm-big small{font:600 13px var(--sans);color:var(--text2);}
 .secm-sv{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
 .secm-sv button{flex:1 1 auto;padding:9px 10px;border-radius:10px;border:1px solid var(--surface2);background:var(--bg);color:var(--text);font:600 13px var(--sans);cursor:pointer;}
@@ -257,14 +251,46 @@ body.cam-tall #cam-top{position:absolute;left:0;right:0;top:0;z-index:6;backgrou
 #secm-tools i{width:1px;height:28px;background:var(--surface2);margin:0 4px;}
 #secm-loupe{display:none;position:absolute;width:124px;height:124px;border-radius:50%;overflow:hidden;border:3px solid var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;z-index:2;}
 #secm-loupe-lbl{display:none;position:absolute;transform:translateX(-50%);max-width:calc(100% - 8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 8px;border-radius:10px;background:var(--sec-meas);color:#fff;font:600 12px var(--sans);pointer-events:none;z-index:2;}
-#secm-alt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px 0;font:600 12px var(--sans);color:var(--sec-meas);}
+#secm-alt{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 12px var(--sans);color:var(--sec-meas);}
 #secm-alt:empty{display:none;}
+#secm-alt span{pointer-events:none;background:var(--bg2);padding:3px 8px;border-radius:10px;}
 #secm-alt button{padding:6px 10px;border-radius:14px;border:1px solid var(--sec-meas);background:var(--bg2);color:var(--sec-meas);font:600 12px var(--sans);cursor:pointer;}
 #secm-alt button.on{background:var(--sec-meas);color:#fff;}
-#secm-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 2px;}
-#secm-chips button{padding:7px 11px;border-radius:16px;border:1px solid var(--surface2);background:var(--bg2);color:var(--text);font:600 12.5px var(--sans);cursor:pointer;}
-#secm-chips button.on{background:var(--sec-meas);color:#fff;border-color:var(--sec-meas);}
-#secm-res{margin:8px 12px 4px;background:var(--bg2);border:1px solid var(--surface2);border-radius:14px;padding:10px 12px;}
+#secm-res{display:flex;align-items:center;gap:6px;padding:6px 10px;border-top:1px solid var(--surface2);background:var(--bg2);}
+#secm-res:empty{display:none;}
+#secm-res .rv{flex:1;min-width:0;display:flex;align-items:baseline;gap:7px;background:none;border:none;padding:4px 0;text-align:left;cursor:pointer;color:var(--text2);}
+#secm-res .rv b{font:400 23px var(--mono);color:var(--sec-meas);white-space:nowrap;}
+#secm-res .rv small{font:600 12px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#secm-res .ib{flex:0 0 40px;height:40px;border-radius:11px;border:1px solid var(--surface2);background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;font:700 18px var(--sans);cursor:pointer;padding:0;}
+#secm-res .ib.on{background:var(--text);color:var(--bg);border-color:var(--text);}
+#secm-res .tb{flex:0 0 auto;height:40px;padding:0 12px;border-radius:11px;border:none;background:var(--sec-meas);color:#fff;font:700 13px var(--sans);cursor:pointer;white-space:nowrap;}
+#secm-hint{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:calc(100% - 150px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(17,17,17,.78);color:#fff;font:600 12.5px var(--sans);padding:6px 12px;border-radius:16px;pointer-events:none;transition:opacity .4s;z-index:2;}
+#secm-hint.off{opacity:0;}
+#secm-toast{position:absolute;left:50%;top:52px;transform:translateX(-50%);opacity:0;transition:opacity .3s;background:var(--surface2);border:1px solid var(--accent2);border-radius:8px;padding:8px 16px;font:12px var(--mono);color:var(--text2);white-space:nowrap;pointer-events:none;z-index:5;}
+#secm-toast.show{opacity:1;}
+#secm-pop{display:none;position:absolute;left:8px;right:8px;bottom:8px;z-index:4;background:var(--bg2);border:1px solid var(--surface2);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:12px;}
+#secm-pop.open{display:block;}
+#secm-pop .pt{font:700 14px var(--sans);color:var(--text);margin:0 0 8px 2px;}
+#secm-pop .secm-ab{margin:0 0 6px 2px;}
+#secm-pop .qg{display:flex;flex-wrap:wrap;gap:7px;}
+#secm-pop .qg button{padding:8px 12px;border-radius:17px;border:1px solid var(--surface2);background:var(--bg);color:var(--text);font:600 13px var(--sans);cursor:pointer;}
+#secm-pop .qg button.on{background:var(--sec-meas);color:#fff;border-color:var(--sec-meas);}
+#secm-tools button.qon{background:var(--surface2);color:var(--sec-meas);}
+.secm-lx{display:none!important;}
+#secm-tools .secm-pk2{font:700 17px var(--cond);color:var(--text);white-space:nowrap;padding:0 4px;align-items:center;}
+#secm-tools .secm-nav{flex:0 0 auto;width:34px;height:34px;border:1px solid var(--surface2);border-radius:9px;background:var(--bg);color:var(--accent);font:700 18px var(--sans);justify-content:center;padding:0;}
+/* teléfono acostado: la pantalla de Medir gira con el teléfono (como la cámara) y queda una sola barra abajo */
+#secm.land{inset:auto;left:0;top:0;width:var(--lw);height:var(--lh);transform-origin:0 0;}
+#secm.land.rl{transform:translateX(var(--lh)) rotate(90deg);}
+#secm.land.rr{transform:translateY(var(--lw)) rotate(-90deg);}
+#secm.land .secm-hd{display:none;}
+#secm.land .secm-lx{display:flex!important;}
+#secm.land #secm-tools{padding:4px 8px;gap:2px;}
+#secm.land #secm-tools button{font-size:9.5px;padding:4px 2px;}
+#secm.land #secm-tools .head-back{flex:0 0 auto;background:none;border:none;color:var(--accent);font:600 14px var(--sans);padding:0 6px 0 2px;flex-direction:row;align-items:center;}
+#secm.land #secm-res{position:absolute;left:10px;bottom:calc(var(--tbh,52px) + 10px);max-width:min(470px,calc(100% - 20px));border:1px solid var(--surface2);border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.14);z-index:3;}
+#secm.land #secm-pop{right:auto;width:min(460px,calc(100% - 16px));}
+#secm.land #secm-alt{right:auto;max-width:60%;}
 .secm-big{font:700 30px var(--cond);color:var(--sec-meas);line-height:1;}
 .secm-ab{font:600 12.5px var(--sans);color:var(--text2);margin-top:4px;}
 .secm-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;}
@@ -1080,14 +1106,13 @@ input[type=file]{display:none;}
 </div>
 <div id="secm">
   <div class="secm-hd"><button class="head-back" onclick="secmClose()">‹ Mapa</button><button class="secm-ar" onclick="secmStep(-1)" aria-label="Sección anterior">‹</button><b id="secm-pk"></b><button class="secm-ar" onclick="secmStep(1)" aria-label="Sección siguiente">›</button><button class="secm-ar secm-sh" onclick="secmShare()" aria-label="Compartir imagen con cotas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button></div>
-  <div id="secm-draw"><div id="secm-svgbox"></div><div id="secm-loupe"></div><div id="secm-loupe-lbl"></div><span id="secm-zoom">1:1</span><button id="secm-fit" onclick="secmFit()" aria-label="Ajustar a la pantalla"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button></div>
-  <div id="secm-scroll">
-  <div id="secm-alt"></div>
-  <div id="secm-chips"></div>
-  <div id="secm-cots"></div>
+  <div id="secm-draw"><div id="secm-svgbox"></div><div id="secm-hint" class="off"></div><div id="secm-toast"></div><div id="secm-alt"></div><div id="secm-pop"></div><div id="secm-loupe"></div><div id="secm-loupe-lbl"></div><span id="secm-zoom">1:1</span><button id="secm-fit" onclick="secmFit()" aria-label="Ajustar a la pantalla"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button></div>
   <div id="secm-res"></div>
-  </div>
   <div id="secm-tools">
+    <button class="head-back secm-lx" onclick="secmClose()">‹ Secciones</button>
+    <button class="secm-nav secm-lx" onclick="secmStep(-1)" aria-label="Sección anterior">‹</button><b class="secm-pk2 secm-lx" id="secm-pk2"></b><button class="secm-nav secm-lx" onclick="secmStep(1)" aria-label="Sección siguiente">›</button>
+    <i class="secm-lx"></i>
+    <button id="secm-qbtn" onclick="secmPop('quick')"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12.5 2L5 12.5h6L10 20l7.5-10.5h-6z"/></svg>Rápidas</button>
     <button data-t="h" onclick="secmTool('h')"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2v12M20 2v12M2 8h18M5 5l-3 3 3 3M17 5l3 3-3 3"/></svg>Horiz.</button>
     <button data-t="v" onclick="secmTool('v')"><svg width="16" height="20" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2h12M2 20h12M8 2v18M5 5l3-3 3 3M5 17l3 3 3-3"/></svg>Vert.</button>
     <button data-t="a" onclick="secmTool('a')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17L17 3M3 12l5 5M12 3l5 5"/></svg>Alineada</button>
@@ -1095,6 +1120,7 @@ input[type=file]{display:none;}
     <button data-t="z" onclick="secmTool('z')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 6v6M5 16h10M10 12l-4 4M10 12l4 4"/><circle cx="10" cy="4" r="2" fill="currentColor"/></svg>Cota</button>
     <i></i>
     <button onclick="secmUndo()"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 5L3 9l4 4M3 9h9a5 5 0 010 10H9"/></svg>Deshacer</button>
+    <button class="secm-lx" onclick="secmShare()" aria-label="Compartir imagen con cotas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.3M8.3 13.3l7.4 4.3"/></svg>Compartir</button>
   </div>
 </div>
 <div id="log-view">
@@ -4532,13 +4558,13 @@ function anchorPt(sec,a){
 function secmOpen(idx){
   if(!state.secc)return;SECM.open=true;SECM.idx=idx??SEC.idx;SECM.pts=[];SECM.view=null;SECM.sel=null;
   const q=secQuick(state.secc.S[SECM.idx]);SECM.quick=q.ceros?'ceros':null;SECM.cur=q.ceros||null;
-  document.querySelector('#secm .head-back').textContent=state.tab==='sec'?'‹ Secciones':'‹ Mapa';
-  document.getElementById('secm').classList.add('open');secmPaint();
+  document.querySelectorAll('#secm .head-back').forEach(b=>b.textContent=state.tab==='sec'?'‹ Secciones':'‹ Mapa');
+  SECM.pop=null;document.getElementById('secm').classList.add('open');secmOrient();secmPaint();
 }
-function secmClose(){SECM.open=false;document.getElementById('secm').classList.remove('open');if(state.tab==='sec'){if(SV.idx!==SECM.idx){SV.idx=SECM.idx;SV.follow=false;}svPaint();}}
+function secmClose(){SECM.open=false;document.getElementById('secm').classList.remove('open');secmOrient();if(state.tab==='sec'){if(SV.idx!==SECM.idx){SV.idx=SECM.idx;SV.follow=false;}svPaint();}}
 function secmStep(d){SECM.alt=[];SECM.idx=Math.max(0,Math.min(state.secc.S.length-1,SECM.idx+d));SECM.view=null;SECM.sel=null;SECM.pts=[];
   if(SECM.quick){const q=secQuick(state.secc.S[SECM.idx])[SECM.quick];SECM.cur=q||null;if(!q)SECM.quick=null;}else SECM.cur=null;secmPaint();}
-function secmQuick(k){const q=secQuick(state.secc.S[SECM.idx])[k];if(!q)return;SECM.quick=k;SECM.pts=[];SECM.alt=[];SECM.sel=null;SECM.cur=q;SECM.tool=q.t;secmPaint();}
+function secmQuick(k){const q=secQuick(state.secc.S[SECM.idx])[k];if(!q)return;SECM.pop=null;SECM.quick=k;SECM.pts=[];SECM.alt=[];SECM.sel=null;SECM.cur=q;SECM.tool=q.t;secmPaint();}
 function secmTool(t){SECM.tool=t;if(SECM.cur&&t!=='z'&&SECM.cur.B)SECM.cur={...SECM.cur,t};else if(SECM.cur&&t==='z')SECM.cur={t:'z',A:SECM.cur.A};else if(t!=='z'&&SECM.cur&&!SECM.cur.B){SECM.pts=[SECM.cur.A];SECM.cur=null;}
   if(SECM.sel){const d=cotFind(SECM.sel);if(d&&(t!=='z')===!!d.d.B){d.d.t=t;cotSave();}}secmPaint();}
 function secmUndo(){
@@ -4714,23 +4740,32 @@ function secmPaint(){
   const P=m?[m.A,m.B].filter(Boolean):SECM.pts;
   P.forEach((p,i)=>svg+=`<circle cx="${X(p.o)}" cy="${Y(p.z)}" r="6" fill="${PL.dot}" stroke="${PL.meas}" stroke-width="3"/><text x="${X(p.o)+9}" y="${Y(p.z)+18}" font-family="Barlow" font-weight="700" font-size="12" fill="${PL.meas}">${'AB'[i]}</text>`);
   // escala
-  const sb=[0.1,0.2,0.5,1,2,5,10,20].find(v=>v*M.sx>=60)||20;svg+=`<g transform="translate(12 ${Hd-14})" stroke="${PL.tx}" fill="${PL.tx}"><line x1="0" y1="0" x2="${sb*M.sx}" y2="0" stroke-width="2"/><line x1="0" y1="-4" x2="0" y2="4"/><line x1="${sb*M.sx}" y1="-4" x2="${sb*M.sx}" y2="4"/><text x="${sb*M.sx+6}" y="4" stroke="none" font-family="Share Tech Mono,monospace" font-size="11">${sb<1?sb*100+' cm':sb+' m'}</text></g>`;
+  const sb=[0.1,0.2,0.5,1,2,5,10,20].find(v=>v*M.sx>=60)||20;svg+=`<g transform="translate(12 ${document.getElementById('secm').classList.contains('land')?22:Hd-14})" stroke="${PL.tx}" fill="${PL.tx}"><line x1="0" y1="0" x2="${sb*M.sx}" y2="0" stroke-width="2"/><line x1="0" y1="-4" x2="0" y2="4"/><line x1="${sb*M.sx}" y1="-4" x2="${sb*M.sx}" y2="4"/><text x="${sb*M.sx+6}" y="4" stroke="none" font-family="Share Tech Mono,monospace" font-size="11">${sb<1?sb*100+' cm':sb+' m'}</text></g>`;
   document.getElementById('secm-svgbox').innerHTML=svg+'</svg>';
   document.getElementById('secm-zoom').textContent=SECM.view.k>1.05?'×'+SECM.view.k.toFixed(1):'1:1';
+  document.getElementById('secm-pk2').textContent=fmtPK(sec.s);
   const qs=secQuick(sec);
   const alt=document.getElementById('secm-alt');alt.innerHTML=SECM.alt&&SECM.alt.length&&SECM.pts.length+(m?2:0)?'<span>¿Cuál punto?</span>'+SECM.alt.slice(0,4).map((v,i)=>`<button onclick="secmPickAlt(${i})">${v.name}</button>`).join(''):'';
-  document.getElementById('secm-chips').innerHTML=SECM_QUICK.filter(([k])=>qs[k]).map(([k,l])=>`<button class="${SECM.quick===k&&m?'on':''}" onclick="secmQuick('${k}')">${l}</button>`).join('');
-  document.getElementById('secm-cots').innerHTML=chips.join('');
   document.querySelectorAll('#secm-tools [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===SECM.tool));
-  const res=document.getElementById('secm-res'),sh=secmShown();
-  if(!sh){const need=SECM.tool==='z'?1:2;res.innerHTML=`<div class="secm-ab">${SECM.pts.length?'Toca el segundo punto':`${(COT_TYPES.find(x=>x[0]===SECM.tool)||[])[1]}: toca ${need===1?'un punto':'dos puntos'} · se enganchan a cruces (◇), bordes, hombros, ceros, capas en el eje y terreno`}<br>Pellizca para acercar · deja el dedo apretado para ver la lupa</div>`;return;}
+  document.getElementById('secm-qbtn').classList.toggle('qon',SECM.pop==='quick');
+  const res=document.getElementById('secm-res'),sh=secmShown(),pop=document.getElementById('secm-pop');
+  // aviso corto arriba (se quita solo); la medida va en una sola línea abajo
+  const tn0=(COT_TYPES.find(x=>x[0]===SECM.tool)||['',''])[1];
+  secmHint(sh?'':SECM.pts.length?'Toca el segundo punto':`${tn0}: toca ${SECM.tool==='z'?'un punto':'dos puntos'}`,!SECM.pts.length);
+  if(SECM.pop==='quick'){pop.className='open';pop.innerHTML=`<div class="pt">Medidas rápidas</div><div class="qg">${SECM_QUICK.filter(([k])=>qs[k]).map(([k,l])=>`<button class="${SECM.quick===k&&m?'on':''}" onclick="secmQuick('${k}')">${l}</button>`).join('')}</div>`;}
+  else if(SECM.pop==='det'&&sh){
+    let cells=[];
+    if(sh.B){const r=secmResult();cells=[['Horizontal',r.hz.toFixed(2)+' m'],['Desnivel',(r.dz>=0?'+':'')+r.dz.toFixed(2)+' m'],['Inclinada',r.sl.toFixed(2)+' m'],['Pendiente',isFinite(r.pend)?r.pend.toFixed(1)+' %':'vertical'],...(r.talud?[['Talud',r.talud]]:[]),['Desde eje',`${Math.abs(r.A.o).toFixed(1)} · ${Math.abs(r.B.o).toFixed(1)}`]];}
+    else cells=[['Elevación',sh.A.z.toFixed(3)],['Desde eje',`${Math.abs(sh.A.o).toFixed(2)} m ${sh.A.o<0?'izq.':sh.A.o>0?'der.':''}`]];
+    pop.className='open';pop.innerHTML=`<div class="secm-ab">A: ${sh.A.name}${sh.B?' · B: '+sh.B.name:''}</div><div class="secm-g">${cells.map(([k,x])=>`<div><small>${k}</small><b>${x}</b></div>`).join('')}</div>`;}
+  else{SECM.pop=null;pop.className='';pop.innerHTML='';}
+  if(!sh){res.innerHTML='';return;}
   const v=cotVal(sh.t,sh.A,sh.B),tn=(COT_TYPES.find(x=>x[0]===sh.t)||['',''])[1];
-  let cells=[];
-  if(sh.B){const r=secmResult();cells=[['Horizontal',r.hz.toFixed(2)+' m'],['Desnivel',(r.dz>=0?'+':'')+r.dz.toFixed(2)+' m'],['Inclinada',r.sl.toFixed(2)+' m'],['Pendiente',isFinite(r.pend)?r.pend.toFixed(1)+' %':'vertical'],...(r.talud?[['Talud',r.talud]]:[]),['Desde eje',`${Math.abs(r.A.o).toFixed(1)} · ${Math.abs(r.B.o).toFixed(1)}`]];}
-  else cells=[['Elevación',sh.A.z.toFixed(3)],['Desde eje',`${Math.abs(sh.A.o).toFixed(2)} m ${sh.A.o<0?'izq.':sh.A.o>0?'der.':''}`]];
-  const btns=sh.saved?`<button class="${sh.saved.all?'':'on'}" onclick="secmSetAll(false)">Solo en ${fmtPK(sec.s)}</button><button class="${sh.saved.all?'on':''}" onclick="secmSetAll(true)">↻ En todas</button><button onclick="secmDel()">Borrar</button><button onclick="secmCopy()">Copiar</button>`
-    :`<button class="pr" onclick="secmSave(false)">Guardar aquí</button><button class="pr" onclick="secmSave(true)">↻ Guardar en todas</button><button onclick="secmCopy()">Copiar</button>`;
-  res.innerHTML=`<div class="secm-big">${cotM(sh.t,v.txt)} <small>${tn}${sh.saved?sh.saved.all?' · en todas las secciones':' · guardada':''}</small></div><div class="secm-ab">A: ${sh.A.name}${sh.B?' · B: '+sh.B.name:''}</div><div class="secm-g">${cells.map(([k,x])=>`<div><small>${k}</small><b>${x}</b></div>`).join('')}</div><div class="secm-sv">${btns}</div>`;
+  const I_ALL='↻',I_DEL='<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h14M9 6V3h4v3M6 6l1 13h8l1-13"/></svg>',I_CP='<svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="7" width="12" height="12" rx="2"/><path d="M4 15V4h11"/></svg>';
+  const lbl=tn+(sh.saved?sh.saved.all?' · ↻ en todas':' · solo aquí':'')+' ⓘ';
+  const btns=sh.saved?`<button class="ib ${sh.saved.all?'on':''}" onclick="secmSetAll(${!sh.saved.all})" aria-label="${sh.saved.all?'Dejar solo en esta sección':'Poner en todas las secciones'}">${I_ALL}</button><button class="ib" onclick="secmDel()" aria-label="Borrar">${I_DEL}</button><button class="ib" onclick="secmCopy()" aria-label="Copiar">${I_CP}</button>`
+    :`<button class="tb" onclick="secmSave(false)">Guardar</button><button class="tb" onclick="secmSave(true)">↻ Todas</button><button class="ib" onclick="secmCopy()" aria-label="Copiar">${I_CP}</button>`;
+  res.innerHTML=`<button class="rv" onclick="secmPop('det')"><b>${cotM(sh.t,v.txt)}</b><small>${lbl}</small></button>${btns}`;
 }
 // durante el pellizco o el arrastre: mover/escalar el dibujo ya hecho (instantáneo) y redibujar fino al detenerse
 function secmLive(){
@@ -4740,7 +4775,26 @@ function secmLive(){
   document.getElementById('secm-zoom').textContent=SECM.view.k>1.05?'×'+SECM.view.k.toFixed(1):'1:1';
   clearTimeout(secmLive.t);secmLive.t=setTimeout(secmPaint,160);
 }
+function secmPop(k){SECM.pop=SECM.pop===k?null:k;secmPaint();}
+function secmHint(t,auto){
+  const h=document.getElementById('secm-hint');if(!t){clearTimeout(secmHint.t);h.classList.add('off');secmHint.last='';return;}
+  if(t===secmHint.last)return;secmHint.last=t;h.textContent=t;h.classList.remove('off');clearTimeout(secmHint.t);
+  if(auto)secmHint.t=setTimeout(()=>h.classList.add('off'),3500);
+}
+// teléfono acostado: girar la pantalla de Medir con el sensor (como la cámara), aunque el giro automático esté apagado
+function secmOrient(){
+  const el=document.getElementById('secm'),r=state.devRot,land=SECM.open&&(r===90||r===-90)&&innerWidth<innerHeight;
+  const was=el.classList.contains('land')?(el.classList.contains('rl')?-90:90):0,now=land?r:0;
+  if(land){el.style.setProperty('--lw',innerHeight+'px');el.style.setProperty('--lh',innerWidth+'px');}
+  el.classList.toggle('land',land);el.classList.toggle('rl',land&&r===-90);el.classList.toggle('rr',land&&r===90);
+  if(land)document.getElementById('toast').classList.remove('show');
+  if(land)el.style.setProperty('--tbh',document.getElementById('secm-tools').offsetHeight+'px');
+  if(was!==now&&SECM.open){secmLoupeHide();SECM.view=null;secmPaint();}
+}
+new MutationObserver(()=>secmOrient()).observe(document.body,{attributes:true,attributeFilter:['data-rot']});
+addEventListener('resize',()=>{if(SECM.open)secmOrient();});
 function secmTap(x,y,fromLoupe){
+  if(SECM.pop){SECM.pop=null;secmPaint();return;}
   // tocar el valor de una cota la elige
   if(!fromLoupe){const h=SECM.hits.find(h=>x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h);if(h){secmSelect(h.id);return;}}
   const sec=state.secc.S[SECM.idx],M=secmMap(),{best,alt}=secmSnap(sec,M,x,y);
@@ -4794,10 +4848,13 @@ async function secmShare(){
 }
 (function secmGestures(){
   const box=document.getElementById('secm-draw');let g=null,lastT=0;
-  const rel=t=>{const r=box.getBoundingClientRect();return[t.clientX-r.left,t.clientY-r.top];};
+  const rel=t=>{const S=document.getElementById('secm');
+    if(S.classList.contains('land')){const H=innerWidth,W=innerHeight,lx=S.classList.contains('rl')?t.clientY:W-t.clientY,ly=S.classList.contains('rl')?H-t.clientX:t.clientX;return[lx-box.offsetLeft,ly-box.offsetTop];}
+    const r=box.getBoundingClientRect();return[t.clientX-r.left,t.clientY-r.top];};
+  const onUi=e=>e.target.closest&&e.target.closest('button,#secm-pop,#secm-alt,#secm-res');
   box.addEventListener('touchstart',e=>{const t=e.touches;
     if(t.length>=2){if(g)clearTimeout(g.lt);secmLoupeHide();const a=rel(t[0]),b=rel(t[1]);g={pinch:true,d0:Math.hypot(a[0]-b[0],a[1]-b[1]),k0:SECM.view.k,m:[(a[0]+b[0])/2,(a[1]+b[1])/2],v0:{...SECM.view}};return;}
-    if(e.target.closest&&e.target.closest('button'))return;
+    if(onUi(e)){g=null;return;}
     const p=rel(t[0]),G={x:p[0],y:p[1],t0:Date.now(),moved:false,v0:{...SECM.view}};g=G;
     G.lt=setTimeout(()=>{if(g===G&&!G.moved){G.loupe=true;G.fx=G.x;G.fy=G.y;if(navigator.vibrate)navigator.vibrate(12);secmLoupe(G.fx,G.fy);}},250);},{passive:true});
   box.addEventListener('touchmove',e=>{if(!g)return;e.preventDefault();const t=e.touches;
@@ -4814,7 +4871,7 @@ async function secmShare(){
     if(G.loupe){secmLoupeHide();secmTap(G.fx,G.fy,true);return;}
     if(!G.pinch&&!G.moved&&Date.now()-G.t0<400)secmTap(G.x,G.y);},{passive:true});
   box.addEventListener('touchcancel',()=>{if(g)clearTimeout(g.lt);g=null;secmLoupeHide();});
-  box.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))return;if(Date.now()-lastT<800||(e.sourceCapabilities&&e.sourceCapabilities.firesTouchEvents))return;const p=rel(e);secmTap(p[0],p[1]);});
+  box.addEventListener('click',e=>{if(onUi(e))return;if(Date.now()-lastT<800||(e.sourceCapabilities&&e.sourceCapabilities.firesTouchEvents))return;const p=rel(e);secmTap(p[0],p[1]);});
   // rueda del ratón (computadora): acercar
   box.addEventListener('wheel',e=>{e.preventDefault();const p=rel(e),M0=secmMap(),o=M0.O(p[0]),z=M0.Z(p[1]);SECM.view.k=Math.max(1,Math.min(40,SECM.view.k*(e.deltaY<0?1.2:1/1.2)));const M=secmMap();SECM.view.cx+=o-M.O(p[0]);SECM.view.cz+=z-M.Z(p[1]);secmLive();},{passive:false});
 })();
@@ -5960,7 +6017,8 @@ function syncBars(){
 
 // ── TOAST ──
 function showToast(msg){
-  const t=document.getElementById('toast');
+  // con Medir acostado el aviso sale dentro de la pantalla girada
+  const t=document.getElementById(SECM.open&&document.getElementById('secm').classList.contains('land')?'secm-toast':'toast');
   t.textContent=msg;t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'),2500);
 }
