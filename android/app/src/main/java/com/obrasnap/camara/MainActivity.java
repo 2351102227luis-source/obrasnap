@@ -448,6 +448,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public int devDeg() { return devDeg; }
 
+        /** 1 = giro automático de Android encendido · 0 = bloqueo de giro activo. */
+        @JavascriptInterface
+        public int autoRotate() {
+            try { return android.provider.Settings.System.getInt(getContentResolver(), android.provider.Settings.System.ACCELEROMETER_ROTATION, 1); }
+            catch (Exception e) { return 1; }
+        }
+
         @JavascriptInterface
         public String devRot() {
             return orientListener != null && orientListener.canDetectOrientation() ? String.valueOf(devRot) : "none";

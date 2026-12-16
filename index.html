@@ -98,7 +98,13 @@ body.cam-on .nav-btn.active{color:#f5f5f5;}
 @keyframes focusring{0%{opacity:1;transform:scale(1.4);}35%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(1);}}
 #video-wrap{touch-action:none;}
 #stamp-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
-#cam-bottom{padding:2px 0 8px;background:#000;}
+#cam-bottom{padding:2px 0 8px;background:#000;position:relative;}
+#btn-rot180{display:none;position:absolute;right:18px;top:-64px;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.55);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;font:700 10px var(--sans);cursor:pointer;z-index:5;transition:transform .3s;}
+#btn-rot180.on{border-color:#ffd60a;color:#ffd60a;}
+body.rotlock #btn-rot180{display:none!important;}
+body.rotlock #btn-flash svg,body.rotlock #btn-act svg,body.rotlock #btn-note svg,body.rotlock #btn-flip svg,body.rotlock #thumb-img{transform:none!important;}
+body[data-rot="-90"] #btn-rot180{display:flex;transform:rotate(90deg);}
+body[data-rot="90"] #btn-rot180{display:flex;transform:rotate(-90deg);}
 #zoom-row{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(0,0,0,.28);padding:5px 3px;border-radius:20px;}
 #zoom-row:empty{display:none;}
 #zoom-row.left{right:auto;left:8px;}
@@ -668,6 +674,7 @@ input[type=file]{display:none;}
         </div>
       </div>
       <div id="cam-bottom">
+        <button id="btn-rot180" onclick="rot180Toggle()" aria-label="Voltear la foto 180°"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7M20 3.5v5.2h-5.2"/><path d="M20 12a8 8 0 01-13.7 5.6L4 15.3M4 20.5v-5.2h5.2"/></svg><span>180°</span></button>
         <div id="mode-row">
           <button class="mode on" data-mode="foto" onclick="setMode('foto')">FOTO</button>
           <button class="mode" data-mode="video" onclick="setMode('video')">VIDEO</button>
@@ -1996,7 +2003,7 @@ async function capturePhoto(){
     if(useTorch){await setTorch(true);await new Promise(r=>setTimeout(r,450));}
     const st=state.stampStyle;
     const cr=cropRect(video.videoWidth,video.videoHeight),rot=photoRotation();
-    logEv('INFO',`Foto: giro ${rot}° · ${ROT_NATIVE?'Android '+nativeDeg()+'°':'web x '+accRaw.x.toFixed(1)+' y '+accRaw.y.toFixed(1)+(accInv?' (signo invertido)':'')}${rotFlip?' · manual invertido':''} · video ${video.videoWidth}×${video.videoHeight}`);
+    logEv('INFO',`Foto: giro ${rot}° · ${ROT_NATIVE?'Android '+nativeDeg()+'°':'web x '+accRaw.x.toFixed(1)+' y '+accRaw.y.toFixed(1)+(accInv?' (signo invertido)':'')}${rotFlip?' · manual invertido':''}${rot180On(state.devRot)?' · volteada 180° (botón)':''}${rotLocked()?' · bloqueo de giro activo':''} · video ${video.videoWidth}×${video.videoHeight}`);
     const W=rot?cr.sh:cr.sw,H=rot?cr.sw:cr.sh;   // foto horizontal si el teléfono está girado
     const canvas=document.getElementById('capture-canvas');
     canvas.width=W;canvas.height=H;
@@ -2316,7 +2323,8 @@ function renderLiveStamp(){
   // 16:9: los íconos de arriba van sobre la imagen; en la vista se baja lo de arriba para que no quede tapado (la foto no cambia)
   const top=document.body.classList.contains('cam-tall')&&!rot?Math.round(46*dpr):0;
   if(rot){
-    ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(rot*Math.PI/180);ctx.translate(-c.height/2,-c.width/2);
+    // la foto gira el video `rot`; en la vista previa el video no gira, así que el sello va al revés (-rot) para verse como en la foto
+    ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(-rot*Math.PI/180);ctx.translate(-c.height/2,-c.width/2);
     drawStampOnCanvas(ctx,c.height,c.width,liveMeta());ctx.restore();
   }else{ctx.save();ctx.translate(0,top);drawStampOnCanvas(ctx,c.width,c.height-top,liveMeta());ctx.restore();}
 }
@@ -3137,9 +3145,23 @@ function paintLevel(){
   L.classList.toggle('ok',Math.abs(dev)<1);
 }
 // Giro a aplicar a la foto según el ajuste (Automática / Vertical / Horizontal)
-function photoRotation(){
+// botón «voltear 180°» (aparece con el teléfono acostado): se recuerda por cada lado, por si en algún teléfono sale de cabeza
+function rot180Key(r){return 'obrasnap.rot180.'+(r<0?'izq':'der');}
+function rot180On(r){try{return !!r&&localStorage.getItem(rot180Key(r))==='1';}catch(e){return false;}}
+function rot180Toggle(){const r=state.devRot;if(!r)return;const on=!rot180On(r);try{localStorage.setItem(rot180Key(r),on?'1':'0');}catch(e){}
+  rot180Paint();scheduleStamp();showToast(on?'Fotos con el teléfono así: volteadas 180°':'Fotos con el teléfono así: giro normal');
+  logEv('INFO',`Voltear 180° ${r<0?'lado derecho arriba':'lado izquierdo arriba'}: ${on?'sí':'no'}`);}
+function rot180Paint(){const b=document.getElementById('btn-rot180');if(b)b.classList.toggle('on',rot180On(state.devRot));}
+function photoRotation(){const r=photoRotation0();return r&&rot180On(r)?-r:r;}
+// bloqueo de giro de Android activo → la cámara no gira la foto (como pide el teléfono)
+function rotLocked(){try{const A=window.ObraSnapAndroid;return !!(A&&A.autoRotate&&+A.autoRotate()===0);}catch(e){return false;}}
+function rotLockPaint(){document.body.classList.toggle('rotlock',rotLocked());}
+// el bloqueo se puede cambiar desde la cortina sin salir de la app: revisarlo mientras está la cámara
+setInterval(()=>{if(state.tab!=='cam'||document.hidden)return;const was=document.body.classList.contains('rotlock');rotLockPaint();if(was!==document.body.classList.contains('rotlock'))scheduleStamp();},1500);
+function photoRotation0(){
   const o=state.stampStyle.orient||'auto';
   if(o==='portrait')return 0;
+  if(o!=='landscape'&&rotLocked())return 0;
   if(ROT_NATIVE){const r=nativeRot();if(r!=null&&r!==state.devRot)window.obrasnapRot(r,true);} // al disparar, el giro de este instante
   if(o==='landscape')return state.devRot||-90;
   if(ROT_NATIVE)return state.devRot; // el APK siempre está fijo en vertical: el giro de Android manda
@@ -4791,7 +4813,7 @@ function secmOrient(){
   if(land)el.style.setProperty('--tbh',document.getElementById('secm-tools').offsetHeight+'px');
   if(was!==now&&SECM.open){secmLoupeHide();SECM.view=null;secmPaint();}
 }
-new MutationObserver(()=>secmOrient()).observe(document.body,{attributes:true,attributeFilter:['data-rot']});
+new MutationObserver(()=>{rotLockPaint();secmOrient();rot180Paint();}).observe(document.body,{attributes:true,attributeFilter:['data-rot']});
 addEventListener('resize',()=>{if(SECM.open)secmOrient();});
 function secmTap(x,y,fromLoupe){
   if(SECM.pop){SECM.pop=null;secmPaint();return;}
