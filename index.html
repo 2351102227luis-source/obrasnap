@@ -535,6 +535,16 @@ button:disabled{opacity:.5;}
 #map-info-chip{position:absolute;top:10px;left:50%;transform:translateX(-50%);max-width:calc(100% - 132px);background:var(--chip-bg);border:1px solid var(--surface2);border-radius:14px;padding:6px 16px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;}
 #map-header{display:none!important;}
 #map-obra{font:600 13px var(--sans);color:var(--text2);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-bottom:1px;}
+#map-eje{font:600 12.5px var(--sans);padding:2px 10px;border-radius:10px;background:#1f6feb14;border:1px solid #1f6feb40;color:var(--text2);white-space:nowrap;cursor:pointer;margin:1px 0 2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+#map-eje b,#sv-eje b{color:#1f6feb;font-weight:700;}
+#sv-eje{display:inline-block;font:600 12.5px var(--sans);padding:2px 10px;border-radius:10px;background:#1f6feb14;border:1px solid #1f6feb40;color:var(--text2);cursor:pointer;margin-bottom:1px;}
+.eje-op{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--surface2);background:var(--bg);color:var(--text);border-radius:12px;padding:10px 12px;margin-bottom:8px;font:500 15px var(--sans);cursor:pointer;}
+.eje-op.on{border:2px solid #1f6feb;}
+.eje-op i{font-style:normal;font-size:17px;color:#1f6feb;width:18px;text-align:center;}
+.eje-op small{display:block;font-size:12.5px;color:var(--text2);margin-top:1px;}
+.eje-gr{font:700 11.5px var(--sans);letter-spacing:.8px;color:var(--text2);margin:10px 0 7px;text-transform:uppercase;}
+.eje-ch{display:inline-block;border:none;padding:8px 12px;margin:0 6px 7px 0;border-radius:16px;font:600 14px var(--sans);background:var(--bg3);color:var(--text);cursor:pointer;}
+.eje-ch.on{background:#1f6feb;color:#fff;}
 #map-pk-chip{font-family:var(--cond);font-weight:700;font-size:34px;line-height:1;letter-spacing:.3px;color:var(--text);white-space:nowrap;}
 #map-dist-chip{font-size:11.5px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 #map-ctrl{position:absolute;right:12px;top:calc(50% - 30px);transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;}
@@ -727,6 +737,7 @@ input[type=file]{display:none;}
         <canvas id="map-canvas"></canvas>
         <div id="map-info-chip">
           <span id="map-obra"></span>
+          <span id="map-eje" onclick="ejeSheet()" hidden></span>
           <span id="map-pk-chip">PK --+---</span>
           <span id="map-dist-chip">carga un KMZ para comenzar</span>
         </div>
@@ -803,7 +814,7 @@ input[type=file]{display:none;}
     <!-- ── SECCIONES ── -->
     <div id="sec-screen" class="screen">
       <div id="sv-head"><button class="sv-ar" onclick="svStep(-1)" aria-label="Sección anterior">‹</button>
-        <div id="sv-title"><input id="sv-pk" inputmode="decimal" aria-label="Buscar PK" onkeydown="if(event.key==='Enter')svGo()" onchange="svGo()" onfocus="this.select()"><small id="sv-sub"></small></div>
+        <div id="sv-title"><button id="sv-eje" onclick="ejeSheet()" hidden></button><input id="sv-pk" inputmode="decimal" aria-label="Buscar PK" onkeydown="if(event.key==='Enter')svGo()" onchange="svGo()" onfocus="this.select()"><small id="sv-sub"></small></div>
         <button class="sv-ar" onclick="svStep(1)" aria-label="Sección siguiente">›</button>
         <button class="sv-ar sv-sh" onclick="svShare()" aria-label="Compartir sección"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>
       <div id="sv-tabs"><button data-t="ficha" onclick="svTab('ficha')">Ficha</button><button data-t="guitarra" onclick="svTab('guitarra')">Guitarra</button><button data-t="perfil" onclick="svTab('perfil')">Perfil</button><button data-t="lista" onclick="svTab('lista')">Lista</button><button onclick="svTab('medir')">Medir</button><button id="sv-here" onclick="svHere()">◎ Aquí</button></div>
@@ -921,8 +932,11 @@ input[type=file]{display:none;}
             <button class="cfg-btn2" onclick="seccRenameExtra()">Nombrar capas</button>
             <button class="cfg-btn2" onclick="seccRemove()">Quitar</button>
           </div>
+          <div class="config-row" id="ejes-row" style="display:none;flex-direction:column;align-items:stretch;gap:8px"><div class="config-row-sub" id="ejes-info" style="white-space:pre-line"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="cfg-btn2" onclick="ejeSheet()">Elegir eje</button><button class="cfg-btn2" onclick="ejesRemove()">Quitar ramas</button></div></div>
           <div class="config-row"><button class="btn-primary" onclick="document.getElementById('lx-file').click()">＋ Cargar LandXML (eje, rasante y secciones)</button>
             <input type="file" id="lx-file" onchange="loadLandXML(this)"></div>
+          <div class="config-row"><div class="config-row-sub">Ramas y gasas de entronques: cárgalas aquí mismo; la app las reconoce y las agrega como ejes aparte. Un LandXML de la troncal que solo cubre un tramo rellena ese tramo.</div></div>
         </div>
         <div class="config-card" style="margin-top:12px">
           <div class="config-row">
@@ -1074,6 +1088,13 @@ input[type=file]{display:none;}
       </div>
     </div>
 
+    <div id="eje-bg" class="sheet-bg" onclick="if(event.target===this)ejeSheetClose()">
+      <div class="sheet-box" style="max-height:85%;display:flex;flex-direction:column">
+        <button class="sheet-back" onclick="ejeSheetClose()">‹ Regresar</button>
+        <div class="modal-title">¿En qué eje estás?</div>
+        <div id="eje-list" style="overflow-y:auto"></div>
+      </div>
+    </div>
     <div id="pts-bg" class="sheet-bg" onclick="if(event.target===this)closePoints()">
       <div class="sheet-box" style="max-height:80%;display:flex;flex-direction:column">
         <button class="sheet-back" onclick="closePoints()">‹ Regresar</button>
@@ -1188,7 +1209,7 @@ function logEv(level,msg){LOG.push(`${new Date().toTimeString().slice(0,8)} ${le
 ['error','warn'].forEach(l=>{const o=console[l].bind(console);console[l]=(...a)=>{try{logEv(l.toUpperCase(),a.map(x=>x&&x.stack?x.stack.split('\n').slice(0,3).join(' | '):typeof x==='object'?JSON.stringify(x):String(x)).join(' '));}catch(e){}o(...a);};});
 window.addEventListener('error',e=>logEv('ERROR',`${e.message} @${(e.filename||'').split('/').pop()}:${e.lineno}`));
 window.addEventListener('unhandledrejection',e=>logEv('ERROR','Promesa: '+((e.reason&&e.reason.message)||e.reason)));
-const APP_VERSION='2026.12.17-2.33';
+const APP_VERSION='2026.12.17-2.34';
 // ── STATE ──
 const state = {
   stampStyle:{bg:'negro',op:0.6,size:'M',pos:'bl'}, facing:'environment', flash:false, zoom:1,
@@ -1300,13 +1321,13 @@ function pkAxisJson(){
   const st=state.stampStyle,R=state.routeCoords;
   return JSON.stringify({obra:state.obra||'',sideFmt:st.sideFmt||'izqder',round:st.pkRound||1,pk0:state.pk0||0,rev:!!state.reverse,lat0:projLat0,
     pts:R.map(c=>[+c.x.toFixed(3),+c.y.toFixed(3),+c.dist.toFixed(3)]),tbl:state.pkTable||null,
-    sec:state.secc?state.secc.S.map(x=>{const m=secSummary(x);return[x.s,m.ras==null?null:+m.ras.toFixed(2),m.tn==null?null:+m.tn.toFixed(2)];}):null});
+    sec:state.seccT?state.seccT.S.map(x=>{const m=secSummary(x);return[x.s,m.ras==null?null:+m.ras.toFixed(2),m.tn==null?null:+m.tn.toFixed(2)];}):null});
 }
 let pkAxisKey='';
 function syncPkNotify(){
   if(!pkNotifyOn())return;
   const st=state.stampStyle,R=state.routeCoords;
-  const key=[state.routeName,R.length,R.length?R[R.length-1].dist.toFixed(2):0,state.pk0,state.reverse,st.pkRound,st.sideFmt,state.obra,state.pkTable?state.pkTable.length:0,state.secc?state.secc.S.length+state.secc.name:''].join('|');
+  const key=[state.routeName,R.length,R.length?R[R.length-1].dist.toFixed(2):0,state.pk0,state.reverse,st.pkRound,st.sideFmt,state.obra,state.pkTable?state.pkTable.length:0,state.seccT?state.seccT.S.length+state.seccT.name:''].join('|');
   if(key===pkAxisKey)return;pkAxisKey=key;
   try{NATIVE.updatePkAxis(pkAxisJson());}catch(e){}
 }
@@ -1326,17 +1347,22 @@ function computePK(){
   if(state.lat==null||state.routeCoords.length<2)return;
   const coords=state.routeCoords;
   const pr=projectOnRoute(state.lat,state.lon);
-  const best=pr.dist,bestAccum=pr.along,bestCross=pr.cross;
+  let best=pr.dist;const bestAccum=pr.along,bestCross=pr.cross;
   const total=coords[coords.length-1].dist;
   state.pk=pkFromAlong(bestAccum,total);
   state.pkDist=best;
   // cruz>0 → a la izquierda en el sentido de la línea; si se invierte el cadenamiento, se invierte el lado
   state.pkSide=((bestCross>0)!==state.reverse)?'Izq':'Der';
+  // ramas y gasas: si estás sobre una (o la fijaste), el PK sale de su eje
+  const ch=ejeChoose(state.lat,state.lon,pr.dist);
+  if(ch){state.pk=ch.q.s;state.pkDist=best=ch.q.d;state.pkSide=ch.q.cross>0?'Izq':'Der';}
+  if((ch?ch.e.id:'')!==state.eje)ejeSet(ch?ch.e.id:'');
   state.pkLabel=fmtPK(state.pk);
   scheduleStamp();
   document.getElementById('map-pk-chip').textContent=`PK ${state.pkLabel}`;
   syncPkNotify();secTick();svTick();pushWidget(true);
   document.getElementById('map-dist-chip').textContent=`Dist. al eje: ${Math.round(best)} m`+(best>500?' ⚠ fuera de ruta':'');
+  ejePaint();
 }
 
 // ── KMZ / KML PARSER ──
@@ -1952,6 +1978,7 @@ function drawMap(){
   }
 
   }
+  drawEjes(MC);
   drawMeasure();
   // user position
   if(state.lat){
@@ -2095,7 +2122,7 @@ function snapshotMeta(W,H,video){
   return{
     id:'p'+ts+'_'+Math.random().toString(36).slice(2,6),ts,w:W,h:H,
     obra:state.obra,act:state.activity,route:state.routeName,profileId:state.profileId,
-    pk,pkExact:onRoute?state.pk:null,pkLabel:onRoute?fmtPK(pk):'--+---',
+    pk,pkExact:onRoute?state.pk:null,pkLabel:onRoute?fmtPK(pk):'--+---',eje:onRoute?ejeName():'',
     dist:onRoute?state.pkDist:null,side:onRoute?state.pkSide:'',
     lat:state.lat,lon:state.lon,acc:state.accuracy,alt:state.alt,dt:nowLabel(new Date(ts)),
     heading:(state.stampStyle.fields.some(f=>f.k==='heading'&&f.on)||state.stampStyle.mapOn)&&state.heading!=null?Math.round(state.heading):null,
@@ -2260,7 +2287,7 @@ function drawStampOnCanvas(ctx,W,H,m){
   const darkText=st.textColor==='negro'||(st.textColor==='auto'&&th.light);
   const F=stampFonts(st,s);
   const mg=26*s*(st.margin??1);
-  const pkLine=()=>({t:fmtPkStyle(m,st),sz:F.pk,c:th.main,gap:6*s,ex:fmtSideStyle(m,st),exf:F.pkex,exc:th.main});
+  const pkLine=()=>({t:fmtPkStyle(m,st),sz:F.pk,c:th.main,gap:6*s,ex:[m.pk!=null&&m.eje||'',fmtSideStyle(m,st)].filter(Boolean).join(' · '),exf:F.pkex,exc:th.main});
   const L=[];
   st.fields.forEach(f=>{
     if(!f.on)return;
@@ -2932,7 +2959,8 @@ function snapshotProfile(includeAxis=true,includeAux=true){
     logo:logo||null,
     layers:includeAux?layersForSave():[],
     utm:{zona:state.utmZone},
-    secc:includeAxis&&state.secc?state.secc:null,
+    secc:includeAxis&&state.seccT?state.seccT:null,
+    ejes:includeAxis?state.ejes.map(e=>({id:e.id,nombre:e.nombre,grupo:e.grupo,secc:e.secc})):[],
     eje:includeAxis&&state.routeCoords.length>1?{
       nombre:state.routeName,
       pts:state.routeCoords.map(c=>[+c.lat.toFixed(7),+c.lon.toFixed(7)]),
@@ -2963,6 +2991,7 @@ function validateProfile(o){
   out.logo=typeof o.logo==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(o.logo)&&o.logo.length<1.5e6?o.logo:null;
   out.layers=validateLayers(o);
   out.secc=validateSecc(o.secc);
+  out.ejes=validateEjes(o.ejes);
   out.utm={zona:o.utm&&Number.isInteger(o.utm.zona)&&o.utm.zona>=1&&o.utm.zona<=60?o.utm.zona:14};
   out.eje=null;
   if(o.eje&&Array.isArray(o.eje.pts)){
@@ -2995,7 +3024,7 @@ function applyProfile(p){
     setKmzStatus(`✓ ${p.eje.pts.length} pts · ${(total/1000).toFixed(2)} km${state.pkTable?' · PK calibrado':''} (de la obra)`);
     saveRoute();
   }else clearRoute();
-  state.layers=p.layers||[];state.utmZone=p.utm?p.utm.zona:14;state.secc=p.secc||null;paintLayers();paintSecc();loadGoTarget();pushWidget();
+  state.layers=p.layers||[];state.utmZone=p.utm?p.utm.zona:14;state.secc=p.secc||null;state.ejes=p.ejes||[];ejeLoad();paintLayers();paintSecc();loadGoTarget();pushWidget();
   saveSettings();renderActivities();
   computePK();drawMap();fitVideo();applyGrid();scheduleStamp();
   logEv('INFO',`Obra activa: ${p.nombre}${p.eje?' · con eje':''}`);
@@ -3014,7 +3043,7 @@ async function initProfiles(){
     if(!profiles.some(p=>p.id===id))id=profiles[0].id;
     setActiveId(id);
     const rec=profiles.find(p=>p.id===id);
-    state.layers=rec&&rec.data?storedLayers(rec.data):[];state.utmZone=rec&&rec.data&&rec.data.utm&&rec.data.utm.zona||14;state.secc=rec&&rec.data?validateSecc(rec.data.secc):null;
+    state.layers=rec&&rec.data?storedLayers(rec.data):[];state.utmZone=rec&&rec.data&&rec.data.utm&&rec.data.utm.zona||14;state.secc=rec&&rec.data?validateSecc(rec.data.secc):null;state.ejes=rec&&rec.data?validateEjes(rec.data.ejes):[];ejeLoad();
   }
   paintLayers();paintSecc();loadGoTarget();renderProfiles();
   if(state.layers.length){state.mapFitted=false;if(mapCtx)resizeMap();}
@@ -3058,7 +3087,7 @@ async function deleteProfile(){
 async function exportProfile(){
   const rec=await storeActiveProfile();
   const withAxis=document.getElementById('prof-axis').checked,withAux=document.getElementById('prof-aux').checked;
-  const data={...rec.data,eje:withAxis?rec.data.eje:null,layers:withAux?rec.data.layers:[]};
+  const data={...rec.data,eje:withAxis?rec.data.eje:null,ejes:withAxis?rec.data.ejes||[]:[],layers:withAux?rec.data.layers:[]};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
   const safe=(data.nombre||'Obra').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w-]+/g,'_').slice(0,50);
   await shareOrDownload(blob,`${safe}.obrasnap`,'Configuración de obra');
@@ -3073,7 +3102,7 @@ async function importProfileText(text,fname){
   let p;
   try{p=validateProfile(JSON.parse(text));}
   catch(e){state.lastError='Importar obra: '+e.message;showToast('Archivo no válido: '+e.message);return;}
-  const detail=[p.eje?'eje':'sin eje',p.layers.length?`${p.layers.length} capa(s)`:'',p.logo?'logo':'',`${p.obra.actividades.length} actividades`].filter(Boolean).join(', ');
+  const detail=[p.eje?'eje':'sin eje',p.ejes&&p.ejes.length?`${p.ejes.length} ramas`:'',p.layers.length?`${p.layers.length} capa(s)`:'',p.logo?'logo':'',`${p.obra.actividades.length} actividades`].filter(Boolean).join(', ');
   // misma obra = mismo id o mismo nombre (p.ej. la obra de arranque de un teléfono nuevo)
   const norm=t=>(t||'').trim().toLowerCase();
   const same=profiles.find(x=>x.id===p.id)||profiles.find(x=>norm(x.id===state.profileId?state.obra:x.nombre)===norm(p.nombre));
@@ -4153,6 +4182,9 @@ function drawAuxOnMini(ctx,m,X,Y,lim,s){
 
 // ── LANDXML (Istram, Civil 3D): eje en planta, rasante y secciones (rasante, subrasante, terreno y otras capas) ──
 // state.secc = {name,src,zona,prof:[[sta,z,L]],roles:{ras,sub,tn},names:{id:nombre},S:[{s,r:[o,z..],b:[..],t:[..]|null,x:{id:[..]},cal,cor}],ax:[[lat,lon,sta]]}
+// state.secc lee el eje activo (troncal o rama); asignarlo cambia la troncal (state.seccT)
+state.seccT=null;state.ejes=[];state.eje='';state.ejeLock='';
+Object.defineProperty(state,'secc',{get(){const e=state.eje?ejeById(state.eje):null;return e?e.secc:state.seccT;},set(v){state.seccT=v;},enumerable:true,configurable:true});
 state.secc=null;
 const SEC_ROLE_NAMES={ras:'Rasante',sub:'Subrasante',tn:'Terreno natural'};
 function lxPoint(els,s){ // N,E,azimut(rad) en la estación s
@@ -4251,7 +4283,7 @@ function validateSecc(o){
 }
 // usar el eje del LandXML como eje principal (PK directo de la geometría del diseño)
 function useLandXMLAxis(){
-  const X=state.secc;if(!X||X.ax.length<2)return;
+  const X=state.seccT;if(!X||X.ax.length<2)return;
   setRoute(X.ax.map(p=>({lat:p[0],lon:p[1]})),X.name);
   state.pkTable=state.routeCoords.map((c,i)=>[c.dist,X.ax[i][2]]);
   state.mapFitted=false;if(mapW)resetMapView();computePK();drawMap();
@@ -4274,8 +4306,9 @@ async function loadLandXML(input){
   try{
     await new Promise(r=>setTimeout(r,30));
     const X=parseLandXML(await file.text());
+    if(await lxAsEje(X))return;
     // las capas que ya tenían nombre (ej. Cota de piedra) lo conservan
-    const old=state.secc&&state.secc.names||{};Object.keys(X.names).forEach(id=>{if(old[id])X.names[id]=old[id];});
+    const old=state.seccT&&state.seccT.names||{};Object.keys(X.names).forEach(id=>{if(old[id])X.names[id]=old[id];});
     state.secc=X;
     const useAxis=confirm(`LandXML: ${X.name}\n${X.S.length} secciones · del ${fmtPK(X.sta0)} al ${fmtPK(X.staEnd)}\n\n¿Usar también su eje como eje principal?\n\nAceptar: el PK sale directo del diseño (puede variar ~1 m respecto al KML actual).\nCancelar: se queda tu eje actual y solo se agregan las secciones.`);
     if(useAxis)useLandXMLAxis();
@@ -4286,8 +4319,8 @@ async function loadLandXML(input){
 }
 function seccSurfNames(){const X=state.secc;if(!X)return[];return[...['ras','sub','tn'].filter(k=>X.roles[k]).map(k=>SEC_ROLE_NAMES[k]),...Object.values(X.names||{})];}
 function paintSecc(){
-  navSync();
-  const box=document.getElementById('secc-info');if(!box)return;const X=state.secc;
+  navSync();ejesInfo();
+  const box=document.getElementById('secc-info');if(!box)return;const X=state.seccT;
   document.getElementById('secc-acts').style.display=X?'flex':'none';
   if(!X){box.textContent='Sin secciones. Carga un LandXML de Istram o Civil 3D (eje, rasante y secciones con terreno).';return;}
   const usa=state.pkTable&&state.routeName===X.name;
@@ -4300,7 +4333,7 @@ async function seccRenameExtra(){
   paintSecc();await storeActiveProfile();
 }
 async function seccUseAxis(){if(!confirm('¿Usar el eje del LandXML como eje principal? El PK puede variar ~1 m respecto al eje actual.'))return;useLandXMLAxis();paintSecc();await storeActiveProfile();showToast('Eje principal: LandXML');}
-async function seccRemove(){if(!confirm('¿Quitar las secciones de esta obra?'))return;state.secc=null;paintSecc();secClose&&secClose();await storeActiveProfile();}
+async function seccRemove(){if(!confirm('¿Quitar las secciones de la troncal? Las ramas se quedan.'))return;state.secc=null;paintSecc();secClose&&secClose();await storeActiveProfile();}
 
 // ── TARJETA DE SECCIÓN (Mapa): sigue tu PK o recorre cualquier sección (‹ ›, buscar PK, tocar el eje) ──
 const SEC={open:false,follow:true,idx:0,last:0};
@@ -4393,7 +4426,7 @@ function svShow(){ // al entrar a la pestaña
   SV.idx=Math.max(0,Math.min(state.secc.S.length-1,SV.idx));svPaint();
 }
 function svStep(d){if(!state.secc)return;SV.follow=false;SV.idx=Math.max(0,Math.min(state.secc.S.length-1,SV.idx+d));if(SV.tab==='lista')SV.tab='ficha';svPaint();}
-function svGo(){const inp=document.getElementById('sv-pk'),v=inp.value,pk=parsePK(v);if(!v.trim()||!isFinite(pk)){svPaint();return;}SV.follow=false;SV.idx=secIndexAt(pk);if(SV.tab==='lista')SV.tab='ficha';inp.blur();svPaint();}
+function svGo(){const inp=document.getElementById('sv-pk'),v=inp.value,pk=parsePK(v);if(!v.trim()||!isFinite(pk)){svPaint();return;}SV.follow=false;ejeForPK(pk);SV.idx=secIndexAt(pk);if(SV.tab==='lista')SV.tab='ficha';inp.blur();svPaint();}
 function svHere(){if(state.pk==null){showToast('Esperando GPS…');return;}SV.follow=true;SV.idx=secIndexAt(state.pk);svPaint();}
 function svTab(t){if(t==='medir'){secmOpen(SV.idx);return;}SV.tab=t;svPaint();document.getElementById('sv-body').scrollTop=0;}
 function svTick(){ // con cada posición nueva
@@ -4405,8 +4438,8 @@ const svF2=v=>v==null||!isFinite(v)?'—':v.toFixed(2);
 function svPaint(){
   if(!state.secc)return;SV.last=Date.now();
   const X=state.secc,sec=X.S[SV.idx],sm=secSummary(sec);
-  const inp=document.getElementById('sv-pk');if(document.activeElement!==inp)inp.value=fmtPK(sec.s);
-  document.getElementById('sv-sub').textContent=secHeightText(sm)+(SV.follow&&state.pk!=null?` · Tú: ${fmtPK(state.pk)}`:state.pk!=null?` · estás en ${fmtPK(state.pk)}`:'');
+  const inp=document.getElementById('sv-pk');if(document.activeElement!==inp)inp.value=fmtPK(sec.s);ejePaint();
+  document.getElementById('sv-sub').textContent=secHeightText(sm)+(state.pk==null||state.pkDist>500?'':SV.follow?` · Tú: ${fmtPK(state.pk)}`:` · estás en ${fmtPK(state.pk)}`);
   document.querySelectorAll('#sv-tabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===SV.tab));
   document.getElementById('sv-here').classList.toggle('on',SV.follow);
   const body=document.getElementById('sv-body');
@@ -5182,8 +5215,205 @@ function ptsLayerKey(){return 'obrasnap.ptsLayer.'+(state.profileId||'x');}
 function ptsLayerGet(){try{return localStorage.getItem(ptsLayerKey())||null;}catch(e){return null;}}
 function ptsLayerSet(id){try{id?localStorage.setItem(ptsLayerKey(),id):localStorage.removeItem(ptsLayerKey());}catch(e){}}
 // PK → punto sobre el eje (inverso de pkFromAlong; sirve también con PK calibrado por la tabla del KML)
+
+// ── VARIOS EJES: ramas y gasas de entronques ──
+// Cada rama tiene su eje, su PK (60+000, 72+150…) y sus secciones. La app usa la troncal, salvo que estés sobre una rama
+// (automático, con margen para no saltar entre ejes donde se juntan) o que fijes un eje a mano.
+const EJE_MAX=40,EJE_HYS=1.5;
+function ejeById(id){return state.ejes.find(e=>e.id===id)||null;}
+function ejeName(){const e=state.eje?ejeById(state.eje):null;return e?e.nombre:'';}
+function ejeShort(n){const m=String(n).match(/^\s*(\w)\w*\s+(.+)$/);return m?m[1].toUpperCase()+m[2]:n;}
+function validateEjes(a){
+  if(!Array.isArray(a))return[];
+  const str=(v,m)=>typeof v==='string'?v.slice(0,m):'';
+  return a.slice(0,60).map(e=>{if(!e||typeof e!=='object')return null;const secc=validateSecc(e.secc);if(!secc||secc.ax.length<2)return null;
+    return{id:/^[\w-]{1,40}$/.test(e.id||'')?e.id:newId(),nombre:str(e.nombre,40)||secc.name,grupo:str(e.grupo,60),secc};}).filter(Boolean);
+}
+function ejeKey(){return 'obrasnap.ejeLock.'+(state.profileId||'');}
+function ejeLoad(){let l='';try{l=localStorage.getItem(ejeKey())||'';}catch(e){}state.ejeLock=l==='T'||ejeById(l)?l:'';state.eje='';ejePaint();}
+function ejeXY(e){
+  if(e._lat0!==projLat0){e._lat0=projLat0;e._xy=e.secc.ax.map(p=>{const q=toXY(p[0],p[1]);return[q.x,q.y,p[2]];});
+    const xs=e._xy.map(p=>p[0]),ys=e._xy.map(p=>p[1]);e._bb=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];}
+  return e._xy;
+}
+function ejeProject(e,lat,lon,far){
+  const A=ejeXY(e),P=toXY(lat,lon),bb=e._bb;
+  if(!far&&(P.x<bb[0]-EJE_MAX*3||P.x>bb[2]+EJE_MAX*3||P.y<bb[1]-EJE_MAX*3||P.y>bb[3]+EJE_MAX*3))return null;
+  let best=Infinity,s=0,cross=0,inside=true;
+  for(let i=0;i<A.length-1;i++){const a=A[i],b=A[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy;
+    const t0=L2?((P.x-a[0])*dx+(P.y-a[1])*dy)/L2:0,t=Math.max(0,Math.min(1,t0)),d=Math.hypot(P.x-(a[0]+t*dx),P.y-(a[1]+t*dy));
+    if(d<best){best=d;s=a[2]+t*(b[2]-a[2]);cross=dx*(P.y-a[1])-dy*(P.x-a[0]);inside=!((i===0&&t0<0)||(i===A.length-2&&t0>1));}}
+  return{d:best,s,cross,inside};
+}
+// elige el eje: fijo, o el más cercano (una rama solo si estás dentro de ella y a menos de 40 m)
+function ejeChoose(lat,lon,dT){
+  if(!state.ejes.length||lat==null||state.ejeLock==='T')return null;
+  if(state.ejeLock){const e=ejeById(state.ejeLock);if(e)return{e,q:ejeProject(e,lat,lon,true)};}
+  const cur=state.eje?ejeById(state.eje):null;
+  // mientras revisas otra sección a mano o mides, no se cambia el eje bajo tus pies
+  if((typeof SECM!=='undefined'&&SECM.open)||(state.tab==='sec'&&!SV.follow))return cur?{e:cur,q:ejeProject(cur,lat,lon,true)}:null;
+  let best=null,curQ=null;
+  state.ejes.forEach(e=>{const q=ejeProject(e,lat,lon);if(e===cur)curQ=q;if(!q||!q.inside||q.d>EJE_MAX)return;if(!best||q.d<best.q.d)best={e,q};});
+  const rival=best&&best.e!==cur?best:null;
+  if(cur&&curQ&&curQ.inside&&curQ.d<=EJE_MAX+5){
+    const alt=Math.min(dT,rival?rival.q.d:Infinity);
+    if(alt>=curQ.d-EJE_HYS)return{e:cur,q:curQ};
+    return rival&&rival.q.d<dT?rival:null;
+  }
+  return best&&best.q.d<dT-EJE_HYS?best:null;
+}
+function ejeSet(id){
+  state.eje=id;
+  const n=state.secc?state.secc.S.length:0;
+  if(SV.follow&&state.pk!=null&&state.secc)SV.idx=secIndexAt(state.pk);else SV.idx=Math.max(0,Math.min(n-1,SV.idx));
+  if(SEC.follow&&state.pk!=null&&state.secc)SEC.idx=secIndexAt(state.pk);else SEC.idx=Math.max(0,Math.min(n-1,SEC.idx));
+  logEv('INFO','Eje: '+(ejeName()||'Troncal')+(state.ejeLock?' (fijo)':''));
+  ejePaint();if(state.tab==='sec'&&state.secc)svPaint();drawMap();
+}
+function ejePaint(){
+  const has=state.ejes.length>0,name=ejeName()||'Troncal',lock=!!state.ejeLock;
+  const html=lock?`🔒 <b>${esc(name)}</b> ▾`:`<b>${esc(name)}</b> · automático ▾`;
+  const m=document.getElementById('map-eje');if(m){m.hidden=!has;if(has&&m.innerHTML!==html)m.innerHTML=html;}
+  const s=document.getElementById('sv-eje'),h2=lock?`🔒 <b>${esc(name)}</b> ▾`:`<b>${esc(name)}</b> ▾`;if(s){s.hidden=!has;if(has&&s.innerHTML!==h2)s.innerHTML=h2;}
+}
+function esc(v){return String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function ejeGroups(){const G=new Map();state.ejes.forEach(e=>{const g=e.grupo||'Ramas';if(!G.has(g))G.set(g,[]);G.get(g).push(e);});return G;}
+function ejeSheet(){
+  if(!state.ejes.length){showToast('Esta obra no tiene ramas. Cárgalas en Config › Secciones');return;}
+  const L=state.ejeLock,act=ejeName()||'Troncal';
+  let near='';if(state.lat!=null&&!L)near=` · ahora <b>${esc(act)}</b>`+(state.pkDist!=null?`, a ${state.pkDist<10?state.pkDist.toFixed(1):Math.round(state.pkDist)} m`:'');
+  const T=state.seccT,rng=x=>x?`${fmtPK(x.S[0].s)} – ${fmtPK(x.S[x.S.length-1].s)} · ${x.S.length} secciones`:'';
+  let h=`<button class="eje-op${!L?' on':''}" onclick="ejeLockSet('')"><i>${!L?'◉':'○'}</i><span><b>Automático</b><small>El eje más cercano a tu GPS${near}</small></span></button>`;
+  h+=`<button class="eje-op${L==='T'?' on':''}" onclick="ejeLockSet('T')"><i>${L==='T'?'◉':'○'}</i><span><b>Troncal</b><small>${T?rng(T):'sin secciones'}</small></span></button>`;
+  ejeGroups().forEach((list,g)=>{h+=`<div class="eje-gr">${esc(g)}</div><div>`+list.map(e=>`<button class="eje-ch${L===e.id?' on':''}" onclick="ejeLockSet('${e.id}')">${esc(e.nombre)}</button>`).join('')+'</div>';});
+  h+=`<div class="config-row-sub" style="margin-top:8px;line-height:1.35">🔒 Si eliges uno, se queda fijo aunque te acerques a otro eje, hasta que regreses a <b>Automático</b>.</div>`;
+  document.getElementById('eje-list').innerHTML=h;document.getElementById('eje-bg').classList.add('open');
+}
+function ejeSheetClose(){document.getElementById('eje-bg').classList.remove('open');}
+function ejeLockSet(id,quiet){
+  state.ejeLock=id;try{if(id)localStorage.setItem(ejeKey(),id);else localStorage.removeItem(ejeKey());}catch(e){}
+  ejeSheetClose();
+  const want=id==='T'?'':id;
+  if(id){if(want!==state.eje)ejeSet(want);}
+  if(state.lat!=null)computePK();else ejePaint();
+  if(id&&state.secc&&state.pk==null){SV.idx=0;}
+  if(state.tab==='sec'&&state.secc){if(SV.follow&&state.pk!=null)SV.idx=secIndexAt(state.pk);svPaint();}
+  if(!quiet)showToast(id?`Eje fijo: ${ejeName()||'Troncal'}`:'Eje automático');
+}
+// en Secciones: un PK que solo existe en otro eje (ej. 72+150) cambia a ese eje
+function ejeForPK(pk){
+  if(!state.ejes.length)return;
+  const inR=x=>x&&pk>=x.S[0].s-30&&pk<=x.S[x.S.length-1].s+30;
+  if(inR(state.secc))return;
+  if(inR(state.seccT)){ejeLockSet('T',true);showToast('Eje fijo: Troncal · toca el eje para volver a automático');return;}
+  const e=state.ejes.find(e=>inR(e.secc));
+  if(e){ejeLockSet(e.id,true);showToast(`Eje fijo: ${e.nombre} · toca el eje para volver a automático`);}
+}
+function ejeLLAtPK(pk){
+  const e=state.ejes.find(e=>{const a=e.secc.ax;return pk>=a[0][2]-0.5&&pk<=a[a.length-1][2]+0.5;});if(!e)return null;
+  const a=e.secc.ax;let i=1;while(i<a.length-1&&a[i][2]<pk)i++;const P=a[i-1],Q=a[i],t=Math.max(0,Math.min(1,(pk-P[2])/((Q[2]-P[2])||1)));
+  return{lat:P[0]+(Q[0]-P[0])*t,lon:P[1]+(Q[1]-P[1])*t,eje:e.nombre};
+}
+function drawEjes(MC){
+  if(!state.ejes.length)return;
+  const ctx=mapCtx,dark=MC.bg&&parseInt(MC.bg.slice(1,3),16)<100;
+  const lab=[];
+  state.ejes.forEach(e=>{
+    const act=e.id===state.eje,pts=e.secc.ax.map(p=>toScreen(p[0],p[1]));
+    ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.setLineDash([]);
+    ctx.lineWidth=act?7:5;ctx.strokeStyle=dark?'rgba(0,0,0,.6)':'rgba(255,255,255,.9)';ctx.stroke();
+    ctx.lineWidth=act?4:2.4;ctx.strokeStyle=act?'#1f6feb':'#7a8aa6';ctx.stroke();
+    let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+    if(len>50){const me=state.lat!=null?toScreen(state.lat,state.lon):null;
+      // la etiqueta no tapa tu posición: se mueve a otro punto de la rama
+      const p=[.42,.25,.7,.12,.85].map(f=>pts[Math.floor((pts.length-1)*f)]).find(p=>!me||Math.hypot(p.x-me.x,p.y-me.y)>45)||pts[Math.floor(pts.length*.42)];
+      lab.push({e,act,p});}
+  });
+  lab.forEach(({e,act,p})=>{
+    ctx.font=(act?'700 ':'600 ')+'12px Barlow Condensed, sans-serif';const t=ejeShort(e.nombre),w=ctx.measureText(t).width+12;
+    ctx.fillStyle=act?'#1f6feb':(dark?'#1d2330':'#fff');ctx.strokeStyle=act?'#1f6feb':'#7a8aa6';ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(p.x-w/2,p.y-9,w,18,9):ctx.rect(p.x-w/2,p.y-9,w,18);ctx.fill();ctx.stroke();
+    ctx.fillStyle=act?'#fff':(dark?'#dfe6f3':'#3a4660');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,p.x,p.y+.5);
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  });
+}
+function ejesInfo(){
+  const row=document.getElementById('ejes-row');if(!row)return;row.style.display=state.ejes.length?'flex':'none';if(!state.ejes.length)return;
+  const lines=[];ejeGroups().forEach((l,g)=>lines.push(`${g}: ${l.map(e=>e.nombre).join(', ')}`));
+  document.getElementById('ejes-info').textContent=`${state.ejes.length} ramas o gasas con su propio eje y PK\n`+lines.join('\n');
+}
+async function ejesRemove(){
+  if(!state.ejes.length)return;
+  if(!confirm(`¿Quitar las ${state.ejes.length} ramas de esta obra? La troncal se queda.`))return;
+  state.ejes=[];state.ejeLock='';state.eje='';try{localStorage.removeItem(ejeKey());}catch(e){}
+  paintSecc();ejePaint();computePK();drawMap();await storeActiveProfile();showToast('Ramas quitadas');
+}
+// secciones a menos de 1 m (narices, abocinamientos): queda una, la más completa
+function seccThin(S,min=1){
+  const out=[],n=o=>Object.keys(o.x||{}).length+(o.t?1:0)+(o.b?1:0);
+  S.forEach((s,i)=>{const q=out[out.length-1];if(q&&s.s-q.s<min&&i<S.length-1){if(n(s)>n(q))out[out.length-1]=s;}else if(q&&s.s-q.s<min){out[out.length-1]=s;}else out.push(s);});
+  return out;
+}
+function ejeFromX(X,nombre,grupo){
+  X.S=seccThin(X.S);
+  const TN=state.seccT&&state.seccT.names||{};Object.keys(X.names||{}).forEach(id=>{if(TN[id])X.names[id]=TN[id];}); // mismos nombres de capas que la troncal
+  return{id:newId(),nombre:(nombre||X.name||'Rama').slice(0,40),grupo:grupo||'',secc:X};
+}
+// grupo de una rama nueva: el de las ramas cercanas, o "Entronque PK x+xxx"
+function ejeGrupoAuto(X){
+  if(state.routeCoords.length<2)return 'Ramas';
+  const mid=X.ax[Math.floor(X.ax.length/2)],total=state.routeCoords[state.routeCoords.length-1].dist;
+  const pkOf=p=>{const pr=projectOnRoute(p[0],p[1]);return pkFromAlong(pr.along,total);};
+  const pk=pkOf(mid);
+  const near=state.ejes.find(e=>e.grupo&&Math.abs(pkOf(e.secc.ax[Math.floor(e.secc.ax.length/2)])-pk)<1500);
+  return near?near.grupo:`Entronque PK ${fmtPK(Math.round(pk/100)*100)}`;
+}
+// ¿qué es este LandXML? 'tron' si su eje va sobre la troncal, 'rama' si no
+function lxKind(X){
+  if(state.routeCoords.length<2)return 'tron';
+  const st=Math.max(1,Math.floor(X.ax.length/200));let n=0,on=0;
+  for(let i=0;i<X.ax.length;i+=st){const pr=projectOnRoute(X.ax[i][0],X.ax[i][1]);n++;if(pr&&pr.dist<3)on++;}
+  return on/n>0.8?'tron':'rama';
+}
+// reemplaza las secciones y la rasante de la troncal en el tramo que trae X
+function seccMergeTramo(T,X){
+  const a=X.S[0].s,b=X.S[X.S.length-1].s,inside=s=>s>a+0.001&&s<b-0.001;
+  const hasT=c=>T.S.some(s=>s.rc&&s.rc.includes(c)),hasX=c=>X.S.some(s=>s.rc&&s.rc.includes(c));
+  const remap=hasT('L11')&&!hasX('L11'); // algunos modelos de entronque marcan la corona como L2/R2
+  const mp={L2:'L11',R2:'R11'};
+  const fix=s=>{if(!remap)return s;const o={...s,rc:s.rc?s.rc.map(c=>mp[c]||c):s.rc,bc:s.bc?s.bc.map(c=>mp[c]||c):s.bc};
+    const k=o.rc||[],L=k.indexOf('L11'),R=k.indexOf('R11');o.cal=null;o.cor=L>=0&&R>=0?Math.round((o.r[2*R]-o.r[2*L])*100)/100:null;return o;};
+  // dentro del tramo manda X; en los bordes se queda la de la troncal si ya existe
+  const edge=X.S.filter(s=>!inside(s.s)&&!T.S.some(t=>Math.abs(t.s-s.s)<0.01));
+  const add=X.S.filter(s=>inside(s.s)).concat(edge).map(fix);
+  T.S=seccDedupe(T.S.filter(s=>!inside(s.s)).concat(add).sort((p,q)=>p.s-q.s));
+  if(X.prof.length&&T.prof.length){const inP=p=>p[0]>=a&&p[0]<=b;const XP=X.prof.filter((p,i)=>inP(p)&&!((i===0||i===X.prof.length-1)&&!p[2]));T.prof=T.prof.filter(p=>!inP(p)).concat(XP).sort((p,q)=>p[0]-q[0]);}
+  Object.entries(X.names||{}).forEach(([id,v])=>{if(!(T.names||{})[id]&&!Object.values(T.roles).includes(id))(T.names=T.names||{})[id]=v;});
+  return{a,b,added:add.length};
+}
+// llamado por loadLandXML: devuelve true si ya lo manejó (rama o tramo de troncal)
+async function lxAsEje(X){
+  const T=state.seccT;if(!T||state.routeCoords.length<2)return false;
+  const kind=lxKind(X),a=X.S[0].s,b=X.S[X.S.length-1].s,tA=T.S[0].s,tB=T.S[T.S.length-1].s;
+  if(kind==='tron'){
+    if(b-a>0.8*(tB-tA))return false; // troncal completa: como siempre
+    if(!confirm(`Troncal del ${fmtPK(a)} al ${fmtPK(b)} (${X.S.length} secciones).\n\n¿Reemplazar las secciones y la rasante de la troncal en ese tramo? El resto se queda igual.`))return true;
+    const r=seccMergeTramo(T,X);
+    paintSecc();await storeActiveProfile();pushWidget&&pushWidget();if(state.tab==='sec')svPaint();
+    logEv('INFO',`LandXML tramo de troncal ${fmtPK(a)}–${fmtPK(b)}: ${r.added} secciones`);showToast(`Tramo ${fmtPK(a)}–${fmtPK(b)} actualizado`);
+    return true;
+  }
+  const same=state.ejes.find(e=>e.nombre===X.name);
+  const grupo=same?same.grupo:ejeGrupoAuto(X);
+  if(!confirm(`${X.name}: eje aparte (rama o gasa)\n${X.S.length} secciones · del ${fmtPK(a)} al ${fmtPK(b)}\nGrupo: ${grupo}\n\n${same?'Ya existe una con ese nombre: se reemplaza.':'¿Agregarla a la obra?'}`))return true;
+  const e=ejeFromX(X,X.name,grupo);
+  if(same){e.id=same.id;state.ejes[state.ejes.indexOf(same)]=e;}else state.ejes.push(e);
+  paintSecc();ejePaint();computePK();drawMap();await storeActiveProfile();
+  logEv('INFO',`Rama ${e.nombre} (${grupo}): ${e.secc.S.length} secciones`);showToast(`${e.nombre} agregada`);
+  return true;
+}
 function llAtPK(pk){const R=state.routeCoords;if(R.length<2||!isFinite(pk))return null;const total=R[R.length-1].dist,f=a=>pkFromAlong(a,total),p0=f(0),p1=f(total);
-  if((pk-p0)*(pk-p1)>0.5)return null;const inc=p1>=p0;let lo=0,hi=total;for(let i=0;i<60;i++){const m=(lo+hi)/2;if((f(m)<pk)===inc)lo=m;else hi=m;}
+  if((pk-p0)*(pk-p1)>0.5)return ejeLLAtPK(pk);const inc=p1>=p0;let lo=0,hi=total;for(let i=0;i<60;i++){const m=(lo+hi)/2;if((f(m)<pk)===inc)lo=m;else hi=m;}
   const a=(lo+hi)/2;let i=1;while(i<R.length-1&&R[i].dist<a)i++;const P=R[i-1],Q=R[i],t=Math.max(0,Math.min(1,(a-P.dist)/((Q.dist-P.dist)||1)));
   return{lat:P.lat+(Q.lat-P.lat)*t,lon:P.lon+(Q.lon-P.lon)*t};}
 function closePoints(){document.getElementById('pts-bg').classList.remove('open');}
@@ -5577,7 +5807,7 @@ async function openViewer(i,from){
   info.innerHTML='';
   const rows=isVid(m)
     ?[['PK',entryPk(m)],['Duración',fmtDur(m.dur)],['Fecha',m.dt],['GPS',metaCoords(m)],['Actividad',m.act||'—'],['Obra',m.obra||'—']]
-    :[['PK',m.pkLabel+(m.dist!=null?' · '+sideLabel(m):'')],['Fecha',m.dt],['GPS',metaCoords(m)],['Actividad',m.act||'—'],['Obra',m.obra||'—']].concat(m.imported?[['Origen','Foto importada de la galería']]:[]);
+    :[['PK',m.pkLabel+(m.eje?' · '+m.eje:'')+(m.dist!=null?' · '+sideLabel(m):'')],['Fecha',m.dt],['GPS',metaCoords(m)],['Actividad',m.act||'—'],['Obra',m.obra||'—']].concat(m.imported?[['Origen','Foto importada de la galería']]:[]);
   if(m.actPrev!=null&&!isVid(m))rows.push(['Corregida',`Actividad antes: ${m.actPrev||'(sin actividad)'}`]);
   document.getElementById('viewer-act-btn').style.display=isVid(m)?'none':'';
   document.getElementById('viewer-dl-btn').style.display=NATIVE&&m.phoneUri?'none':'';

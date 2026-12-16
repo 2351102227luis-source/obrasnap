@@ -1,6 +1,6 @@
 {
-  "versionCode": 35,
-  "versionName": "2.33",
+  "versionCode": 36,
+  "versionName": "2.34",
   "apk": "https://2351102227luis-source.github.io/obrasnap/descargas/ObraSnap.apk",
-  "notas": "Mapa renovado: nombre de la obra y PK grande arriba, barra de medidas abajo, interruptor «En la foto» con Ir a y Puntos por archivo o por PK. Medir en la sección con botones y vista acostada; pellizco arreglado. Cámara: la vista previa del sello sale igual que la foto, respeta el bloqueo de giro y trae botón 180°. Miniaturas del álbum corregidas. Avisos sin «appassets»."
+  "notas": "Varios ejes: ramas y gasas de entronques con su propio PK y secciones. La app elige sola el eje más cercano o lo fijas con el candado; el sello de la foto dice en qué rama estás. Un LandXML de la troncal que solo cubre un tramo rellena ese tramo."
 }
