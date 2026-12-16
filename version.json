@@ -1,6 +1,6 @@
 {
-  "versionCode": 33,
-  "versionName": "2.31",
+  "versionCode": 34,
+  "versionName": "2.32",
   "apk": "https://2351102227luis-source.github.io/obrasnap/descargas/ObraSnap.apk",
-  "notas": "Fotos horizontales siempre derechas (giro medido por Android). Medir en la sección como CAD: escala real, pellizco y cotas que se guardan por PK o en todas las secciones (y salen como columna en la Lista). LandXML grandes cargan mucho más rápido."
+  "notas": "Regresa el ajuste “La foto horizontal sale de cabeza” (Ajustes de la cámara) y el registro guarda el giro de cada foto para revisarlo."
 }

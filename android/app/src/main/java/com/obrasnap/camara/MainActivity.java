@@ -74,6 +74,7 @@ public class MainActivity extends Activity {
     // Giro del teléfono medido por Android (igual en todos los modelos): 0 vertical · 90 girado a la derecha · -90 a la izquierda
     private OrientationEventListener orientListener;
     private volatile int devRot = 0;
+    private volatile int devDeg = -1;   // último ángulo crudo de Android (para Diagnóstico)
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -88,7 +89,8 @@ public class MainActivity extends Activity {
 
         orientListener = new OrientationEventListener(this) {
             @Override public void onOrientationChanged(int deg) {
-                if (deg == ORIENTATION_UNKNOWN) return;          // acostado boca arriba/abajo: se queda el último giro
+                if (deg == ORIENTATION_UNKNOWN) return;
+                devDeg = deg;          // acostado boca arriba/abajo: se queda el último giro
                 int r = devRot;
                 // histéresis: solo cambia cuando el giro es claro (±30° alrededor de cada posición)
                 if (deg >= 60 && deg <= 120) r = 90;             // lado izquierdo arriba (girado a la derecha)
@@ -416,6 +418,9 @@ public class MainActivity extends Activity {
         private int seq = 0;
 
         /** Giro actual del teléfono según Android; "none" si el teléfono no tiene sensor. */
+        @JavascriptInterface
+        public int devDeg() { return devDeg; }
+
         @JavascriptInterface
         public String devRot() {
             return orientListener != null && orientListener.canDetectOrientation() ? String.valueOf(devRot) : "none";
