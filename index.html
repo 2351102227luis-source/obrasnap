@@ -224,13 +224,35 @@ body.cam-tall #cam-top{position:absolute;left:0;right:0;top:0;z-index:6;backgrou
 .sv-list .mm{margin-left:auto;text-align:right;font:400 13px var(--mono);line-height:1.25;}
 .sv-list .mm small{display:block;font:500 11px var(--sans);color:var(--text2);}
 .sv-list .more{justify-content:center;color:var(--text2);font:600 13px var(--sans);}
+.sv-list .cv{margin-left:auto;min-width:64px;text-align:right;font:400 14px var(--mono);}.sv-list .cv+.cv{margin-left:8px;}
+.sv-list .mk{display:inline-block;width:7px;height:7px;border-radius:4px;background:var(--sec-meas);margin-left:5px;vertical-align:middle;}
+.sv-colh{display:flex;justify-content:flex-end;gap:8px;padding:6px 14px;border-bottom:1px solid var(--surface2);font:600 10.5px var(--sans);color:var(--text2);}
+.sv-colh span{max-width:46%;text-align:right;}
 #secm{position:fixed;inset:0;z-index:160;background:var(--bg);display:none;flex-direction:column;}
 #secm.open{display:flex;}
 .secm-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:var(--bg2);border-bottom:1px solid var(--surface2);}
 .secm-hd .head-back{background:none;border:none;color:var(--accent);font:600 15px var(--sans);padding:6px 2px;cursor:pointer;white-space:nowrap;}
 .secm-hd b{flex:1;text-align:center;font:700 21px var(--cond);color:var(--text);}
 .secm-ar{width:36px;height:34px;border-radius:9px;border:1px solid var(--surface2);background:var(--bg);color:var(--accent);font-size:20px;font-weight:700;cursor:pointer;}
-#secm-draw{height:44vh;background:var(--bg);touch-action:none;overflow:hidden;position:relative;}
+#secm-draw{flex:0 0 44vh;background:var(--bg);touch-action:none;overflow:hidden;position:relative;}
+#secm-zoom{position:absolute;right:52px;top:10px;background:var(--text);color:var(--bg);font:500 12px var(--mono);padding:4px 8px;border-radius:8px;pointer-events:none;}
+#secm-fit{position:absolute;right:10px;top:6px;width:34px;height:32px;border-radius:9px;border:1px solid var(--surface2);background:var(--bg2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.secm-hd .secm-sh{display:flex;align-items:center;justify-content:center;color:var(--text);}
+#secm-scroll{flex:1;overflow-y:auto;min-height:0;}
+#secm-cots{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0;}#secm-cots:empty{display:none;}
+#secm-cots button{padding:6px 10px;border-radius:14px;border:1px solid var(--sec-meas);background:var(--bg2);color:var(--sec-meas);font:500 13px var(--mono);cursor:pointer;}
+#secm-cots button small{font:500 11px var(--sans);color:var(--text2);}
+#secm-cots button.rep{border-color:var(--text);color:var(--text);}
+#secm-cots button.on{background:var(--sec-meas);color:#fff;}#secm-cots button.rep.on{background:var(--text);color:var(--bg);}#secm-cots button.on small{color:inherit;opacity:.8;}
+.secm-big small{font:600 13px var(--sans);color:var(--text2);}
+.secm-sv{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.secm-sv button{flex:1 1 auto;padding:9px 10px;border-radius:10px;border:1px solid var(--surface2);background:var(--bg);color:var(--text);font:600 13px var(--sans);cursor:pointer;}
+.secm-sv button.on{background:var(--text);color:var(--bg);border-color:var(--text);}
+.secm-sv button.pr{background:var(--sec-meas);color:#fff;border-color:var(--sec-meas);}
+#secm-tools{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;padding-bottom:max(6px,env(safe-area-inset-bottom));border-top:1px solid var(--surface2);background:var(--bg2);}
+#secm-tools button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:none;border-radius:11px;background:none;color:var(--text2);font:600 10.5px var(--sans);cursor:pointer;}
+#secm-tools button.on{background:var(--text);color:var(--bg);}
+#secm-tools i{width:1px;height:28px;background:var(--surface2);margin:0 4px;}
 #secm-loupe{display:none;position:absolute;width:124px;height:124px;border-radius:50%;overflow:hidden;border:3px solid var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;z-index:2;}
 #secm-loupe-lbl{display:none;position:absolute;transform:translateX(-50%);max-width:calc(100% - 8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 8px;border-radius:10px;background:var(--sec-meas);color:#fff;font:600 12px var(--sans);pointer-events:none;z-index:2;}
 #secm-alt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px 0;font:600 12px var(--sans);color:var(--sec-meas);}
@@ -1054,12 +1076,23 @@ input[type=file]{display:none;}
   </div>
 </div>
 <div id="secm">
-  <div class="secm-hd"><button class="head-back" onclick="secmClose()">‹ Mapa</button><button class="secm-ar" onclick="secmStep(-1)" aria-label="Sección anterior">‹</button><b id="secm-pk"></b><button class="secm-ar" onclick="secmStep(1)" aria-label="Sección siguiente">›</button></div>
-  <div id="secm-draw"><div id="secm-svgbox"></div><div id="secm-loupe"></div><div id="secm-loupe-lbl"></div></div>
+  <div class="secm-hd"><button class="head-back" onclick="secmClose()">‹ Mapa</button><button class="secm-ar" onclick="secmStep(-1)" aria-label="Sección anterior">‹</button><b id="secm-pk"></b><button class="secm-ar" onclick="secmStep(1)" aria-label="Sección siguiente">›</button><button class="secm-ar secm-sh" onclick="secmShare()" aria-label="Compartir imagen con cotas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg></button></div>
+  <div id="secm-draw"><div id="secm-svgbox"></div><div id="secm-loupe"></div><div id="secm-loupe-lbl"></div><span id="secm-zoom">1:1</span><button id="secm-fit" onclick="secmFit()" aria-label="Ajustar a la pantalla"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button></div>
+  <div id="secm-scroll">
   <div id="secm-alt"></div>
   <div id="secm-chips"></div>
+  <div id="secm-cots"></div>
   <div id="secm-res"></div>
-  <div class="secm-acts"><button onclick="secmUndo()">Deshacer</button><button onclick="secmClear()">Borrar</button><button onclick="secmCopy()">Copiar medida</button></div>
+  </div>
+  <div id="secm-tools">
+    <button data-t="h" onclick="secmTool('h')"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2v12M20 2v12M2 8h18M5 5l-3 3 3 3M17 5l3 3-3 3"/></svg>Horiz.</button>
+    <button data-t="v" onclick="secmTool('v')"><svg width="16" height="20" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2h12M2 20h12M8 2v18M5 5l3-3 3 3M5 17l3 3 3-3"/></svg>Vert.</button>
+    <button data-t="a" onclick="secmTool('a')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17L17 3M3 12l5 5M12 3l5 5"/></svg>Alineada</button>
+    <button data-t="s" onclick="secmTool('s')"><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 15L20 4M2 15h18"/><text x="11" y="14" font-size="7" fill="currentColor" stroke="none">%</text></svg>Pendiente</button>
+    <button data-t="z" onclick="secmTool('z')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 6v6M5 16h10M10 12l-4 4M10 12l4 4"/><circle cx="10" cy="4" r="2" fill="currentColor"/></svg>Cota</button>
+    <i></i>
+    <button onclick="secmUndo()"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 5L3 9l4 4M3 9h9a5 5 0 010 10H9"/></svg>Deshacer</button>
+  </div>
 </div>
 <div id="log-view">
   <div id="log-head" class="sheet-head"><button class="head-back" onclick="closeLog()">‹ Diagnóstico</button><b>Registro</b><span class="head-pad"></span></div>
@@ -1085,7 +1118,7 @@ function logEv(level,msg){LOG.push(`${new Date().toTimeString().slice(0,8)} ${le
 ['error','warn'].forEach(l=>{const o=console[l].bind(console);console[l]=(...a)=>{try{logEv(l.toUpperCase(),a.map(x=>x&&x.stack?x.stack.split('\n').slice(0,3).join(' | '):typeof x==='object'?JSON.stringify(x):String(x)).join(' '));}catch(e){}o(...a);};});
 window.addEventListener('error',e=>logEv('ERROR',`${e.message} @${(e.filename||'').split('/').pop()}:${e.lineno}`));
 window.addEventListener('unhandledrejection',e=>logEv('ERROR','Promesa: '+((e.reason&&e.reason.message)||e.reason)));
-const APP_VERSION='2026.12.09-2.30';
+const APP_VERSION='2026.12.16-2.31';
 // ── STATE ──
 const state = {
   stampStyle:{bg:'negro',op:0.6,size:'M',pos:'bl'}, facing:'environment', flash:false, zoom:1,
@@ -4043,7 +4076,11 @@ function rasanteAt(prof,s){
   let i=0;if(s>prof[prof.length-1][0])i=prof.length-2;else for(let j=0;j<prof.length-1;j++)if(prof[j][0]<=s)i=j;
   return prof[i][1]+(s-prof[i][0])*(prof[i+1][1]-prof[i][1])/(prof[i+1][0]-prof[i][0]);
 }
+// ISTRAM a veces repite un PK (dos secciones con la misma estación): se queda una, la que trae más capas
+function seccDedupe(S){const out=[];S.forEach(s=>{const q=out[out.length-1];if(q&&Math.abs(q.s-s.s)<0.001){const n=o=>Object.keys(o.x||{}).length+(o.t?1:0)+(o.b?1:0);if(n(s)>=n(q))out[out.length-1]=s;}else out.push(s);});return out;}
 function parseLandXML(text){
+  // los perfiles de túnel (TunnelProfiles) no se usan y pueden pesar 20 MB: se quitan antes de leer
+  for(let a=text.indexOf('<TunnelProfiles');a>=0;a=text.indexOf('<TunnelProfiles')){const b=text.indexOf('</TunnelProfiles>',a);if(b<0)break;text=text.slice(0,a)+text.slice(b+17);}
   const doc=new DOMParser().parseFromString(text,'text/xml');
   if(doc.getElementsByTagName('parsererror').length)throw new Error('el archivo no es un XML válido');
   const all=(n,root=doc)=>Array.from(root.getElementsByTagNameNS('*',n)),first=(n,root)=>root.getElementsByTagNameNS('*',n)[0];
@@ -4088,7 +4125,7 @@ function parseLandXML(text){
   const sub=pick(s=>Math.abs(s.below-0.4)-(s.n/raw.length),[ras,tn]);
   const roles={ras,sub:sub&&stat[sub].below>0&&stat[sub].below<2?sub:null,tn:tn&&stat[tn].c0>0.5?tn:null};
   const names={};ids.forEach(i=>{if(!Object.values(roles).includes(i))names[i]=i;});
-  const S=raw.map(o=>{
+  let S=raw.map(o=>{
     const g=id=>id&&o.surf[id]?o.surf[id].p:null,R=g(roles.ras);if(!R)return null;
     const cd=o.surf[roles.ras].c,off=code=>{const k=cd.indexOf(code);return k>=0?R[2*k]:null;};
     const L2=off('L2'),R2=off('R2'),L11=off('L11'),R11=off('R11');
@@ -4099,6 +4136,7 @@ function parseLandXML(text){
     const cc=id=>id&&o.surf[id]?o.surf[id].c.map(c=>c.slice(0,8)):null;
     return{s:o.s,r:R,rc:cc(roles.ras),b:g(roles.sub),bc:cc(roles.sub),t:T,x,cal:L2!=null&&R2!=null?r2(R2-L2):null,cor:L11!=null&&R11!=null?r2(R11-L11):null};
   }).filter(Boolean).sort((a,b)=>a.s-b.s);
+  S=seccDedupe(S);
   if(!S.length)throw new Error('el LandXML no trae secciones transversales');
   return{name:al.getAttribute('desc')||al.getAttribute('name')||'Eje LandXML',src:'landxml',zona,sta0,staEnd,prof,roles,names,S,ax};
 }
@@ -4107,7 +4145,7 @@ function validateSecc(o){
   if(!o||typeof o!=='object'||!Array.isArray(o.S)||!o.S.length)return null;
   const arr=a=>Array.isArray(a)&&a.length>=4&&a.length%2===0&&a.length<4000&&a.every(Number.isFinite)?a.map(Number):null;
   const codes=a=>Array.isArray(a)&&a.length<2000?a.map(c=>typeof c==='string'?c.slice(0,8):''):null;
-  const S=o.S.slice(0,20000).map(s=>s&&Number.isFinite(s.s)&&arr(s.r)?{s:+s.s,r:arr(s.r),rc:codes(s.rc),b:arr(s.b),bc:codes(s.bc),t:arr(s.t),x:Object.fromEntries(Object.entries(s.x||{}).slice(0,8).map(([k,v])=>[String(k).slice(0,30),arr(v)]).filter(([k,v])=>v)),cal:Number.isFinite(s.cal)?+s.cal:null,cor:Number.isFinite(s.cor)?+s.cor:null}:null).filter(Boolean);
+  const S0=o.S.slice(0,20000).map(s=>s&&Number.isFinite(s.s)&&arr(s.r)?{s:+s.s,r:arr(s.r),rc:codes(s.rc),b:arr(s.b),bc:codes(s.bc),t:arr(s.t),x:Object.fromEntries(Object.entries(s.x||{}).slice(0,8).map(([k,v])=>[String(k).slice(0,30),arr(v)]).filter(([k,v])=>v)),cal:Number.isFinite(s.cal)?+s.cal:null,cor:Number.isFinite(s.cor)?+s.cor:null}:null).filter(Boolean).sort((a,b)=>a.s-b.s),S=seccDedupe(S0);
   if(!S.length)return null;
   const str=(v,m=80)=>typeof v==='string'?v.slice(0,m):'';
   const prof=Array.isArray(o.prof)?o.prof.filter(p=>Array.isArray(p)&&p.slice(0,3).every(Number.isFinite)).slice(0,5000).map(p=>[+p[0],+p[1],+p[2]]):[];
@@ -4141,6 +4179,8 @@ async function loadLandXML(input){
   try{
     await new Promise(r=>setTimeout(r,30));
     const X=parseLandXML(await file.text());
+    // las capas que ya tenían nombre (ej. Cota de piedra) lo conservan
+    const old=state.secc&&state.secc.names||{};Object.keys(X.names).forEach(id=>{if(old[id])X.names[id]=old[id];});
     state.secc=X;
     const useAxis=confirm(`LandXML: ${X.name}\n${X.S.length} secciones · del ${fmtPK(X.sta0)} al ${fmtPK(X.staEnd)}\n\n¿Usar también su eje como eje principal?\n\nAceptar: el PK sale directo del diseño (puede variar ~1 m respecto al KML actual).\nCancelar: se queda tu eje actual y solo se agregan las secciones.`);
     if(useAxis)useLandXMLAxis();
@@ -4336,11 +4376,12 @@ function svFotos(sec){
   const near=state.photos.map((p,i)=>[p,i]).filter(([p])=>p.pk!=null&&Math.abs(p.pk-sec.s)<=10&&(p.profileId?p.profileId===state.profileId:true)).slice(0,12);
   return `<div class="sv-cap">Fotos en ${fmtPK(sec.s)} (±10 m)</div>`+(near.length?`<div class="sv-fotos">${near.map(([p,i])=>`<img src="${p.thumb}" alt="" onclick="openViewer(${i},'sec')">`).join('')}</div>`:`<div class="sv-note" style="padding-top:2px">Sin fotos en este PK</div>`);
 }
-const SV_FILTERS=[['all','Todas'],['fill5','Terraplén > 5 m'],['cut','Corte'],['piedra','Con piedra'],['struct','Sin terreno']];
+const SV_FILTERS=[['all','Todas'],['fill5','Terraplén > 5 m'],['cut','Corte'],['piedra','Con piedra'],['struct','Sin terreno'],['cotas','Con cotas']];
 function svFilterOk(sec,f){
   if(f==='all')return true;const sm=secSummary(sec);
   if(f==='fill5')return sm.h!=null&&sm.h>5;if(f==='cut')return sm.h!=null&&sm.h<-0.3;if(f==='struct')return !sec.t;
-  if(f==='piedra')return Object.keys(sec.x||{}).some(id=>/piedra/i.test(secExtraName(id)));return true;
+  if(f==='piedra')return Object.keys(sec.x||{}).some(id=>/piedra/i.test(secExtraName(id)));
+  if(f==='cotas'){const L=cotLoad().pk[pkKey(sec.s)];return !!(L&&L.length);}return true;
 }
 function svFilter(f){SV.filter=f;SV.more=0;svPaint();}
 function svLista(){
@@ -4348,8 +4389,12 @@ function svLista(){
   const list=[];S.forEach((sec,i)=>{SV_FILTERS.forEach(([k])=>{if(svFilterOk(sec,k))cnt[k]++;});if(svFilterOk(sec,SV.filter))list.push(i);});
   const max=150+SV.more;
   let h=`<div class="sv-fil">${SV_FILTERS.map(([k,n])=>`<button class="${SV.filter===k?'on':''}" onclick="svFilter('${k}')">${n} · ${cnt[k]}</button>`).join('')}</div><div class="sv-list">`;
-  list.slice(0,max).forEach(i=>{const sec=S[i],sm=secSummary(sec),b=sec.b||sec.r,pie=Object.keys(sec.x||{}).some(id=>/piedra/i.test(secExtraName(id)));
-    h+=`<button onclick="SV.idx=${i};SV.follow=false;SV.tab='ficha';svPaint()"><b>${fmtPK(sec.s)}</b><span class="bd ${sm.h==null?'':sm.h>0?'fill':'cut'}">${secHeightText(sm)}</span><span class="mm">${(b[b.length-2]-b[0]).toFixed(2)} m<small>entre ceros${pie?' · piedra':''}</small></span></button>`;});
+  // cada cota “en todas las secciones” es una columna más
+  const CA=cotLoad(),all=CA.all.slice(0,3);
+  if(all.length)h+=`<div class="sv-colh">${all.map(d=>`<span>↻ ${cotLabel(d)}</span>`).join('')}</div>`;
+  list.slice(0,max).forEach(i=>{const sec=S[i],sm=secSummary(sec),b=sec.b||sec.r,pie=Object.keys(sec.x||{}).some(id=>/piedra/i.test(secExtraName(id))),own=(CA.pk[pkKey(sec.s)]||[]).length;
+    const cols=all.map(d=>{const A=anchorPt(sec,d.A),B=d.B?anchorPt(sec,d.B):null;return `<span class="cv">${A&&(!d.B||B)?cotVal(d.t,A,B).txt:'—'}</span>`;}).join('');
+    h+=`<button onclick="SV.idx=${i};SV.follow=false;SV.tab='ficha';svPaint()"><b>${fmtPK(sec.s)}${own?'<i class="mk"></i>':''}</b><span class="bd ${sm.h==null?'':sm.h>0?'fill':'cut'}">${secHeightText(sm)}</span>${all.length?cols:`<span class="mm">${(b[b.length-2]-b[0]).toFixed(2)} m<small>entre ceros${pie?' · piedra':''}</small></span>`}</button>`;});
   if(list.length>max)h+=`<button class="more" onclick="SV.more+=300;svPaint()">Ver más (${list.length-max})</button>`;
   return h+'</div>';
 }
@@ -4407,8 +4452,10 @@ window.obrasnapGo=function(a){
   else if(a==='enviar'){switchTab('gallery');openExport();const r=document.getElementById('exp-range');r.value='today';updateExportCount();openWaPackages();}
 };
 
-// ── MEDIR EN LA SECCIÓN (pantalla completa): medidas rápidas y medida libre entre dos puntos enganchados ──
-const SECM={open:false,idx:0,pts:[],quick:null,view:null};
+// ── MEDIR EN LA SECCIÓN (vista tipo CAD): escala real, pellizco, cotas por PK y cotas en todas las secciones ──
+// Cada punto enganchado guarda QUÉ es (ancla: vértice con código, extremo de una capa, capa a una distancia del eje
+// o cruce de dos capas), así la misma cota se puede volver a calcular en cualquier otra sección.
+const SECM={open:false,idx:0,pts:[],quick:null,view:null,tool:'h',cur:null,sel:null,hits:[]};
 const SEC_CODE_NAMES={2:'Borde calzada',11:'Borde corona',100:'Hombro',303:'Cuneta',601:'Cero'};
 function secVertexName(code,i,n,surf){
   if(surf==='b'&&(i===0||i===n-1))return 'Cero '+(i===0?'izq.':'der.');
@@ -4416,101 +4463,200 @@ function secVertexName(code,i,n,surf){
   if(m[1]==='C')return 'Eje';
   const base=SEC_CODE_NAMES[+m[2]];return base?`${base} ${m[1]==='L'?'izq.':'der.'}`:`Vértice ${code}`;
 }
-// todos los vértices de la sección con nombre (para enganchar)
+// capas de la sección: r rasante · b subrasante · t terreno · x:<id> capas extra
+function secSurf(sec,s){return s==='r'?sec.r:s==='b'?sec.b:s==='t'?sec.t:s&&s.startsWith('x:')?(sec.x||{})[s.slice(2)]:null;}
+function secSurfCodes(sec,s){return s==='r'?sec.rc:s==='b'?sec.bc:null;}
+function secSurfName(s){return s==='r'?'Rasante':s==='b'?'Subrasante':s==='t'?'Terreno':s&&s.startsWith('x:')?secExtraName(s.slice(2)):'';}
+const r3=v=>Math.round(v*1000)/1000;
+// todos los vértices de la sección con nombre y ancla (para enganchar)
 function secVertices(sec){
-  const X=state.secc,out=[];
-  const add=(p,codes,surf,label)=>{if(!p)return;const n=p.length/2;for(let i=0;i<n;i++)out.push({o:p[2*i],z:p[2*i+1],surf,name:label||secVertexName(codes&&codes[i],i,n,surf)});};
-  add(sec.r,sec.rc,'r');add(sec.b,sec.bc,'b');
-  if(sec.t)add(sec.t,null,'t','Terreno');
-  Object.entries(sec.x||{}).forEach(([id,p])=>add(p,null,'x',(X.names||{})[id]||id));
+  const out=[];
+  const add=(s,surf)=>{const p=secSurf(sec,s);if(!p)return;const cd=secSurfCodes(sec,s),n=p.length/2;
+    for(let i=0;i<n;i++){const o=p[2*i],z=p[2*i+1];let a,name;
+      if(surf==='t'){a={k:'at',s,o:r3(o)};name='Terreno';}
+      else if(surf==='x'){a=i===0?{k:'e',s,side:'L'}:i===n-1?{k:'e',s,side:'R'}:Math.abs(o)<0.005?{k:'at',s,o:0}:{k:'at',s,o:r3(o)};
+        name=secSurfName(s)+(i===0?' izq.':i===n-1?' der.':Math.abs(o)<0.005?' en el eje':'');}
+      else{const c=cd&&cd[i];name=secVertexName(c,i,n,surf);
+        a=surf==='b'&&(i===0||i===n-1)?{k:'e',s,side:i===0?'L':'R'}:c&&cd.indexOf(c)===cd.lastIndexOf(c)?{k:'v',s,c}:{k:'at',s,o:r3(o)};
+        if(surf==='r'&&/^C/.test(c||''))name='Rasante en el eje';else if(surf==='b'&&/^C/.test(c||''))name='Subrasante en el eje';}
+      out.push({o,z,surf,name,a});}};
+  add('r','r');add('b','b');if(sec.t)add('t','t');Object.keys(sec.x||{}).forEach(id=>add('x:'+id,'x'));
   return out;
 }
+function secPiedraId(sec){return Object.keys(sec.x||{}).find(id=>/piedra/i.test(secExtraName(id)))||null;}
+const cotM=(t,txt)=>t==='s'?txt:t==='a'?txt.replace(/^([\d.]+)/,'$1 m'):txt+' m';
+// medidas rápidas, con anclas para poder guardarlas o ponerlas en todas las secciones
 function secQuick(sec){
-  const R=sec.r,B=sec.b||sec.r,find=(p,c,cd)=>{if(!p||!cd)return null;const k=cd.indexOf(c);return k>=0?{o:p[2*k],z:p[2*k+1]}:null;};
-  const q={};
-  q.ceros=[{o:B[0],z:B[1],name:'Cero izq.'},{o:B[B.length-2],z:B[B.length-1],name:'Cero der.'}];
-  const L11=find(R,'L11',sec.rc),R11=find(R,'R11',sec.rc),L2=find(R,'L2',sec.rc),R2=find(R,'R2',sec.rc);
-  if(L11&&R11)q.corona=[{...L11,name:'Borde corona izq.'},{...R11,name:'Borde corona der.'}];
-  if(L2&&R2)q.calzada=[{...L2,name:'Borde calzada izq.'},{...R2,name:'Borde calzada der.'}];
-  const hL=find(B,'L100',sec.bc)||{o:R[0],z:R[1]},hR=find(B,'R100',sec.bc)||{o:R[R.length-2],z:R[R.length-1]};
-  q.taludIzq=[{...hL,name:'Hombro izq.'},q.ceros[0]];q.taludDer=[{...hR,name:'Hombro der.'},q.ceros[1]];
-  const px=Object.entries(sec.x||{})[0];if(px){const p=px[1],nm=(state.secc.names||{})[px[0]]||px[0];q.piedra=[{o:p[0],z:p[1],name:nm+' izq.'},{o:p[p.length-2],z:p[p.length-1],name:nm+' der.'}];}
-  return q;
+  const q={},P=(a,name,t)=>{const p=anchorPt(sec,a);return p?{...p,name,a}:null;},pair=(t,a,b)=>a&&b?{t,A:a,B:b}:null;
+  q.ceros=pair('h',P({k:'e',s:'b',side:'L'},'Cero izq.'),P({k:'e',s:'b',side:'R'},'Cero der.'));
+  q.corona=pair('h',P({k:'v',s:'r',c:'L11'},'Borde corona izq.'),P({k:'v',s:'r',c:'R11'},'Borde corona der.'));
+  q.calzada=pair('h',P({k:'v',s:'r',c:'L2'},'Borde calzada izq.'),P({k:'v',s:'r',c:'R2'},'Borde calzada der.'));
+  q.taludIzq=pair('a',P({k:'v',s:'b',c:'L100'},'Hombro izq.'),P({k:'e',s:'b',side:'L'},'Cero izq.'));
+  q.taludDer=pair('a',P({k:'v',s:'b',c:'R100'},'Hombro der.'),P({k:'e',s:'b',side:'R'},'Cero der.'));
+  q.altura=pair('v',P({k:'at',s:'r',o:0},'Rasante en el eje'),P({k:'at',s:'t',o:0},'Terreno en el eje'));
+  const pid=secPiedraId(sec);if(pid){const s='x:'+pid,nm=secExtraName(pid);q.piedra=pair('h',P({k:'e',s,side:'L'},nm+' izq.'),P({k:'e',s,side:'R'},nm+' der.'));}
+  Object.keys(q).forEach(k=>{if(!q[k])delete q[k];});return q;
 }
-const SECM_QUICK=[['ceros','Entre ceros'],['corona','Corona'],['calzada','Calzada'],['taludIzq','Talud izq.'],['taludDer','Talud der.'],['piedra','A nivel de piedra']];
+const SECM_QUICK=[['ceros','Entre ceros'],['corona','Corona'],['calzada','Calzada'],['altura','Altura en el eje'],['taludIzq','Talud izq.'],['taludDer','Talud der.'],['piedra','A nivel de piedra']];
+const COT_TYPES=[['h','Horiz.'],['v','Vert.'],['a','Alineada'],['s','Pendiente'],['z','Cota']];
+// cruces entre dos líneas
+function segIx(P,Q){
+  const out=[];
+  for(let i=0;i<P.length-2;i+=2){const x1=P[i],y1=P[i+1],x2=P[i+2],y2=P[i+3];
+    for(let j=0;j<Q.length-2;j+=2){const x3=Q[j],y3=Q[j+1],x4=Q[j+2],y4=Q[j+3];
+      if(Math.max(x1,x2)<Math.min(x3,x4)||Math.max(x3,x4)<Math.min(x1,x2))continue;
+      const den=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4);if(Math.abs(den)<1e-12)continue;
+      const t=((x1-x3)*(y3-y4)-(y1-y3)*(x3-x4))/den,u=-((x1-x2)*(y1-y3)-(y1-y2)*(x1-x3))/den;
+      if(t<-1e-9||t>1+1e-9||u<-1e-9||u>1+1e-9)continue;
+      const o=x1+t*(x2-x1),z=y1+t*(y2-y1);if(!out.some(q=>Math.abs(q.o-o)<0.02&&Math.abs(q.z-z)<0.02))out.push({o,z});}}
+  return out;
+}
+// la ancla → el punto en esta sección (o null si esa sección no lo tiene)
+function anchorPt(sec,a){
+  if(!a)return null;if(a.k==='pt')return{o:a.o,z:a.z};
+  if(a.k==='ix'){const P=secSurf(sec,a.s),Q=secSurf(sec,a.s2);if(!P||!Q)return null;
+    const L=segIx(P,Q).filter(q=>a.side==='L'?q.o<0:q.o>=0).sort((u,v)=>Math.abs(u.o)-Math.abs(v.o));return L[a.n]||null;}
+  const p=secSurf(sec,a.s);if(!p)return null;
+  if(a.k==='v'){const cd=secSurfCodes(sec,a.s),i=cd?cd.indexOf(a.c):-1;return i>=0?{o:p[2*i],z:p[2*i+1]}:null;}
+  if(a.k==='e')return a.side==='L'?{o:p[0],z:p[1]}:{o:p[p.length-2],z:p[p.length-1]};
+  if(a.k==='at'){const z=zAt(p,a.o);return z==null?null:{o:a.o,z};}
+  return null;
+}
 function secmOpen(idx){
-  if(!state.secc)return;SECM.open=true;SECM.idx=idx??SEC.idx;SECM.pts=[];SECM.quick='ceros';SECM.view=null;
+  if(!state.secc)return;SECM.open=true;SECM.idx=idx??SEC.idx;SECM.pts=[];SECM.view=null;SECM.sel=null;
+  const q=secQuick(state.secc.S[SECM.idx]);SECM.quick=q.ceros?'ceros':null;SECM.cur=q.ceros||null;
   document.querySelector('#secm .head-back').textContent=state.tab==='sec'?'‹ Secciones':'‹ Mapa';
   document.getElementById('secm').classList.add('open');secmPaint();
 }
 function secmClose(){SECM.open=false;document.getElementById('secm').classList.remove('open');if(state.tab==='sec'){if(SV.idx!==SECM.idx){SV.idx=SECM.idx;SV.follow=false;}svPaint();}}
-function secmStep(d){SECM.alt=[];SECM.idx=Math.max(0,Math.min(state.secc.S.length-1,SECM.idx+d));SECM.view=null;if(!SECM.quick)SECM.pts=[];secmPaint();}
-function secmQuick(k){SECM.quick=k;SECM.pts=[];SECM.alt=[];secmPaint();}
-function secmUndo(){if(SECM.quick){SECM.quick=null;SECM.pts=[];}else SECM.pts.pop();secmPaint();}
-function secmClear(){SECM.quick=null;SECM.pts=[];secmPaint();}
-function secmPair(){const sec=state.secc.S[SECM.idx];if(SECM.quick){const q=secQuick(sec)[SECM.quick];return q||null;}return SECM.pts.length===2?SECM.pts:null;}
+function secmStep(d){SECM.alt=[];SECM.idx=Math.max(0,Math.min(state.secc.S.length-1,SECM.idx+d));SECM.view=null;SECM.sel=null;SECM.pts=[];
+  if(SECM.quick){const q=secQuick(state.secc.S[SECM.idx])[SECM.quick];SECM.cur=q||null;if(!q)SECM.quick=null;}else SECM.cur=null;secmPaint();}
+function secmQuick(k){const q=secQuick(state.secc.S[SECM.idx])[k];if(!q)return;SECM.quick=k;SECM.pts=[];SECM.alt=[];SECM.sel=null;SECM.cur=q;SECM.tool=q.t;secmPaint();}
+function secmTool(t){SECM.tool=t;if(SECM.cur&&t!=='z'&&SECM.cur.B)SECM.cur={...SECM.cur,t};else if(SECM.cur&&t==='z')SECM.cur={t:'z',A:SECM.cur.A};else if(t!=='z'&&SECM.cur&&!SECM.cur.B){SECM.pts=[SECM.cur.A];SECM.cur=null;}
+  if(SECM.sel){const d=cotFind(SECM.sel);if(d&&(t!=='z')===!!d.d.B){d.d.t=t;cotSave();}}secmPaint();}
+function secmUndo(){
+  if(SECM.pts.length){SECM.pts.pop();secmPaint();return;}
+  if(SECM.cur){SECM.cur=null;SECM.quick=null;secmPaint();return;}
+  const c=cotLoad(),k=pkKey(state.secc.S[SECM.idx].s),L=c.pk[k];if(L&&L.length){L.pop();if(!L.length)delete c.pk[k];cotSave();SECM.sel=null;secmPaint();}
+}
+function secmClear(){SECM.quick=null;SECM.pts=[];SECM.cur=null;SECM.sel=null;secmPaint();}
+// compatibilidad: la medida que se ve ahora (la nueva o la cota elegida)
+function secmShown(){
+  const sec=state.secc.S[SECM.idx];
+  if(SECM.sel){const f=cotFind(SECM.sel);if(f){const A=anchorPt(sec,f.d.A),B=f.d.B?anchorPt(sec,f.d.B):null;if(A&&(B||!f.d.B))return{t:f.d.t,A:{...A,name:f.d.nA},B:B&&{...B,name:f.d.nB},saved:f};}}
+  return SECM.cur;
+}
+function secmPair(){const m=secmShown();return m&&m.B?[m.A,m.B]:null;}
 function secmResult(){
   const P=secmPair();if(!P)return null;const[A,B]=P,hz=Math.abs(B.o-A.o),dz=B.z-A.z,pend=hz>0?Math.abs(dz)/hz*100:Infinity;
-  return{A,B,hz,dz,sl:Math.hypot(hz,dz),pend,talud:pend>10&&Math.abs(dz)>0.01?(hz/Math.abs(dz)).toFixed(2)+':1':null};
+  return{A,B,hz,dz,sl:Math.hypot(hz,dz),pend,talud:pend>10&&isFinite(pend)&&hz>0.01&&Math.abs(dz)>0.01?(hz/Math.abs(dz)).toFixed(2)+':1':null};
 }
+// valor de una cota
+function cotVal(t,A,B){
+  if(t==='z')return{v:A.z,txt:A.z.toFixed(2)};
+  const hz=Math.abs(B.o-A.o),dz=B.z-A.z;
+  if(t==='h')return{v:hz,txt:hz.toFixed(2)};
+  if(t==='v')return{v:Math.abs(dz),txt:Math.abs(dz).toFixed(2)};
+  if(t==='a'){const sl=Math.hypot(hz,dz),tal=hz>0&&Math.abs(dz)>0.01&&Math.abs(dz)/hz>0.1?' · '+(hz/Math.abs(dz)).toFixed(2)+':1':'';return{v:sl,txt:sl.toFixed(2)+tal};}
+  // pendiente hacia afuera del eje: negativa si baja al alejarse
+  const far=Math.abs(B.o)>=Math.abs(A.o)?B:A,near=far===B?A:B,p=hz>0?(far.z-near.z)/hz*100:Infinity;
+  return{v:p,txt:isFinite(p)?(p>=0?'+':'−')+Math.abs(p).toFixed(1)+' %':'vertical'};
+}
+// ── cotas guardadas: por obra; cada PK con las suyas, y las de “todas las secciones” ──
+let COTAS=null;
+function cotKey(){return 'obrasnap.cotas.'+(state.profileId||'obra');}
+function cotLoad(){
+  if(COTAS&&COTAS.key===cotKey())return COTAS;
+  let o=null;try{o=JSON.parse(localStorage.getItem(cotKey())||'null');}catch(e){}
+  const ok=d=>d&&typeof d==='object'&&COT_TYPES.some(t=>t[0]===d.t)&&d.A&&typeof d.A==='object';
+  const pk={};if(o&&o.pk&&typeof o.pk==='object')Object.entries(o.pk).forEach(([k,L])=>{if(Array.isArray(L)){const f=L.filter(ok);if(f.length)pk[k]=f;}});
+  COTAS={key:cotKey(),pk,all:o&&Array.isArray(o.all)?o.all.filter(ok):[]};return COTAS;
+}
+function cotSave(){const c=cotLoad();try{localStorage.setItem(c.key,JSON.stringify({pk:c.pk,all:c.all}));}catch(e){showToast('No se pudieron guardar las cotas');}}
+function pkKey(s){return (+s).toFixed(2);}
+function cotsOf(sec){const c=cotLoad();return[...c.all.map(d=>({d,all:true})),...(c.pk[pkKey(sec.s)]||[]).map(d=>({d,all:false}))];}
+function cotFind(id){const c=cotLoad();let i=c.all.findIndex(d=>d.id===id);if(i>=0)return{d:c.all[i],all:true,i};
+  const k=pkKey(state.secc.S[SECM.idx].s),L=c.pk[k]||[];i=L.findIndex(d=>d.id===id);return i>=0?{d:L[i],all:false,i,k}:null;}
+const cotShort=n=>String(n||'').replace(/ en el eje$/,' eje').replace(/^Borde /,'');
+function cotLabel(d){const t=(COT_TYPES.find(x=>x[0]===d.t)||['',''])[1];return d.B?`${t} ${cotShort(d.nA)} → ${cotShort(d.nB)}`:`${t} ${cotShort(d.nA)}`;}
+function cotReplicable(d){return d.A.k!=='pt'&&(!d.B||d.B.k!=='pt');}
+function cotCount(d){let n=0;state.secc.S.forEach(s=>{if(anchorPt(s,d.A)&&(!d.B||anchorPt(s,d.B)))n++;});return n;}
+// guardar la medida nueva: en este PK o en todas las secciones
+function secmSave(all){
+  const m=SECM.cur;if(!m)return;const sec=state.secc.S[SECM.idx];
+  const d={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:m.t,A:m.A.a||{k:'pt',o:m.A.o,z:m.A.z},nA:m.A.name,...(m.B?{B:m.B.a||{k:'pt',o:m.B.o,z:m.B.z},nB:m.B.name}:{})};
+  const c=cotLoad();
+  if(all){if(!cotReplicable(d)){showToast('Ese punto no se puede reconocer en otras secciones; se guardó solo aquí');all=false;}}
+  if(all){c.all.push(d);showToast(`↻ En todas: aparece en ${cotCount(d)} de ${state.secc.S.length} secciones`);}
+  else{const k=pkKey(sec.s);(c.pk[k]=c.pk[k]||[]).push(d);showToast('Cota guardada en '+fmtPK(sec.s));}
+  cotSave();SECM.cur=null;SECM.quick=null;SECM.sel=d.id;if(navigator.vibrate)navigator.vibrate(15);secmPaint();
+}
+function secmSetAll(all){
+  const f=cotFind(SECM.sel);if(!f||f.all===all)return;const c=cotLoad(),sec=state.secc.S[SECM.idx];
+  if(all){if(!cotReplicable(f.d)){showToast('Ese punto no se puede reconocer en otras secciones');return;}
+    c.pk[f.k].splice(f.i,1);if(!c.pk[f.k].length)delete c.pk[f.k];c.all.push(f.d);showToast(`↻ En todas: aparece en ${cotCount(f.d)} de ${state.secc.S.length} secciones`);}
+  else{if(!confirm('¿Quitarla de todas las secciones y dejarla solo en '+fmtPK(sec.s)+'?'))return;c.all.splice(f.i,1);const k=pkKey(sec.s);(c.pk[k]=c.pk[k]||[]).push(f.d);}
+  cotSave();secmPaint();
+}
+function secmDel(){
+  const f=cotFind(SECM.sel);if(!f)return;const c=cotLoad();
+  if(f.all){if(!confirm('Esta cota está en todas las secciones. ¿Borrarla de todas?'))return;c.all.splice(f.i,1);}
+  else{c.pk[f.k].splice(f.i,1);if(!c.pk[f.k].length)delete c.pk[f.k];}
+  cotSave();SECM.sel=null;secmPaint();
+}
+function secmSelect(id){SECM.sel=SECM.sel===id?null:id;SECM.cur=null;SECM.quick=null;SECM.pts=[];const f=SECM.sel&&cotFind(SECM.sel);if(f)SECM.tool=f.d.t;secmPaint();}
 function secmCopy(){
-  const r=secmResult();if(!r)return;const sec=state.secc.S[SECM.idx],side=o=>`${Math.abs(o).toFixed(2)} m ${o<0?'Izq.':o>0?'Der.':''}`.trim();
-  const q=SECM_QUICK.find(x=>x[0]===SECM.quick);
-  const t=`Sección ${fmtPK(sec.s)}${q?' · '+q[1]:''}: ${r.hz.toFixed(2)} m horizontal · desnivel ${r.dz>=0?'+':''}${r.dz.toFixed(2)} m${r.talud?' · talud '+r.talud:''}\nA: ${r.A.name} (${side(r.A.o)}) · B: ${r.B.name} (${side(r.B.o)})`;
+  const r=secmShown();if(!r)return;const sec=state.secc.S[SECM.idx],side=o=>`${Math.abs(o).toFixed(2)} m ${o<0?'Izq.':o>0?'Der.':''}`.trim();
+  const tn=(COT_TYPES.find(x=>x[0]===r.t)||['',''])[1],v=cotVal(r.t,r.A,r.B);
+  const t=`Sección ${fmtPK(sec.s)} · ${tn}: ${cotM(r.t,v.txt)}\nA: ${r.A.name} (${side(r.A.o)})${r.B?` · B: ${r.B.name} (${side(r.B.o)})`:''}`;
   navigator.clipboard.writeText(t).then(()=>showToast('Medida copiada'),()=>prompt('Copia la medida:',t));
 }
-// vista: encuadre inicial de la sección; el pellizco cambia la escala alrededor de los dedos
+// vista: escala real (1:1, como en CAD); el pellizco acerca alrededor de los dedos
 function secmBaseView(sec){
   const base=sec.b||sec.r,L=base[0],R=base[base.length-2],x0=L-6,x1=R+6;
   const zs=[];[sec.r,sec.b,sec.t,...Object.values(sec.x||{})].forEach(p=>{if(p)for(let i=0;i<p.length;i+=2)if(p[i]>=x0&&p[i]<=x1)zs.push(p[i+1]);});
-  return{cx:(x0+x1)/2,cz:(Math.min(...zs)+Math.max(...zs))/2,w:x1-x0,zr:Math.max(...zs)-Math.min(...zs)+2,k:1};
+  return{cx:(x0+x1)/2,cz:(Math.min(...zs)+Math.max(...zs))/2,w:x1-x0,zr:Math.max(...zs)-Math.min(...zs)+4,k:1};
 }
 function secmMapV(v,Wd,Hd){
-  const sx=Wd/(v.w/v.k),sz=Math.min(Hd/(v.zr/v.k),sx*2.5);
+  const s=Math.min(Wd/(v.w/v.k),Hd/(v.zr/v.k)),sx=s,sz=s;
   return{Wd,Hd,X:o=>Wd/2+(o-v.cx)*sx,Y:z=>Hd/2-(z-v.cz)*sz,O:x=>v.cx+(x-Wd/2)/sx,Z:y=>v.cz-(y-Hd/2)/sz,sx,sz};
 }
 function secmMap(){const box=document.getElementById('secm-draw');return secmMapV(SECM.view,box.clientWidth||400,box.clientHeight||300);}
-// líneas de la sección con su nombre
+function secmFit(){SECM.view=null;secmPaint();}
+// líneas de la sección con su nombre y clave
 function secmLines(sec){
-  const X=state.secc;
-  return[[sec.r,'Rasante'],[sec.b,'Subrasante'],[sec.t,'Terreno'],...Object.entries(sec.x||{}).map(([id,p])=>[p,(X.names||{})[id]||id])].filter(l=>l[0]).map(([p,name])=>({p,name}));
+  return[['r','Rasante'],['b','Subrasante'],['t','Terreno'],...Object.keys(sec.x||{}).map(id=>['x:'+id,secExtraName(id)])].map(([s,name])=>({p:secSurf(sec,s),name,s})).filter(l=>l.p);
 }
-// intersecciones entre todas las líneas (piedra × talud, terreno × subrasante, …); se calculan una vez por sección
+// cruces entre todas las líneas (piedra × talud, terreno × subrasante, …); se calculan una vez por sección
 const secIxCache=new WeakMap();
 function secIntersections(sec){
   const nk=JSON.stringify(state.secc.names||{}),c=secIxCache.get(sec);if(c&&c.nk===nk)return c.out;
   const L=secmLines(sec),out=[];
   for(let a=0;a<L.length;a++)for(let b=a+1;b<L.length;b++){
-    const P=L[a].p,Q=L[b].p;
-    for(let i=0;i<P.length-2;i+=2){const x1=P[i],y1=P[i+1],x2=P[i+2],y2=P[i+3];
-      for(let j=0;j<Q.length-2;j+=2){const x3=Q[j],y3=Q[j+1],x4=Q[j+2],y4=Q[j+3];
-        if(Math.max(x1,x2)<Math.min(x3,x4)||Math.max(x3,x4)<Math.min(x1,x2))continue;
-        const den=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4);if(Math.abs(den)<1e-12)continue;
-        const t=((x1-x3)*(y3-y4)-(y1-y3)*(x3-x4))/den,u=-((x1-x2)*(y1-y3)-(y1-y2)*(x1-x3))/den;
-        if(t<-1e-9||t>1+1e-9||u<-1e-9||u>1+1e-9)continue;
-        const o=x1+t*(x2-x1),z=y1+t*(y2-y1);
-        if(!out.some(q=>Math.abs(q.o-o)<0.02&&Math.abs(q.z-z)<0.02))out.push({o,z,name:`${L[a].name} × ${L[b].name}`,ix:true});
-      }}
+    const ix=segIx(L[a].p,L[b].p);
+    ['L','R'].forEach(side=>ix.filter(q=>side==='L'?q.o<0:q.o>=0).sort((u,v)=>Math.abs(u.o)-Math.abs(v.o)).forEach((q,n)=>{
+      if(!out.some(w=>Math.abs(w.o-q.o)<0.02&&Math.abs(w.z-q.z)<0.02))out.push({o:q.o,z:q.z,name:`${L[a].name} × ${L[b].name}`,ix:true,a:{k:'ix',s:L[a].s,s2:L[b].s,side,n}});}));
   }
   // si cae sobre un vértice con nombre (cero, hombro…) se queda el nombre del vértice
   const vs=secVertices(sec).filter(v=>v.surf!=='t');
   const res=out.filter(q=>!vs.some(v=>Math.abs(v.o-q.o)<0.05&&Math.abs(v.z-q.z)<0.05));
   secIxCache.set(sec,{nk,out:res});return res;
 }
-// qué hay bajo el dedo: intersecciones primero, luego vértices con nombre, puntos del terreno y, al final, cualquier punto de una línea
+// qué hay bajo el dedo: cruces primero, luego vértices con nombre, cada capa en el eje, puntos del terreno y, al final, cualquier punto de una línea
 function secmSnap(sec,M,x,y){
   const cand=[];
   secIntersections(sec).forEach(v=>cand.push({...v,d:Math.hypot(M.X(v.o)-x,M.Y(v.z)-y)-3}));
-  secVertices(sec).forEach(v=>cand.push({o:v.o,z:v.z,name:v.name,d:Math.hypot(M.X(v.o)-x,M.Y(v.z)-y)+(v.surf==='t'?10:0)}));
+  secVertices(sec).forEach(v=>cand.push({o:v.o,z:v.z,name:v.name,a:v.a,d:Math.hypot(M.X(v.o)-x,M.Y(v.z)-y)+(v.surf==='t'?10:0)}));
+  secmLines(sec).forEach(({p,name,s})=>{const z=zAt(p,0);if(z!=null)cand.push({o:0,z,name:name+' en el eje',a:{k:'at',s,o:0},d:Math.hypot(M.X(0)-x,M.Y(z)-y)+2});});
   const inR=cand.filter(c=>c.d<22).sort((a,b)=>a.d-b.d);
-  let best=inR[0]?{o:inR[0].o,z:inR[0].z,name:inR[0].name,ix:inR[0].ix}:null;
-  const alt=[],seen=new Set();inR.filter(c=>!/^Terreno$/.test(c.name)).forEach(c=>{if(!alt.some(q=>Math.abs(q.o-c.o)<0.05&&Math.abs(q.z-c.z)<0.05))alt.push({o:c.o,z:c.z,name:c.name});});
-  if(!best){let bl=16;secmLines(sec).forEach(({p,name})=>{for(let i=0;i<p.length-2;i+=2){const ax=M.X(p[i]),ay=M.Y(p[i+1]),bx=M.X(p[i+2]),by=M.Y(p[i+3]),vx=bx-ax,vy=by-ay,L2=vx*vx+vy*vy;if(!L2)continue;
+  let best=inR[0]?{o:inR[0].o,z:inR[0].z,name:inR[0].name,ix:inR[0].ix,a:inR[0].a}:null;
+  const alt=[];inR.filter(c=>!/^Terreno$/.test(c.name)).forEach(c=>{if(!alt.some(q=>Math.abs(q.o-c.o)<0.05&&Math.abs(q.z-c.z)<0.05))alt.push({o:c.o,z:c.z,name:c.name,a:c.a});});
+  if(!best){let bl=16;secmLines(sec).forEach(({p,name,s})=>{for(let i=0;i<p.length-2;i+=2){const ax=M.X(p[i]),ay=M.Y(p[i+1]),bx=M.X(p[i+2]),by=M.Y(p[i+3]),vx=bx-ax,vy=by-ay,L2=vx*vx+vy*vy;if(!L2)continue;
     const t=Math.max(0,Math.min(1,((x-ax)*vx+(y-ay)*vy)/L2)),px=ax+t*vx,py=ay+t*vy,d=Math.hypot(px-x,py-y);
-    if(d<bl){bl=d;const o=p[i]+t*(p[i+2]-p[i]);best={o,z:p[i+1]+t*(p[i+3]-p[i+1]),name:`${name} (${Math.abs(o).toFixed(1)} m ${o<0?'izq.':'der.'})`};}}});}
+    if(d<bl){bl=d;const o=r3(p[i]+t*(p[i+2]-p[i]));best={o,z:p[i+1]+t*(p[i+3]-p[i+1]),name:`${name} a ${Math.abs(o).toFixed(2)} m ${o<0?'izq.':'der.'}`,a:{k:'at',s,o}};}}});}
   return{best,alt:alt.length>=2?alt:[]};
 }
-// dibujo de la sección (lo usan la vista y la lupa)
+// dibujo de la sección (lo usan la vista, la lupa y la imagen para compartir)
 function secmSvgBody(sec,M,marks){
   const{X,Y,Wd,Hd}=M;
   const ps=p=>{const o=[];for(let i=0;i<p.length;i+=2)o.push(X(p[i]).toFixed(1)+','+Y(p[i+1]).toFixed(1));return o.join(' ');};
@@ -4525,42 +4671,78 @@ function secmSvgBody(sec,M,marks){
   }
   return svg;
 }
+// una cota estilo CAD: líneas de extensión, línea de cota con marcas oblicuas y el valor
+function secmDimSvg(M,t,A,B,lvl,o){
+  const{X,Y}=M,col=o.col,ghost=o.ghost,P=secPal();let g=`<g stroke="${col}" stroke-width="${o.sel?2:1.3}" ${ghost?'stroke-dasharray="5 3"':''} fill="none">`;
+  const v=cotVal(t,A,B),txt=(o.rep?'↻ ':'')+v.txt,ax=X(A.o),ay=Y(A.z);let mx,my,deg=0;
+  const tick=(x,y,ang)=>{const q=ang+Math.PI/4;g+=`<line x1="${x-Math.cos(q)*5}" y1="${y-Math.sin(q)*5}" x2="${x+Math.cos(q)*5}" y2="${y+Math.sin(q)*5}" stroke-width="2" stroke-dasharray="none"/>`;};
+  if(t==='z'){g+=`<path d="M${ax} ${ay}l-6 -9h12z" fill="${col}" stroke="none"/></g>`;mx=ax+10;my=ay-14;}
+  else{const bx=X(B.o),by=Y(B.z);
+    if(t==='h'){const y=Math.min(ay,by)-22-18*lvl;g+=`<line x1="${ax}" y1="${ay-3}" x2="${ax}" y2="${y-5}"/><line x1="${bx}" y1="${by-3}" x2="${bx}" y2="${y-5}"/><line x1="${ax}" y1="${y}" x2="${bx}" y2="${y}"/>`;tick(ax,y,0);tick(bx,y,0);mx=(ax+bx)/2;my=y;}
+    else if(t==='v'){const x=Math.max(ax,bx)+16+44*lvl;g+=`<line x1="${ax+3}" y1="${ay}" x2="${x+5}" y2="${ay}"/><line x1="${bx+3}" y1="${by}" x2="${x+5}" y2="${by}"/><line x1="${x}" y1="${ay}" x2="${x}" y2="${by}"/>`;tick(x,ay,Math.PI/2);tick(x,by,Math.PI/2);mx=x+6;my=(ay+by)/2;}
+    else{const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1;let nx=dy/L,ny=-dx/L;if(ny>0){nx=-nx;ny=-ny;}const off=t==='s'?0:14+12*lvl,x1=ax+nx*off,y1=ay+ny*off,x2=bx+nx*off,y2=by+ny*off;
+      if(off)g+=`<line x1="${ax}" y1="${ay}" x2="${x1+nx*4}" y2="${y1+ny*4}"/><line x1="${bx}" y1="${by}" x2="${x2+nx*4}" y2="${y2+ny*4}"/>`;
+      g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;const an=Math.atan2(y2-y1,x2-x1);tick(x1,y1,an);tick(x2,y2,an);
+      mx=(x1+x2)/2+nx*12;my=(y1+y2)/2+ny*12;deg=an*180/Math.PI;if(deg>90)deg-=180;if(deg<-90)deg+=180;}
+    g+='</g>';}
+  const w=txt.length*7+10,h=18,left=t==='v'||t==='z';const rx=left?mx:mx-w/2;
+  const fill=o.rep?P.tx:'var(--bg)',tc=o.rep?P.bg:col;
+  g+=`<g transform="rotate(${deg.toFixed(1)} ${mx} ${my})"><rect x="${rx}" y="${my-h/2}" width="${w}" height="${h}" rx="5" fill="${o.rep?P.tx:P.bg}" stroke="${col}" stroke-width="${o.sel?2:1}"/><text x="${rx+w/2}" y="${my+4.5}" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="12.5" fill="${tc}">${txt}</text></g>`;
+  // zona para tocar la cota (aprox., sin girar)
+  return{svg:g,hit:{x:Math.min(rx,mx-w/2)-6,y:my-h/2-8,w:w+12+Math.abs(rx-(mx-w/2)),h:h+16}};
+}
 function secmPaint(){
   if(!SECM.open)return;const X0=state.secc,sec=X0.S[SECM.idx];
   if(!SECM.view)SECM.view=secmBaseView(sec);
   document.getElementById('secm-pk').textContent='Sección '+fmtPK(sec.s);
   const M=secmMap(),{X,Y,Wd,Hd}=M,PL=secPal();
   let svg=`<svg width="${Wd}" height="${Hd}">`+secmSvgBody(sec,M);
-  const r=secmResult(),P=r?[r.A,r.B]:SECM.pts;
-  if(r){const ax=X(r.A.o),ay=Y(r.A.z),bx=X(r.B.o),by=Y(r.B.z),dy=Math.max(14,Math.min(ay,by)-26);
-    svg+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${PL.meas}" stroke-width="2.5"/><line x1="${ax}" y1="${dy}" x2="${bx}" y2="${dy}" stroke="${PL.meas}" stroke-width="1.5"/>`+
-      `<line x1="${ax}" y1="${dy-6}" x2="${ax}" y2="${ay}" stroke="${PL.meas}" stroke-dasharray="3 3"/><line x1="${bx}" y1="${dy-6}" x2="${bx}" y2="${by}" stroke="${PL.meas}" stroke-dasharray="3 3"/>`+
-      `<rect x="${(ax+bx)/2-34}" y="${dy-20}" width="68" height="18" rx="5" fill="${PL.meas}"/><text x="${(ax+bx)/2}" y="${dy-7}" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="12" fill="#fff">${r.hz.toFixed(2)} m</text>`;}
-  P.forEach((p,i)=>svg+=`<circle cx="${X(p.o)}" cy="${Y(p.z)}" r="7" fill="${PL.dot}" stroke="${PL.meas}" stroke-width="3"/><text x="${X(p.o)+9}" y="${Y(p.z)+18}" font-family="Barlow" font-weight="700" font-size="12" fill="${PL.meas}">${'AB'[i]}</text>`);
+  // cotas guardadas de esta sección
+  const lv={h:0,v:0,a:0,s:0,z:0},cs=cotsOf(sec),chips=[];SECM.hits=[];
+  cs.forEach(({d,all})=>{const A=anchorPt(sec,d.A),B=d.B?anchorPt(sec,d.B):null;if(!A||(d.B&&!B))return;
+    const r=secmDimSvg(M,d.t,A,B,lv[d.t]++,{col:all?PL.tx:PL.meas,rep:all,sel:SECM.sel===d.id});svg+=r.svg;SECM.hits.push({id:d.id,...r.hit});
+    chips.push(`<button class="${all?'rep':''} ${SECM.sel===d.id?'on':''}" onclick="secmSelect('${d.id}')">${all?'↻ ':''}${cotVal(d.t,A,B).txt} <small>${cotShort(d.nA)}${d.B?' → '+cotShort(d.nB):''}</small></button>`);});
+  // medida nueva (aún sin guardar)
+  const m=SECM.cur;if(m)svg+=secmDimSvg(M,m.t,m.A,m.B,lv[m.t]||0,{col:PL.meas,ghost:true}).svg;
+  const P=m?[m.A,m.B].filter(Boolean):SECM.pts;
+  P.forEach((p,i)=>svg+=`<circle cx="${X(p.o)}" cy="${Y(p.z)}" r="6" fill="${PL.dot}" stroke="${PL.meas}" stroke-width="3"/><text x="${X(p.o)+9}" y="${Y(p.z)+18}" font-family="Barlow" font-weight="700" font-size="12" fill="${PL.meas}">${'AB'[i]}</text>`);
+  // escala
+  const sb=[0.1,0.2,0.5,1,2,5,10,20].find(v=>v*M.sx>=60)||20;svg+=`<g transform="translate(12 ${Hd-14})" stroke="${PL.tx}" fill="${PL.tx}"><line x1="0" y1="0" x2="${sb*M.sx}" y2="0" stroke-width="2"/><line x1="0" y1="-4" x2="0" y2="4"/><line x1="${sb*M.sx}" y1="-4" x2="${sb*M.sx}" y2="4"/><text x="${sb*M.sx+6}" y="4" stroke="none" font-family="Share Tech Mono,monospace" font-size="11">${sb<1?sb*100+' cm':sb+' m'}</text></g>`;
   document.getElementById('secm-svgbox').innerHTML=svg+'</svg>';
+  document.getElementById('secm-zoom').textContent=SECM.view.k>1.05?'×'+SECM.view.k.toFixed(1):'1:1';
   const qs=secQuick(sec);
-  const alt=document.getElementById('secm-alt');alt.innerHTML=SECM.alt&&SECM.alt.length&&!SECM.quick?'<span>¿Cuál punto?</span>'+SECM.alt.slice(0,4).map((v,i)=>`<button onclick="secmPickAlt(${i})" class="${SECM.pts.length&&SECM.pts[SECM.pts.length-1].name===v.name?'on':''}">${v.name}</button>`).join(''):'';
-  document.getElementById('secm-chips').innerHTML=SECM_QUICK.filter(([k])=>qs[k]).map(([k,l])=>`<button class="${SECM.quick===k?'on':''}" onclick="secmQuick('${k}')">${l}</button>`).join('');
-  const res=document.getElementById('secm-res');
-  if(!r){res.innerHTML=`<div class="secm-ab">${SECM.pts.length?'Toca el segundo punto':'Toca dos puntos para medir · se enganchan a intersecciones (◇), bordes, hombros, cunetas, ceros y terreno'}<br>Deja el dedo apretado para ver la lupa</div>`;return;}
-  const cells=[['Horizontal',r.hz.toFixed(2)+' m'],['Desnivel',(r.dz>=0?'+':'')+r.dz.toFixed(2)+' m'],['Inclinada',r.sl.toFixed(2)+' m'],['Pendiente',isFinite(r.pend)?r.pend.toFixed(1)+' %':'vertical'],...(r.talud?[['Talud',r.talud]]:[]),['Desde eje',`${Math.abs(r.A.o).toFixed(1)} · ${Math.abs(r.B.o).toFixed(1)}`]];
-  res.innerHTML=`<div class="secm-big">${r.hz.toFixed(2)} m</div><div class="secm-ab">A: ${r.A.name} · B: ${r.B.name}</div><div class="secm-g">${cells.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
+  const alt=document.getElementById('secm-alt');alt.innerHTML=SECM.alt&&SECM.alt.length&&SECM.pts.length+(m?2:0)?'<span>¿Cuál punto?</span>'+SECM.alt.slice(0,4).map((v,i)=>`<button onclick="secmPickAlt(${i})">${v.name}</button>`).join(''):'';
+  document.getElementById('secm-chips').innerHTML=SECM_QUICK.filter(([k])=>qs[k]).map(([k,l])=>`<button class="${SECM.quick===k&&m?'on':''}" onclick="secmQuick('${k}')">${l}</button>`).join('');
+  document.getElementById('secm-cots').innerHTML=chips.join('');
+  document.querySelectorAll('#secm-tools [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===SECM.tool));
+  const res=document.getElementById('secm-res'),sh=secmShown();
+  if(!sh){const need=SECM.tool==='z'?1:2;res.innerHTML=`<div class="secm-ab">${SECM.pts.length?'Toca el segundo punto':`${(COT_TYPES.find(x=>x[0]===SECM.tool)||[])[1]}: toca ${need===1?'un punto':'dos puntos'} · se enganchan a cruces (◇), bordes, hombros, ceros, capas en el eje y terreno`}<br>Pellizca para acercar · deja el dedo apretado para ver la lupa</div>`;return;}
+  const v=cotVal(sh.t,sh.A,sh.B),tn=(COT_TYPES.find(x=>x[0]===sh.t)||['',''])[1];
+  let cells=[];
+  if(sh.B){const r=secmResult();cells=[['Horizontal',r.hz.toFixed(2)+' m'],['Desnivel',(r.dz>=0?'+':'')+r.dz.toFixed(2)+' m'],['Inclinada',r.sl.toFixed(2)+' m'],['Pendiente',isFinite(r.pend)?r.pend.toFixed(1)+' %':'vertical'],...(r.talud?[['Talud',r.talud]]:[]),['Desde eje',`${Math.abs(r.A.o).toFixed(1)} · ${Math.abs(r.B.o).toFixed(1)}`]];}
+  else cells=[['Elevación',sh.A.z.toFixed(3)],['Desde eje',`${Math.abs(sh.A.o).toFixed(2)} m ${sh.A.o<0?'izq.':sh.A.o>0?'der.':''}`]];
+  const btns=sh.saved?`<button class="${sh.saved.all?'':'on'}" onclick="secmSetAll(false)">Solo en ${fmtPK(sec.s)}</button><button class="${sh.saved.all?'on':''}" onclick="secmSetAll(true)">↻ En todas</button><button onclick="secmDel()">Borrar</button><button onclick="secmCopy()">Copiar</button>`
+    :`<button class="pr" onclick="secmSave(false)">Guardar aquí</button><button class="pr" onclick="secmSave(true)">↻ Guardar en todas</button><button onclick="secmCopy()">Copiar</button>`;
+  res.innerHTML=`<div class="secm-big">${cotM(sh.t,v.txt)} <small>${tn}${sh.saved?sh.saved.all?' · en todas las secciones':' · guardada':''}</small></div><div class="secm-ab">A: ${sh.A.name}${sh.B?' · B: '+sh.B.name:''}</div><div class="secm-g">${cells.map(([k,x])=>`<div><small>${k}</small><b>${x}</b></div>`).join('')}</div><div class="secm-sv">${btns}</div>`;
 }
 function secmTap(x,y,fromLoupe){
+  // tocar el valor de una cota la elige
+  if(!fromLoupe){const h=SECM.hits.find(h=>x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h);if(h){secmSelect(h.id);return;}}
   const sec=state.secc.S[SECM.idx],M=secmMap(),{best,alt}=secmSnap(sec,M,x,y);
   SECM.alt=fromLoupe?[]:alt;
   if(!best)return;
-  if(SECM.quick){SECM.quick=null;SECM.pts=[];}
-  if(SECM.pts.length>=2)SECM.pts=[];
-  SECM.pts.push(best);if(navigator.vibrate)navigator.vibrate(15);secmPaint();
+  SECM.sel=null;SECM.quick=null;
+  if(SECM.cur)SECM.cur=null;
+  SECM.pts.push(best);if(navigator.vibrate)navigator.vibrate(15);
+  const need=SECM.tool==='z'?1:2;
+  if(SECM.pts.length>=need){SECM.cur={t:SECM.tool,A:SECM.pts[0],B:need===2?SECM.pts[1]:null};SECM.pts=[];}
+  secmPaint();
 }
 // lupa: el área bajo el dedo ampliada, con la cruz del dedo y el punto donde se va a enganchar
 function secmLoupe(x,y){
   const sec=state.secc.S[SECM.idx],M=secmMap(),lp=document.getElementById('secm-loupe'),lb=document.getElementById('secm-loupe-lbl');
   const S=124,R=S/2,v=SECM.view,zv={...v,k:v.k*3,cx:M.O(x),cz:M.Z(y)},P=secPal();
   const ML=secmMapV(zv,S,S);
-  // misma relación de escalas que la vista (las alturas no se deforman distinto en la lupa)
-  ML.sz=ML.sx*(M.sz/M.sx);ML.Y=z=>S/2-(z-zv.cz)*ML.sz;
   const{best}=secmSnap(sec,M,x,y);
   let body=secmSvgBody(sec,ML);
   body+=`<path d="M${R-9} ${R}H${R+9}M${R} ${R-9}V${R+9}" stroke="${P.tx2}" stroke-width="1"/>`;
@@ -4573,27 +4755,51 @@ function secmLoupe(x,y){
   const lw=lb.offsetWidth;lb.style.left=Math.max(4+lw/2,Math.min(W-4-lw/2,lx+R))+'px';lb.style.top=(ly+S+4)+'px';
 }
 function secmLoupeHide(){document.getElementById('secm-loupe').style.display='none';document.getElementById('secm-loupe-lbl').style.display='none';}
-function secmPickAlt(i){const v=SECM.alt[i];if(!v||!SECM.pts.length)return;SECM.pts[SECM.pts.length-1]={o:v.o,z:v.z,name:v.name};SECM.alt=[];secmPaint();}
+function secmPickAlt(i){const v=SECM.alt[i];if(!v)return;const p={o:v.o,z:v.z,name:v.name,a:v.a};
+  if(SECM.cur){if(SECM.cur.B)SECM.cur.B=p;else SECM.cur.A=p;}else if(SECM.pts.length)SECM.pts[SECM.pts.length-1]=p;SECM.alt=[];secmPaint();}
+// imagen de la vista con sus cotas, para mandar por WhatsApp
+async function secmShare(){
+  const sec=state.secc.S[SECM.idx],P=secPal(),v=SECM.view||secmBaseView(sec),Wd=540;
+  // dibujo propio para la imagen: lo que se ve ahora (mismo zoom), sin los puntos de enganche y del alto justo
+  const Hd=Math.max(260,Math.min(820,Math.ceil((v.zr/v.k)*(Wd/(v.w/v.k)))+40)),M=secmMapV(v,Wd,Hd),lv={h:0,v:0,a:0,s:0,z:0};
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${Hd}" viewBox="0 0 ${Wd} ${Hd}"><rect width="${Wd}" height="${Hd}" fill="${P.bg}"/>`+secmSvgBody(sec,M,false);
+  const cs=[];
+  cotsOf(sec).forEach(({d,all})=>{const A=anchorPt(sec,d.A),B=d.B?anchorPt(sec,d.B):null;if(!A||(d.B&&!B))return;svg+=secmDimSvg(M,d.t,A,B,lv[d.t]++,{col:all?P.tx:P.meas,rep:all}).svg;cs.push([(all?'↻ ':'')+cotLabel(d),cotVal(d.t,A,B).txt]);});
+  if(SECM.cur){const m=SECM.cur;svg+=secmDimSvg(M,m.t,m.A,m.B,lv[m.t]||0,{col:P.meas}).svg;cs.push([`${(COT_TYPES.find(x=>x[0]===m.t)||['',''])[1]} ${cotShort(m.A.name)}${m.B?' → '+cotShort(m.B.name):''}`,cotVal(m.t,m.A,m.B).txt]);}
+  const sb=[0.1,0.2,0.5,1,2,5,10,20].find(x=>x*M.sx>=60)||20;svg+=`<g transform="translate(12 ${Hd-14})" stroke="${P.tx}" fill="${P.tx}"><line x1="0" y1="0" x2="${sb*M.sx}" y2="0" stroke-width="2"/><line x1="0" y1="-4" x2="0" y2="4"/><line x1="${sb*M.sx}" y1="-4" x2="${sb*M.sx}" y2="4"/><text x="${sb*M.sx+6}" y="4" stroke="none" font-family="monospace" font-size="11">${sb<1?sb*100+' cm':sb+' m'}</text></g></svg>`;
+  const W=1080,k=W/Wd,top=190,H=top+Math.round(Hd*k)+30+cs.length*64+30;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle=P.bg;g.fillRect(0,0,W,H);
+  g.fillStyle=P.tx;g.font='700 64px "Barlow Condensed",sans-serif';g.fillText(`Sección ${fmtPK(sec.s)}`,48,96);
+  g.fillStyle=P.tx2;g.font='500 30px Barlow,sans-serif';g.fillText(`${state.obra||'ObraSnap'} · ${secHeightText(secSummary(sec))} · ${new Date().toLocaleDateString('es-MX')}`,48,150);
+  await new Promise(res=>{const im=new Image();im.onload=()=>{g.drawImage(im,0,top,W,Hd*k);res();};im.onerror=res;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+  let y=top+Hd*k+70;cs.forEach(([l,val])=>{g.fillStyle=P.tx2;g.font='500 28px Barlow,sans-serif';g.fillText(l,48,y);g.fillStyle=P.tx;g.font='400 36px "Share Tech Mono",monospace';g.textAlign='right';g.fillText(val,W-48,y);g.textAlign='left';y+=64;});
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.9));
+  await shareOrDownload(blob,`Seccion_${fmtPK(sec.s).replace('+','-')}_cotas.jpg`,`Sección ${fmtPK(sec.s)}`);
+}
 (function secmGestures(){
   const box=document.getElementById('secm-draw');let g=null,lastT=0;
   const rel=t=>{const r=box.getBoundingClientRect();return[t.clientX-r.left,t.clientY-r.top];};
   box.addEventListener('touchstart',e=>{const t=e.touches;
     if(t.length>=2){if(g)clearTimeout(g.lt);secmLoupeHide();const a=rel(t[0]),b=rel(t[1]);g={pinch:true,d0:Math.hypot(a[0]-b[0],a[1]-b[1]),k0:SECM.view.k,m:[(a[0]+b[0])/2,(a[1]+b[1])/2],v0:{...SECM.view}};return;}
+    if(e.target.closest&&e.target.closest('button'))return;
     const p=rel(t[0]),G={x:p[0],y:p[1],t0:Date.now(),moved:false,v0:{...SECM.view}};g=G;
     G.lt=setTimeout(()=>{if(g===G&&!G.moved){G.loupe=true;G.fx=G.x;G.fy=G.y;if(navigator.vibrate)navigator.vibrate(12);secmLoupe(G.fx,G.fy);}},250);},{passive:true});
   box.addEventListener('touchmove',e=>{if(!g)return;e.preventDefault();const t=e.touches;
-    if(g.pinch&&t.length>=2){const a=rel(t[0]),b=rel(t[1]),k=Math.max(1,Math.min(25,g.k0*Math.hypot(a[0]-b[0],a[1]-b[1])/g.d0));
+    // dos dedos: acercar/alejar y mover a la vez
+    if(g.pinch&&t.length>=2){const a=rel(t[0]),b=rel(t[1]),m1=[(a[0]+b[0])/2,(a[1]+b[1])/2],k=Math.max(1,Math.min(40,g.k0*Math.hypot(a[0]-b[0],a[1]-b[1])/g.d0));
       const M0=(()=>{const keep=SECM.view;SECM.view=g.v0;const m=secmMap();SECM.view=keep;return m;})();const o=M0.O(g.m[0]),z=M0.Z(g.m[1]);
-      SECM.view.k=k;const M=secmMap();SECM.view.cx+=o-M.O(g.m[0]);SECM.view.cz+=z-M.Z(g.m[1]);secmPaint();return;}
+      SECM.view={...g.v0,k};const M=secmMap();SECM.view.cx+=o-M.O(m1[0]);SECM.view.cz+=z-M.Z(m1[1]);secmPaint();return;}
     if(g.pinch)return;const p=rel(t[0]);
     if(g.loupe){g.fx=p[0];g.fy=p[1];secmLoupe(g.fx,g.fy);return;}
     if(Math.hypot(p[0]-g.x,p[1]-g.y)>8){g.moved=true;clearTimeout(g.lt);}
-    if(g.moved&&SECM.view.k>1){const M=secmMap();SECM.view.cx=g.v0.cx-(p[0]-g.x)/M.sx;SECM.view.cz=g.v0.cz+(p[1]-g.y)/M.sz;secmPaint();}},{passive:false});
+    if(g.moved){const M=secmMap();SECM.view.cx=g.v0.cx-(p[0]-g.x)/M.sx;SECM.view.cz=g.v0.cz+(p[1]-g.y)/M.sz;secmPaint();}},{passive:false});
   box.addEventListener('touchend',e=>{lastT=Date.now();if(!g||e.touches.length)return;const G=g;g=null;clearTimeout(G.lt);
     if(G.loupe){secmLoupeHide();secmTap(G.fx,G.fy,true);return;}
     if(!G.pinch&&!G.moved&&Date.now()-G.t0<400)secmTap(G.x,G.y);},{passive:true});
   box.addEventListener('touchcancel',()=>{if(g)clearTimeout(g.lt);g=null;secmLoupeHide();});
-  box.addEventListener('click',e=>{if(Date.now()-lastT<800||(e.sourceCapabilities&&e.sourceCapabilities.firesTouchEvents))return;const p=rel(e);secmTap(p[0],p[1]);});
+  box.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))return;if(Date.now()-lastT<800||(e.sourceCapabilities&&e.sourceCapabilities.firesTouchEvents))return;const p=rel(e);secmTap(p[0],p[1]);});
+  // rueda del ratón (computadora): acercar
+  box.addEventListener('wheel',e=>{e.preventDefault();const p=rel(e),M0=secmMap(),o=M0.O(p[0]),z=M0.Z(p[1]);SECM.view.k=Math.max(1,Math.min(40,SECM.view.k*(e.deltaY<0?1.2:1/1.2)));const M=secmMap();SECM.view.cx+=o-M.O(p[0]);SECM.view.cz+=z-M.Z(p[1]);secmPaint();},{passive:false});
 })();
 
 // ── MEDIR EN EL MAPA: 2 puntos · ir a un punto (desde mi posición) · tramo; se engancha a puntos, vértices y líneas ──

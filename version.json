@@ -1,6 +1,6 @@
 {
-  "versionCode": 32,
-  "versionName": "2.30",
+  "versionCode": 33,
+  "versionName": "2.31",
   "apk": "https://2351102227luis-source.github.io/obrasnap/descargas/ObraSnap.apk",
-  "notas": "Pestaña Secciones (ficha, guitarra, perfil, lista, medir y compartir), pantalla Más, temas Blanco y Oscuro, y arranque más rápido."
+  "notas": "Fotos horizontales siempre derechas (giro medido por Android). Medir en la sección como CAD: escala real, pellizco y cotas que se guardan por PK o en todas las secciones (y salen como columna en la Lista). LandXML grandes cargan mucho más rápido."
 }
