@@ -2,5 +2,5 @@
   "versionCode": 36,
   "versionName": "2.34",
   "apk": "https://2351102227luis-source.github.io/obrasnap/descargas/ObraSnap.apk",
-  "notas": "Varios ejes: ramas y gasas de entronques con su propio PK y secciones. La app elige sola el eje más cercano o lo fijas con el candado; el sello de la foto dice en qué rama estás. Un LandXML de la troncal que solo cubre un tramo rellena ese tramo."
+  "notas": "Varios ejes: ramas y gasas de entronques con su propio PK y secciones; la app elige sola el eje más cercano o lo fijas con el candado, y el sello dice en qué rama estás. Secciones de ISTRAM con izquierda y derecha correctas (mirando a PK creciente). PK del eje más legibles en el mapa."
 }

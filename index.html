@@ -3099,7 +3099,7 @@ async function exportProfile(){
 }
 function importProfileFile(input){
   const f=input.files[0];input.value='';if(!f)return;
-  if(f.size>20*1024*1024){showToast('Archivo demasiado grande');return;}
+  if(f.size>40*1024*1024){showToast('Archivo demasiado grande (máx. 40 MB)');return;}
   f.text().then(t=>importProfileText(t,f.name)).catch(e=>showToast('No se pudo leer: '+e.message));
 }
 async function importProfileText(text,fname){
@@ -4245,6 +4245,9 @@ function parseLandXML(text){
       const codes=((first('Feature',sf)||{}).textContent||'').split(',').map(x=>x.split(':')[0].trim());
       o.surf[sf.getAttribute('name')]={p:v.map(r2),c:codes,desc:sf.getAttribute('desc')||''};});
     return o;}).filter(o=>Object.keys(o.surf).length);
+  // ISTRAM exporta las secciones con izquierda y derecha cambiadas respecto a la planta: se voltean (mirando a PK creciente)
+  const app=(all('Application')[0]||{getAttribute:()=>''}).getAttribute('name')||'',flip=/istram/i.test(app);
+  if(flip)raw.forEach(o=>Object.values(o.surf).forEach(f=>{f.p=lxFlipPts(f.p);f.c=lxFlipCodes(f.c);}));
   // ¿qué superficie es qué? rasante: coincide con el perfil en el eje; terreno: la más ancha con códigos 0; subrasante: debajo de la rasante con taludes
   const zEje=p=>{for(let i=0;i<p.length-2;i+=2){const o1=p[i],o2=p[i+2];if(o1<=0&&o2>=0)return o1===o2?p[i+1]:p[i+1]+(p[i+3]-p[i+1])*(0-o1)/(o2-o1);}return null;};
   const ids=[...new Set(raw.flatMap(o=>Object.keys(o.surf)))],stat={};
@@ -4269,8 +4272,12 @@ function parseLandXML(text){
   }).filter(Boolean).sort((a,b)=>a.s-b.s);
   S=seccDedupe(S);
   if(!S.length)throw new Error('el LandXML no trae secciones transversales');
-  return{name:al.getAttribute('desc')||al.getAttribute('name')||'Eje LandXML',src:'landxml',zona,sta0,staEnd,prof,roles,names,S,ax};
+  return{name:al.getAttribute('desc')||al.getAttribute('name')||'Eje LandXML',src:'landxml',lados:'pk+',zona,sta0,staEnd,prof,roles,names,S,ax};
 }
+function lxFlipPts(p){if(!p)return p;const o=[];for(let i=p.length-2;i>=0;i-=2)o.push(p[i]===0?0:-p[i],p[i+1]);return o;}
+function lxFlipCodes(c){return c?c.slice().reverse().map(x=>x.replace(/^([LR])/,m=>m==='L'?'R':'L')):c;}
+// voltea una sección ya leída (configuraciones hechas antes de la 2.34)
+function seccFlipSec(s){return{...s,r:lxFlipPts(s.r),rc:lxFlipCodes(s.rc),b:lxFlipPts(s.b),bc:lxFlipCodes(s.bc),t:lxFlipPts(s.t),x:Object.fromEntries(Object.entries(s.x||{}).map(([k,v])=>[k,lxFlipPts(v)]))};}
 // valida lo que llega en un archivo de obra
 function validateSecc(o){
   if(!o||typeof o!=='object'||!Array.isArray(o.S)||!o.S.length)return null;
@@ -4283,7 +4290,7 @@ function validateSecc(o){
   const ax=Array.isArray(o.ax)?o.ax.filter(p=>Array.isArray(p)&&p.every(Number.isFinite)&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180).slice(0,200000).map(p=>[+p[0],+p[1],+p[2]]):[];
   const names={};Object.entries(o.names||{}).slice(0,8).forEach(([k,v])=>names[String(k).slice(0,30)]=str(v,40)||String(k).slice(0,30));
   const roles={};['ras','sub','tn'].forEach(k=>roles[k]=typeof (o.roles||{})[k]==='string'?o.roles[k].slice(0,30):null);
-  return{name:str(o.name)||'Eje LandXML',src:'landxml',zona:Number.isInteger(o.zona)?o.zona:14,sta0:+o.sta0||0,staEnd:+o.staEnd||S[S.length-1].s,prof,roles,names,S,ax};
+  return{name:str(o.name)||'Eje LandXML',src:'landxml',lados:o.lados==='pk+'?'pk+':'',zona:Number.isInteger(o.zona)?o.zona:14,sta0:+o.sta0||0,staEnd:+o.staEnd||S[S.length-1].s,prof,roles,names,S,ax};
 }
 // usar el eje del LandXML como eje principal (PK directo de la geometría del diseño)
 function useLandXMLAxis(){
@@ -5328,6 +5335,7 @@ function drawEjes(MC){
     ctx.lineWidth=act?7:5;ctx.strokeStyle=dark?'rgba(0,0,0,.6)':'rgba(255,255,255,.9)';ctx.stroke();
     ctx.lineWidth=act?4:2.4;ctx.strokeStyle=act?'#1f6feb':'#7a8aa6';ctx.stroke();
     let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+    ejePKs(e,pts,act);
     if(len>50){const me=state.lat!=null?toScreen(state.lat,state.lon):null;
       // la etiqueta no tapa tu posición: se mueve a otro punto de la rama
       const p=[.42,.25,.7,.12,.85].map(f=>pts[Math.floor((pts.length-1)*f)]).find(p=>!me||Math.hypot(p.x-me.x,p.y-me.y)>45)||pts[Math.floor(pts.length*.42)];
@@ -5340,6 +5348,19 @@ function drawEjes(MC){
     ctx.fillStyle=act?'#fff':(dark?'#dfe6f3':'#3a4660');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,p.x,p.y+.5);
     ctx.textAlign='left';ctx.textBaseline='alphabetic';
   });
+}
+// marcas de PK sobre una rama, como en la troncal (cada 10/20/100/500 m según el zoom)
+function ejePKs(e,pts,act){
+  const ppm=state.mapScale/111320,iv=ppm*10>=45?10:ppm*20>=45?20:ppm*100>=45?100:0;if(!iv)return;
+  const ax=e.secc.ax,ctx=mapCtx,MC=mapColors();
+  for(let i=1;i<ax.length;i++){const s0=ax[i-1][2],s1=ax[i][2];
+    for(let mk=Math.floor(s0/iv)*iv+iv;mk<=s1;mk+=iv){if(mk<=s0||s1===s0)continue;
+      const f=(mk-s0)/(s1-s0),a=pts[i-1],q=pts[i],p={x:a.x+(q.x-a.x)*f,y:a.y+(q.y-a.y)*f};
+      let ux=q.x-a.x,uy=q.y-a.y;const ul=Math.hypot(ux,uy)||1;ux/=ul;uy/=ul;const nx=-uy,ny=ux,tk=5;
+      ctx.beginPath();ctx.moveTo(p.x-nx*tk,p.y-ny*tk);ctx.lineTo(p.x+nx*tk,p.y+ny*tk);ctx.lineWidth=1.4;ctx.strokeStyle=act?'#1f6feb':'#5a6a86';ctx.stroke();
+      const lab=fmtPK(mk);ctx.font='600 10.5px Barlow Condensed,sans-serif';ctx.textAlign=nx>=0?'left':'right';ctx.textBaseline='middle';
+      ctx.lineWidth=3;ctx.strokeStyle=MC.bg;ctx.strokeText(lab,p.x+nx*(tk+3),p.y+ny*(tk+3));ctx.fillStyle=act?'#1f6feb':'#3a4660';ctx.fillText(lab,p.x+nx*(tk+3),p.y+ny*(tk+3));
+      ctx.textAlign='left';ctx.textBaseline='alphabetic';}}
 }
 function ejesInfo(){
   const row=document.getElementById('ejes-row');if(!row)return;row.style.display=state.ejes.length?'flex':'none';if(!state.ejes.length)return;
