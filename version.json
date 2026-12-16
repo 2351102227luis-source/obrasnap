@@ -1,6 +1,6 @@
 {
-  "versionCode": 37,
-  "versionName": "3.0.0",
+  "versionCode": 38,
+  "versionName": "3.0.1",
   "apk": "https://2351102227luis-source.github.io/obrasnap/descargas/ObraSnap.apk",
-  "notas": "ObraSnap 3.0: varios ejes (ramas y gasas de entronques con su propio PK y secciones; la app elige sola el eje o lo fijas con el candado; el sello dice en qué rama estás). Secciones de ISTRAM con izquierda y derecha correctas, mirando a PK creciente. Ejes y PK dibujados desde el LandXML. Capas: al cargar un archivo le pones nombre, y en el mapa las capas internas se despliegan solo si las tocas."
+  "notas": "ObraSnap 3.0.1: corrige las secciones, que en la 3.0.0 se veían en espejo (izquierda y derecha cambiadas). Ahora la izquierda de la sección es la izquierda en el terreno, mirando a PK creciente. Si ya tenías la configuración cargada, la app la corrige sola al abrir. También: el aviso de GPS sin permiso dice dónde activarlo en Android."
 }

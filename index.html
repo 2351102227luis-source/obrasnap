@@ -1226,7 +1226,7 @@ function logEv(level,msg){LOG.push(`${new Date().toTimeString().slice(0,8)} ${le
 ['error','warn'].forEach(l=>{const o=console[l].bind(console);console[l]=(...a)=>{try{logEv(l.toUpperCase(),a.map(x=>x&&x.stack?x.stack.split('\n').slice(0,3).join(' | '):typeof x==='object'?JSON.stringify(x):String(x)).join(' '));}catch(e){}o(...a);};});
 window.addEventListener('error',e=>logEv('ERROR',`${e.message} @${(e.filename||'').split('/').pop()}:${e.lineno}`));
 window.addEventListener('unhandledrejection',e=>logEv('ERROR','Promesa: '+((e.reason&&e.reason.message)||e.reason)));
-const APP_VERSION='2026.12.17-3.0.0';
+const APP_VERSION='2026.12.17-3.0.1';
 // ── STATE ──
 const state = {
   stampStyle:{bg:'negro',op:0.6,size:'M',pos:'bl'}, facing:'environment', flash:false, zoom:1,
@@ -1277,7 +1277,7 @@ function startGPS(){
   },err=>{
     state.lastError='GPS: '+err.message;
     document.getElementById('gps-status-cfg').textContent='Error: '+err.message;
-    if(err.code===1)showToast('GPS sin permiso — actívalo en el navegador');
+    if(err.code===1)showToast(window.ObraSnapAndroid?'GPS sin permiso — actívalo en Ajustes › Apps › ObraSnap › Permisos › Ubicación':'GPS sin permiso — actívalo en el navegador');
     if(state.lat==null){document.getElementById('gps-dot').className='';document.getElementById('gps-txt').textContent=err.code===1?'GPS sin permiso':'Sin señal GPS';}
   },{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
 }
@@ -4273,9 +4273,7 @@ function parseLandXML(text){
       const codes=((first('Feature',sf)||{}).textContent||'').split(',').map(x=>x.split(':')[0].trim());
       o.surf[sf.getAttribute('name')]={p:v.map(r2),c:codes,desc:sf.getAttribute('desc')||''};});
     return o;}).filter(o=>Object.keys(o.surf).length);
-  // ISTRAM exporta las secciones con izquierda y derecha cambiadas respecto a la planta: se voltean (mirando a PK creciente)
-  const app=(all('Application')[0]||{getAttribute:()=>''}).getAttribute('name')||'',flip=/istram/i.test(app);
-  if(flip)raw.forEach(o=>Object.values(o.surf).forEach(f=>{f.p=lxFlipPts(f.p);f.c=lxFlipCodes(f.c);}));
+  // offsets tal cual el LandXML: negativo = izquierda mirando a PK creciente (comprobado con la planta de ceros; ISTRAM incluido)
   // ¿qué superficie es qué? rasante: coincide con el perfil en el eje; terreno: la más ancha con códigos 0; subrasante: debajo de la rasante con taludes
   const zEje=p=>{for(let i=0;i<p.length-2;i+=2){const o1=p[i],o2=p[i+2];if(o1<=0&&o2>=0)return o1===o2?p[i+1]:p[i+1]+(p[i+3]-p[i+1])*(0-o1)/(o2-o1);}return null;};
   const ids=[...new Set(raw.flatMap(o=>Object.keys(o.surf)))],stat={};
@@ -4300,11 +4298,11 @@ function parseLandXML(text){
   }).filter(Boolean).sort((a,b)=>a.s-b.s);
   S=seccDedupe(S);
   if(!S.length)throw new Error('el LandXML no trae secciones transversales');
-  return{name:al.getAttribute('desc')||al.getAttribute('name')||'Eje LandXML',src:'landxml',lados:'pk+',zona,sta0,staEnd,prof,roles,names,S,ax};
+  return{name:al.getAttribute('desc')||al.getAttribute('name')||'Eje LandXML',src:'landxml',lados:'xml',zona,sta0,staEnd,prof,roles,names,S,ax};
 }
 function lxFlipPts(p){if(!p)return p;const o=[];for(let i=p.length-2;i>=0;i-=2)o.push(p[i]===0?0:-p[i],p[i+1]);return o;}
 function lxFlipCodes(c){return c?c.slice().reverse().map(x=>x.replace(/^([LR])/,m=>m==='L'?'R':'L')):c;}
-// voltea una sección ya leída (configuraciones hechas antes de la 2.34)
+// voltea una sección ya leída: las configuraciones de la 2.34–3.0.0 (lados 'pk+') guardaron ISTRAM en espejo por error
 function seccFlipSec(s){return{...s,r:lxFlipPts(s.r),rc:lxFlipCodes(s.rc),b:lxFlipPts(s.b),bc:lxFlipCodes(s.bc),t:lxFlipPts(s.t),x:Object.fromEntries(Object.entries(s.x||{}).map(([k,v])=>[k,lxFlipPts(v)]))};}
 // valida lo que llega en un archivo de obra
 function validateSecc(o){
@@ -4318,7 +4316,8 @@ function validateSecc(o){
   const ax=Array.isArray(o.ax)?o.ax.filter(p=>Array.isArray(p)&&p.every(Number.isFinite)&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180).slice(0,200000).map(p=>[+p[0],+p[1],+p[2]]):[];
   const names={};Object.entries(o.names||{}).slice(0,8).forEach(([k,v])=>names[String(k).slice(0,30)]=str(v,40)||String(k).slice(0,30));
   const roles={};['ras','sub','tn'].forEach(k=>roles[k]=typeof (o.roles||{})[k]==='string'?o.roles[k].slice(0,30):null);
-  return{name:str(o.name)||'Eje LandXML',src:'landxml',lados:o.lados==='pk+'?'pk+':'',zona:Number.isInteger(o.zona)?o.zona:14,sta0:+o.sta0||0,staEnd:+o.staEnd||S[S.length-1].s,prof,roles,names,S,ax};
+  if(o.lados==='pk+')for(let i=0;i<S.length;i++)S[i]=seccFlipSec(S[i]); // se regresa a como viene en el LandXML
+  return{name:str(o.name)||'Eje LandXML',src:'landxml',lados:'xml',zona:Number.isInteger(o.zona)?o.zona:14,sta0:+o.sta0||0,staEnd:+o.staEnd||S[S.length-1].s,prof,roles,names,S,ax};
 }
 // usar el eje del LandXML como eje principal (PK directo de la geometría del diseño)
 function useLandXMLAxis(){
