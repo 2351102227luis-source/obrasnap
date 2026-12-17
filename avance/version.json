@@ -1,6 +1,6 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2",
+  "versionCode": 4,
+  "versionName": "1.3",
   "apk": "https://2351102227luis-source.github.io/obrasnap/avance/ObraAvance.apk",
-  "notas": "Estilo minimalista, pestaña Capas, mapa minimalista, reporte de precierre en PDF, compartir avance y avisos de actualización."
+  "notas": "Pestaña Liberar: revisa el levantamiento GNSS contra la superficie del LandXML (eje y hombros o todos los puntos), mallas 3D, perfil de diferencias con la tolerancia y Excel. Mapa con vista de zonas liberadas."
 }
