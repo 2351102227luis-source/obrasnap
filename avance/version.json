@@ -1,6 +1,6 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
+  "versionCode": 6,
+  "versionName": "1.5",
   "apk": "https://2351102227luis-source.github.io/obrasnap/avance/ObraAvance.apk",
-  "notas": "Liberar: ahora puedes elegir varios LandXML a la vez para cargar las secciones (troncal, entronques, gasas y ramas en un solo paso)."
+  "notas": "Archivo de obra completo: un solo .avance carga ejes, capas, tramos y las secciones de Liberar. El respaldo completo ahora incluye las secciones y las liberaciones guardadas."
 }
