@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "1.7",
+  "versionCode": 10,
+  "versionName": "1.8",
   "apk": "https://2351102227luis-source.github.io/obrasnap/avance/ObraAvance.apk",
-  "notas": "Archivo propio de la obra: .obraavance (más ligero, trae ejes, secciones al milímetro, capas del mapa y bases de control). Se abre desde Ajustes o con «Abrir con Obra Avance». Ajustes → Compartir archivo de obra para pasarlo a otro teléfono."
+  "notas": "Liberar: al cargar el levantamiento sale una ventana para elegir las columnas y quitar puntos (la base y los puntos con otro código se apartan solos). Cada punto va a la sección más cercana cada 5, 10 o 20 m, y abajo de cada opción ves cuántas secciones salen."
 }
