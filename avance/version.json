@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6",
+  "versionCode": 8,
+  "versionName": "1.6.1",
   "apk": "https://2351102227luis-source.github.io/obrasnap/avance/ObraAvance.apk",
-  "notas": "App nueva y más simple: mapa igual que ObraSnap, Liberar con vista de sección y planta y tolerancia, formato de Verificación topográfica de capas en PDF y Excel con las bases automáticas, y avance del mes con tus anotaciones. Carga de nuevo el archivo .obrasnap, el .avance y las bases en Ajustes."
+  "notas": "Ya se puede abrir el archivo .obrasnap (y el respaldo nuevo) desde Archivos, WhatsApp u otra app con «Abrir con Obra Avance»; antes decía que no era de Obra Avance."
 }
