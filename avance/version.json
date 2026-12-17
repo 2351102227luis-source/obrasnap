@@ -1,6 +1,6 @@
 {
-  "versionCode": 10,
-  "versionName": "1.8",
+  "versionCode": 11,
+  "versionName": "1.8.1",
   "apk": "https://2351102227luis-source.github.io/obrasnap/avance/ObraAvance.apk",
-  "notas": "Liberar: al cargar el levantamiento sale una ventana para elegir las columnas y quitar puntos (la base y los puntos con otro código se apartan solos). Cada punto va a la sección más cercana cada 5, 10 o 20 m, y abajo de cada opción ves cuántas secciones salen."
+  "notas": "Liberar: el hombro ya no toma el pie de talud. Es el último punto antes de que el terreno caiga en talud; si un lado no se levantó completo, ese hombro queda vacío."
 }
